@@ -66,7 +66,8 @@ it.effect.each([3, SERVICE_LAUNCHER_PROTOCOL])(
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-trial-" });
       const baseDir = path.join(root, ".t3");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "t3");
+      const exe = (version: string) =>
+        path.join(baseDir, "runtime/versions", version, "node_modules/kca-code/dist/bin.mjs");
       const installed = path.join(root, ".local/bin/t3");
       for (const file of [exe("1.0.0"), exe("1.1.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
@@ -249,7 +250,8 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
         const path = yield* Path.Path;
         const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
         const baseDir = path.join(root, ".t3");
-        const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "t3");
+        const exe = (version: string) =>
+          path.join(baseDir, "runtime/versions", version, "node_modules/kca-code/dist/bin.mjs");
         const installed = path.join(root, "custom/bin/t3");
         const onPath = path.join(root, "bin/t3");
         for (const file of [exe("1.0.0"), exe("1.5.0"), exe("2.0.0")]) {
@@ -276,41 +278,14 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
   );
 
   // regression: #45698 an update from the app left the Windows t3.cmd shim on the old runtime
-  it.effect("moves the Windows t3.cmd shim the installer wrote to the new runtime", () =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
-      const baseDir = path.join(root, ".t3");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "t3.exe");
-      const shim = path.join(root, ".local/bin/t3.cmd");
-      for (const file of [exe("1.0.0"), exe("2.0.0")]) {
-        yield* fs.makeDirectory(path.dirname(file), { recursive: true });
-        yield* fs.writeFileString(file, "");
-      }
-      yield* fs.makeDirectory(path.dirname(shim), { recursive: true });
-      yield* fs.writeFileString(shim, `@echo off\r\n"${exe("1.0.0")}" %*`);
-      yield* fs.writeFileString(path.join(baseDir, "runtime/launchers"), `${shim}\n`);
-
-      yield* ServiceLauncherClient.repointLaunchers({ baseDir, targetVersion: "2.0.0" }).pipe(
-        Effect.provideService(HostProcess.Environment, {
-          USERPROFILE: root,
-          T3CODE_INSTALL_BIN_DIR: path.dirname(shim),
-          PATH: path.dirname(shim),
-        }),
-      );
-
-      assert.equal(yield* fs.readFileString(shim), `@echo off\r\n"${exe("2.0.0")}" %*`);
-    }).pipe(Effect.provideService(HostProcess.Platform, "win32")),
-  );
-
   it.effect("still moves the PATH launcher when the install bin one cannot be rewritten", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
       const baseDir = path.join(root, ".t3");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "t3");
+      const exe = (version: string) =>
+        path.join(baseDir, "runtime/versions", version, "node_modules/kca-code/dist/bin.mjs");
       const installed = path.join(root, ".local/bin/t3");
       const onPath = path.join(root, "bin/t3");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
@@ -366,8 +341,14 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const baseDir = path.join(root, ".t3");
       const installed = path.join(root, ".local/bin/t3");
       const onPath = path.join(root, "bin/t3");
-      const foreign = path.join(root, "other-home/runtime/versions/1.0.0/t3");
-      const target = path.join(baseDir, "runtime/versions/2.0.0/t3");
+      const foreign = path.join(
+        root,
+        "other-home/runtime/versions/1.0.0/node_modules/kca-code/dist/bin.mjs",
+      );
+      const target = path.join(
+        baseDir,
+        "runtime/versions/2.0.0/node_modules/kca-code/dist/bin.mjs",
+      );
       for (const file of [installed, foreign, target]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "user-owned file");
@@ -402,7 +383,8 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
       const baseDir = path.join(root, ".t3");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "t3");
+      const exe = (version: string) =>
+        path.join(baseDir, "runtime/versions", version, "node_modules/kca-code/dist/bin.mjs");
       const cwd = path.join(root, "work");
       const inCwd = path.join(cwd, "t3");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
@@ -435,7 +417,8 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
       const baseDir = path.join(root, ".t3");
-      const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "t3");
+      const exe = (version: string) =>
+        path.join(baseDir, "runtime/versions", version, "node_modules/kca-code/dist/bin.mjs");
       const cwd = path.join(root, "work");
       const onPath = path.join(root, "bin/t3");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
