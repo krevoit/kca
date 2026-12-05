@@ -1,7 +1,6 @@
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { useUiStateStore } from "../../uiStateStore";
 import { NotificationSettings } from "./NotificationSettings";
 import { SidebarNavigationSettings } from "./SidebarNavigationSettings";
 import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
@@ -869,10 +868,6 @@ export function GeneralSettingsPanel() {
   const setting = useSearchableSetting();
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
-  const threadDensity = useUiStateStore((state) => state.sidebarThreadDensity);
-  const setThreadDensity = useUiStateStore((state) => state.setSidebarThreadDensity);
-  const projectsVisible = useUiStateStore((state) => state.sidebarProjectsVisible);
-  const setProjectsVisible = useUiStateStore((state) => state.setSidebarProjectsVisible);
   const lastEnabledProjectGroupingMode = useRef<SidebarProjectGroupingMode>(
     readLastEnabledProjectGroupingMode(),
   );
@@ -904,58 +899,6 @@ export function GeneralSettingsPanel() {
 
       <SettingsSection id="sidebar" title={gt`Sidebar`}>
         <SidebarNavigationSettings />
-        <SettingsRow
-          {...setting("thread-density")}
-          description={<T>Use smaller rows in the thread list instead of cards.</T>}
-          control={
-            <Switch
-              aria-label={gt`Compact thread rows`}
-              checked={threadDensity === "compact"}
-              onCheckedChange={(checked) => setThreadDensity(checked ? "compact" : "comfortable")}
-            />
-          }
-        />
-        <SettingsRow
-          {...setting("projects-rail")}
-          description={
-            <T>
-              Show the project rail beside the thread list. Hiding it gives the list the full width.
-            </T>
-          }
-          control={
-            <Switch
-              aria-label={gt`Projects rail`}
-              checked={projectsVisible}
-              onCheckedChange={(checked) => setProjectsVisible(checked)}
-            />
-          }
-        />
-        <SettingsRow
-          {...setting("project-folders")}
-          description={<T>Group threads into project folders in the thread list.</T>}
-          resetAction={
-            settings.boringSidebarEnabled || settings.legacySidebarEnabled ? (
-              <SettingResetButton
-                ariaLabel={gt`Reset project folders to default`}
-                onClick={() =>
-                  updateSettings({ boringSidebarEnabled: false, legacySidebarEnabled: false })
-                }
-              />
-            ) : null
-          }
-          control={
-            <Switch
-              aria-label={gt`Project folders`}
-              checked={settings.boringSidebarEnabled || settings.legacySidebarEnabled}
-              onCheckedChange={(checked) =>
-                updateSettings({
-                  boringSidebarEnabled: Boolean(checked),
-                  legacySidebarEnabled: false,
-                })
-              }
-            />
-          }
-        />
         <SettingsRow
           {...setting("project-grouping")}
           description={<T>Combine matching repositories across environments.</T>}
@@ -1036,7 +979,7 @@ export function GeneralSettingsPanel() {
           description={
             <T>
               Fold working and monitoring threads into a Working section. They return to the top of
-              the inbox when they need you. Project folders have no Working section.
+              the inbox when they need you. The boring sidebar in Labs has no Working section.
             </T>
           }
           resetAction={

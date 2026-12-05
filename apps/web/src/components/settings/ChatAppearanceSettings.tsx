@@ -48,17 +48,6 @@ export function ChatAppearanceSettings() {
   return (
     <SettingsSection title={gt`Chat workspace`} id="chat-workspace">
       <SettingsRow
-        title={gt`Chat tabs`}
-        description={gt`Keep opened chats in a tab bar. Closing a tab leaves its chat and agents running.`}
-        control={
-          <Switch
-            aria-label={gt`Chat tabs`}
-            checked={settings.chatTabsEnabled}
-            onCheckedChange={(checked) => void save({ chatTabsEnabled: checked })}
-          />
-        }
-      />
-      <SettingsRow
         title={gt`Background image`}
         description={gt`Choose your own artwork or photo. Images are resized for fast loading.`}
         status={error}

@@ -10,11 +10,9 @@ Customize T3 Code's theme, light/dark appearance, math rendering, motion, and cu
 - **Mobile**: Open **Settings → Appearance**. Mobile uses its own themes and text/code/terminal preferences and does not follow environment themes.
   - On Android 12+, **Material You** pulls colors from your wallpaper (configurable separately for light and dark), and **Material You Layout** controls Material You shapes and spacing independently of the theme.
 
-## Chat backgrounds and tabs
+## Chat backgrounds
 
 On web and desktop, open **Settings → Appearance → Chat workspace** to choose a PNG, JPEG, or WebP background. Adjust dimming for readability, add a dotted texture, or remove the image to return to your theme. The image stays on that client.
-
-Enable **Chat tabs** to keep opened chats in a tab bar that shows each chat's provider logo. Tabs are restored on reload and can include chats from different environments. Closing a tab leaves the chat and any running agents intact; reopen it from the sidebar. Drag tabs to reorder, use the arrow keys while focused on the tab bar to switch chats, or hold Control (or Command) with the arrows to move the focused tab.
 
 ## Composer context
 

@@ -1,4 +1,3 @@
-import { ChatTabs } from "../chat/ChatTabs";
 import type { PullRequestInvolvement, PullRequestListState } from "@t3tools/contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { Plug2Icon, SearchIcon } from "lucide-react";
@@ -247,7 +246,6 @@ export function PullRequestsColumn({
         ) : null}
         {rightPanelControl}
       </WorkspacePageHeader>
-      <ChatTabs />
 
       <div
         ref={scrollRef}

@@ -4,7 +4,6 @@ import { scopeProjectRef } from "@t3tools/client-runtime/environment";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { PlusIcon } from "lucide-react";
 
 import { isElectron } from "../env";
 import { NoProjectsHero } from "../components/NoProjectsHero";
@@ -12,10 +11,8 @@ import { sortScopedProjectsForSidebar } from "../components/Sidebar.logic";
 import { Button } from "../components/ui/button";
 import { HostedEmptyState } from "../components/HostedEmptyState";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../components/ui/empty";
-import { ChatTabs } from "../components/chat/ChatTabs";
 import { ChatWorkspace } from "../components/chat/ChatWorkspace";
 import { WorkspacePageHeader } from "../components/WorkspacePageHeader";
-import { openCommandPalette } from "../commandPaletteBus";
 import { useNewThreadHandler } from "../hooks/useHandleNewThread";
 import {
   readProject,
@@ -27,7 +24,6 @@ import { useEnvironments } from "../state/environments";
 
 function ChatIndexRouteView() {
   const { authGateState } = Route.useRouteContext();
-  const { empty } = Route.useSearch();
   const { environments, isReady } = useEnvironments();
 
   if (authGateState.status === "hosted-static") {
@@ -35,39 +31,7 @@ function ChatIndexRouteView() {
     if (environments.length === 0) return <HostedEmptyState />;
   }
 
-  return empty ? <ClosedChatsLanding /> : <IndexDraftLanding />;
-}
-
-/**
- * Closing the last chat tab lands here so the workspace is not silently replaced
- * by a new draft. Starting a chat is one click away.
- */
-function ClosedChatsLanding() {
-  return (
-    <ChatWorkspace className="h-dvh min-h-0 overflow-hidden">
-      <WorkspacePageHeader electron={Boolean(window.desktopBridge)}>
-        <T>Chats</T>
-      </WorkspacePageHeader>
-      <ChatTabs />
-      <Empty className="flex-1">
-        <EmptyHeader>
-          <EmptyTitle>
-            <T>No open chats</T>
-          </EmptyTitle>
-          <EmptyDescription>
-            <T>
-              Open a chat from the sidebar or start a new one. Your agents keep running when you
-              close their tabs.
-            </T>
-          </EmptyDescription>
-        </EmptyHeader>
-        <Button onClick={() => openCommandPalette({ open: "new-thread-in" })}>
-          <PlusIcon className="size-4" />
-          <T>New chat</T>
-        </Button>
-      </Empty>
-    </ChatWorkspace>
-  );
+  return <IndexDraftLanding />;
 }
 
 function IndexDraftLanding() {
@@ -158,7 +122,5 @@ function DraftStartError({ onRetry }: { readonly onRetry: () => void }) {
 }
 
 export const Route = createFileRoute("/_chat/")({
-  validateSearch: (search: Record<string, unknown>): { empty?: boolean } =>
-    search.empty === true || search.empty === "true" ? { empty: true } : {},
   component: ChatIndexRouteView,
 });

@@ -346,7 +346,6 @@ import { ProviderSubagentBar } from "./chat/ProviderSubagentBar";
 import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
-import { ChatTabs } from "./chat/ChatTabs";
 import { ThreadNoteCard, useNoteEditorRequested } from "./chat/ThreadNoteCard";
 import { useSideChat } from "./chat/useSideChat";
 import { sideThreadComposer, sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
@@ -3855,8 +3854,6 @@ export default function ChatView(props: ChatViewProps) {
             />
           </header>
         )}
-
-        <ChatTabs />
 
         <div className="relative flex min-h-0 min-w-0 flex-1">
           <ThreadFindCanvas

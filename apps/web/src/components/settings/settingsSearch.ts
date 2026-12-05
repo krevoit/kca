@@ -371,9 +371,9 @@ export const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "chat-workspace",
-    title: msg("Chat backgrounds & tabs"),
+    title: msg("Chat workspace"),
     to: "/settings/appearance",
-    searchTerms: [msg("wallpaper image photo artwork dimming texture halftone active chats tabs")],
+    searchTerms: [msg("wallpaper image photo artwork dimming texture halftone background")],
     targetId: "chat-workspace",
   },
   {
@@ -1115,24 +1115,6 @@ export const SETTINGS_SEARCH_ITEMS = [
     title: msg("Sidebar"),
     to: "/settings/general",
     searchTerms: [msg("project thread tree flat list grouped")],
-  },
-  {
-    id: "projects-rail",
-    title: msg("Projects rail"),
-    to: "/settings/general",
-    searchTerms: [msg("sidebar projects rail hide show width folders")],
-  },
-  {
-    id: "project-folders",
-    title: msg("Project folders"),
-    to: "/settings/general",
-    searchTerms: [msg("sidebar group threads by project folders boring tree")],
-  },
-  {
-    id: "thread-density",
-    title: msg("Thread density"),
-    to: "/settings/general",
-    searchTerms: [msg("sidebar comfortable compact thread rows status")],
   },
   {
     id: "keybindings",

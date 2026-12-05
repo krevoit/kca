@@ -20,9 +20,6 @@ function makeUiState(overrides: Partial<UiState> = {}): UiState {
     projectExpandedById: {},
     projectOrder: [],
     sidebarProjectScopeKeys: [],
-    sidebarProjectScopeKey: null,
-    sidebarThreadDensity: "comfortable",
-    sidebarProjectsVisible: true,
     threadLastVisitedAtById: {},
     defaultAdvertisedEndpointKey: null,
     pullRequestMergeMethod: "merge",
@@ -121,9 +118,6 @@ describe("parsePersistedState", () => {
       },
       defaultAdvertisedEndpointKey: "desktop-core:lan:http",
       sidebarProjectScopeKeys: [],
-      sidebarProjectScopeKey: null,
-      sidebarThreadDensity: "comfortable",
-      sidebarProjectsVisible: true,
       pullRequestMergeMethod: "merge",
     });
   });
@@ -211,8 +205,6 @@ describe("uiStateStore persistence", () => {
       defaultAdvertisedEndpointKey: "desktop-core:lan:http",
       sidebarProjectScopeKeys: [],
       sidebarProjectScopeKey: null,
-      sidebarThreadDensity: "comfortable",
-      sidebarProjectsVisible: true,
       pullRequestMergeMethod: "merge",
     });
     expect(parsePersistedState(persisted)).toEqual({

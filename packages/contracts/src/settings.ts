@@ -429,7 +429,6 @@ export const ClientSettingsSchema = Schema.Struct({
   chatBackgroundImage: ChatBackgroundImage.pipe(Schema.withDecodingDefault(Effect.succeed(null))),
   chatBackgroundDim: ChatBackgroundDim.pipe(Schema.withDecodingDefault(Effect.succeed(0.65))),
   chatBackgroundTexture: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
-  chatTabsEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   // KCA fork: notifications default on (upstream defaults both off).
   notificationMode: NotificationMode.pipe(
     Schema.withDecodingDefault(Effect.succeed("notifications" as const)),
@@ -598,12 +597,7 @@ export const ClientSettingsSchema = Schema.Struct({
   sidebarRowLayout: Schema.Record(Schema.String, Schema.Array(Schema.String)).pipe(
     Schema.withDecodingDefault(Effect.succeed({})),
   ),
-  // Opt-in for the removed legacy sidebar. Still read so those users land in
-  // the boring sidebar; the boring sidebar toggle clears it.
-  legacySidebarEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
-  sidebarWorkingShelfEnabled: Schema.Boolean.pipe(
-    Schema.withDecodingDefault(Effect.succeed(false)),
-  ),
+  sidebarWorkingShelfEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   sidebarProjectGroupingMode: SidebarProjectGroupingMode.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_SIDEBAR_PROJECT_GROUPING_MODE)),
   ),
@@ -2202,7 +2196,6 @@ export const ClientSettingsPatch = Schema.Struct({
   chatBackgroundImage: Schema.optionalKey(ChatBackgroundImage),
   chatBackgroundDim: Schema.optionalKey(ChatBackgroundDim),
   chatBackgroundTexture: Schema.optionalKey(Schema.Boolean),
-  chatTabsEnabled: Schema.optionalKey(Schema.Boolean),
   notificationMode: Schema.optionalKey(NotificationMode),
   inAppNotificationsEnabled: Schema.optionalKey(Schema.Boolean),
   diffColorScheme: Schema.optionalKey(DiffColorScheme),
@@ -2270,7 +2263,6 @@ export const ClientSettingsPatch = Schema.Struct({
   threadDetailsItems: Schema.optionalKey(Schema.Record(Schema.String, Schema.Boolean)),
   threadDetailsOrder: Schema.optionalKey(Schema.Array(Schema.String)),
   sidebarRowLayout: Schema.optionalKey(Schema.Record(Schema.String, Schema.Array(Schema.String))),
-  legacySidebarEnabled: Schema.optionalKey(Schema.Boolean),
   sidebarWorkingShelfEnabled: Schema.optionalKey(Schema.Boolean),
   sidebarProjectGroupingMode: Schema.optionalKey(SidebarProjectGroupingMode),
   sidebarProjectGroupingOverrides: Schema.optionalKey(
