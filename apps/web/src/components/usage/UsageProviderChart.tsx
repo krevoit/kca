@@ -7,8 +7,11 @@ import type { DailyTotals, HourlyTotals } from "@t3tools/shared/usageMerge";
 import {
   formatDayShort,
   formatHourShort,
+  formatMonthShort,
   formatTokens,
   formatUsd,
+  rollUpDailyTotals,
+  type UsagePeriod,
 } from "@t3tools/shared/usageFormat";
 import { formatRelativeHourShort } from "@t3tools/shared/usageFormatCopy";
 import { cn } from "~/lib/utils";
@@ -32,9 +35,24 @@ interface UsageProviderChartProps {
   readonly hourly: readonly HourlyTotals[];
   readonly metric: UsageChartMetric;
   readonly referenceTime: string | undefined;
-  readonly resolution: "day" | "hour";
+  /** `days` lists period starts; week and month resolutions sum `daily` into them. */
+  readonly resolution: UsagePeriod | "hour";
   readonly timeZone: string;
   readonly hour12: boolean;
+}
+
+/** Names a day, a week starting on `day`, or the month containing it. */
+export function usagePeriodLabel(
+  gt: ReturnType<typeof useGT>,
+  day: string,
+  period: UsagePeriod,
+  locale: string,
+): string {
+  if (period === "month") return formatMonthShort(day, locale);
+  if (period === "day") return formatDayShort(day, locale);
+  const end = new Date(`${day}T00:00:00Z`);
+  end.setUTCDate(end.getUTCDate() + 6);
+  return gt`${{ start: formatDayShort(day, locale) }} to ${{ end: formatDayShort(end.toISOString().slice(0, 10), locale) }}`;
 }
 
 export interface DayColumn {
@@ -434,7 +452,8 @@ export function UsageProviderChart({
   const locale = useLocale();
   const m = useMessages();
   const periods = resolution === "hour" ? hours : days;
-  const totals: readonly (DailyTotals | HourlyTotals)[] = resolution === "hour" ? hourly : daily;
+  const totals: readonly (DailyTotals | HourlyTotals)[] =
+    resolution === "hour" ? hourly : rollUpDailyTotals(daily, resolution);
   const byPeriod = new Map(
     totals.map((entry) => ["hourStart" in entry ? entry.hourStart : entry.day, entry]),
   );
@@ -453,11 +472,15 @@ export function UsageProviderChart({
   const formatPeriod = (period: string) =>
     resolution === "hour"
       ? formatHourShort(period, timeZone, hour12, locale)
-      : formatDayShort(period, locale);
+      : resolution === "month"
+        ? formatMonthShort(period, locale)
+        : formatDayShort(period, locale);
   const formatTooltipPeriod = (period: string) =>
-    resolution === "hour" && referenceTime !== undefined
-      ? formatRelativeHourShort(period, referenceTime, timeZone, hour12, m, locale)
-      : formatPeriod(period);
+    resolution === "hour"
+      ? referenceTime !== undefined
+        ? formatRelativeHourShort(period, referenceTime, timeZone, hour12, m, locale)
+        : formatPeriod(period)
+      : usagePeriodLabel(gt, period, resolution, locale);
 
   return (
     <div className="flex flex-col gap-1">
@@ -551,13 +574,29 @@ export function UsageProviderChart({
               ? metric === "tokens"
                 ? gt`Hourly processed tokens by provider`
                 : gt`Hourly cost by provider`
-              : metric === "tokens"
-                ? gt`Daily processed tokens by provider`
-                : gt`Daily cost by provider`}
+              : resolution === "month"
+                ? metric === "tokens"
+                  ? gt`Monthly processed tokens by provider`
+                  : gt`Monthly cost by provider`
+                : resolution === "week"
+                  ? metric === "tokens"
+                    ? gt`Weekly processed tokens by provider`
+                    : gt`Weekly cost by provider`
+                  : metric === "tokens"
+                    ? gt`Daily processed tokens by provider`
+                    : gt`Daily cost by provider`}
           </caption>
           <thead>
             <tr>
-              <th scope="col">{resolution === "hour" ? gt`Hour` : gt`Day`}</th>
+              <th scope="col">
+                {resolution === "hour"
+                  ? gt`Hour`
+                  : resolution === "month"
+                    ? gt`Month`
+                    : resolution === "week"
+                      ? gt`Week`
+                      : gt`Day`}
+              </th>
               {providers.map((provider) => (
                 <th key={provider} scope="col">
                   {PROVIDER_PRESENTATION[provider].label}

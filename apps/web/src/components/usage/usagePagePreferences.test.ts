@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { readUsagePagePreferences, saveUsagePagePreferences } from "./usagePagePreferences";
+import { USAGE_ALL_TIME_SINCE_DAY } from "@t3tools/shared/usageFormat";
+
+import {
+  makeUsagePageWindow,
+  readUsagePagePreferences,
+  saveUsagePagePreferences,
+} from "./usagePagePreferences";
 
 const key = "t3code:usage-page-preferences:v1";
 let values: Map<string, string>;
@@ -30,6 +36,18 @@ describe("Usage page preferences", () => {
 
     values.set(key, '{"metric":"tokens","windowDays":30}');
     expect(readUsagePagePreferences()).toEqual({ metric: "tokens", windowDays: 30 });
+  });
+
+  it("remembers the all-time period and requests a daily window without a real lower bound", () => {
+    saveUsagePagePreferences({ metric: "cost", windowDays: "all" });
+    expect(readUsagePagePreferences()).toEqual({ metric: "cost", windowDays: "all" });
+
+    const window = makeUsagePageWindow("all", new Date("2026-08-11T12:00:00Z"));
+    expect(window.sinceDay).toBe(USAGE_ALL_TIME_SINCE_DAY);
+    expect(window.resolution).toBe("day");
+    expect(window.untilDay).toBe(
+      makeUsagePageWindow(30, new Date("2026-08-11T12:00:00Z")).untilDay,
+    );
   });
 
   // regression: #10189 an invalid saved usage selection was never replaced

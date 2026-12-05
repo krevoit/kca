@@ -404,6 +404,57 @@ describe("usage pricing", () => {
     );
   });
 
+  it("prices first-party models at their published rates without a fetched table", () => {
+    const table = withBuiltinRates(parseRateTable({}));
+    const perMillion = (model: string) => {
+      const found = lookupRate(table, model);
+      return (
+        found && {
+          input: found.inputCostPerToken * 1_000_000,
+          output: found.outputCostPerToken * 1_000_000,
+          cacheRead: found.cacheReadCostPerToken * 1_000_000,
+          cacheWrite: found.cacheCreationCostPerToken * 1_000_000,
+          cacheWrite1h: found.cacheCreation1hCostPerToken * 1_000_000,
+        }
+      );
+    };
+    const close = (value: Record<string, number> | null, expected: Record<string, number>) => {
+      expect(value).not.toBeNull();
+      for (const [key, rate] of Object.entries(expected)) expect(value![key]).toBeCloseTo(rate, 9);
+    };
+
+    close(perMillion("claude-opus-5-5"), {
+      input: 4,
+      output: 20,
+      cacheRead: 0.2,
+      cacheWrite: 5,
+      cacheWrite1h: 8,
+    });
+    close(perMillion("claude-sonnet-5-5[1m]"), { input: 2, output: 10, cacheRead: 0.1 });
+    close(perMillion("claude-fable-5-2"), { input: 8, output: 40, cacheRead: 0.2, cacheWrite: 10 });
+    close(perMillion("claude-opus-4-1-20250805"), { input: 15, output: 75, cacheRead: 1.5 });
+    close(perMillion("gpt-5.5"), { input: 5, output: 30, cacheRead: 0.5, cacheWrite: 5 });
+    close(perMillion("gemini-4-carbon"), { input: 4, output: 20, cacheRead: 0.2 });
+    close(perMillion("grok-4.7"), { input: 2, output: 6, cacheRead: 0.5 });
+    close(perMillion("muse-spark-1.3"), { input: 1.25, output: 4.25, cacheRead: 0.15 });
+
+    // Fast mode doubles Opus 5.5; 1M of each category is $4 + $0.20 + $5 + $20 standard.
+    const fast = priceUsage(table, record("claude-opus-5-5", null, "fast"));
+    expect(fast.costUsd).toBeCloseTo(2 * 29.2, 9);
+    expect(fast.speedPremiumUsd).toBeCloseTo(29.2, 9);
+
+    // A 3M-token prompt crosses Haiku 5.5's 100K tier, which bills every category at 5x.
+    expect(priceUsage(table, record("claude-haiku-5-5")).costUsd).toBeCloseTo(
+      5 * (0.1 + 0.01 + 0.125 + 0.5),
+      9,
+    );
+    // GPT long context doubles input rates and adds half to output.
+    expect(priceUsage(table, record("gpt-6.1-sol")).costUsd).toBeCloseTo(
+      2 * (2 + 0.1 + 2) + 1.5 * 10,
+      9,
+    );
+  });
+
   it("prices free-tier models at their paid counterpart's rate", () => {
     const table = withBuiltinRates(parseRateTable({ "deepseek-v4-flash": rate(1) }));
 

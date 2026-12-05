@@ -17,6 +17,12 @@ export const WINDOW_OPTIONS = [
   { days: 90, label: msg("90 days"), command: "usage.period.quarter" },
 ] as const;
 
+/** Every period the Usage page offers; all time has no default shortcut command. */
+export const PERIOD_OPTIONS = [
+  ...WINDOW_OPTIONS,
+  { days: "all", label: msg("All time"), command: null },
+] as const;
+
 export function resolveUsageShortcut(
   event: ShortcutEventLike & { target: EventTarget | null },
   keybindings: ResolvedKeybindingsConfig,

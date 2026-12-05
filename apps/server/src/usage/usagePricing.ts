@@ -214,44 +214,313 @@ function sameTokenRates(a: TokenRates | null, b: TokenRates | null): boolean {
   );
 }
 
-// Built-in rates for paid models the LiteLLM table does not carry (yet).
-const BUILTIN_RATES_PER_MILLION: ReadonlyArray<{
+interface BuiltinRate {
   readonly models: ReadonlyArray<string>;
   readonly input: number;
   readonly output: number;
-  readonly cacheRead: number;
-}> = [
+  /** Unpublished cache rates fall back to the input rate, and a 1-hour write to the 5-minute one. */
+  readonly cacheRead?: number;
+  readonly cacheWrite?: number;
+  readonly cacheWrite1h?: number;
+  /** Multiples of every rate, including any context tier. */
+  readonly fast?: number;
+  readonly ultrafast?: number;
+  /** A request whose prompt exceeds `aboveTokens` pays these multiples; cache rates follow input. */
+  readonly longContext?: {
+    readonly aboveTokens: number;
+    readonly input: number;
+    readonly output: number;
+  };
+}
+
+// Anthropic bills 5-minute cache writes at 1.25x input and 1-hour writes at 2x.
+function claude(
+  models: ReadonlyArray<string>,
+  input: number,
+  output: number,
+  cacheRead: number,
+  extra: Pick<BuiltinRate, "fast" | "longContext"> = {},
+): BuiltinRate {
+  return {
+    models,
+    input,
+    output,
+    cacheRead,
+    cacheWrite: input * 1.25,
+    cacheWrite1h: input * 2,
+    ...extra,
+  };
+}
+
+const OPENAI_LONG_CONTEXT = { aboveTokens: 272_000, input: 2, output: 1.5 } as const;
+const GROK_LONG_CONTEXT = { aboveTokens: 200_000, input: 2, output: 2 } as const;
+
+// First-party list prices (USD/MTok) for when the LiteLLM table is unavailable or lacks a model;
+// fetched rates win. Sources: platform.claude.com/docs/en/about-claude/pricing,
+// developers.openai.com/api/docs/pricing, aistudio.google.com/docs/pricing,
+// docs.grok.com/docs/models, dev.meta.ai/docs/pricing-rate-limits.
+const BUILTIN_RATES_PER_MILLION: ReadonlyArray<BuiltinRate> = [
+  claude(["claude-fable-5-2", "claude-mythos-5-2"], 8, 40, 0.2, { fast: 2 }),
+  claude(["claude-fable-5-1", "claude-mythos-5-1"], 10, 50, 0.25),
+  claude(["claude-fable-5", "claude-mythos-5"], 10, 50, 1),
+  claude(["claude-opus-5-5"], 4, 20, 0.2, { fast: 2 }),
+  claude(["claude-opus-5"], 5, 25, 0.5, { fast: 2 }),
+  claude(
+    [
+      "claude-opus-4-8",
+      "claude-opus-4-7",
+      "claude-opus-4-6",
+      "claude-opus-4-5",
+      "claude-opus-4-5-20251101",
+    ],
+    5,
+    25,
+    0.5,
+  ),
+  claude(
+    ["claude-opus-4-1", "claude-opus-4-1-20250805", "claude-opus-4-0", "claude-opus-4-20250514"],
+    15,
+    75,
+    1.5,
+  ),
+  claude(["claude-sonnet-5-5"], 2, 10, 0.1),
+  claude(["claude-sonnet-5"], 2, 10, 0.2),
+  claude(
+    [
+      "claude-sonnet-4-6",
+      "claude-sonnet-4-5",
+      "claude-sonnet-4-5-20250929",
+      "claude-sonnet-4-0",
+      "claude-sonnet-4-20250514",
+    ],
+    3,
+    15,
+    0.3,
+  ),
+  claude(["claude-haiku-5-5"], 0.1, 0.5, 0.01, {
+    longContext: { aboveTokens: 100_000, input: 5, output: 5 },
+  }),
+  claude(["claude-haiku-4-5", "claude-haiku-4-5-20251001"], 1, 5, 0.1),
+
+  {
+    models: ["gpt-6-astra"],
+    input: 10,
+    cacheRead: 1,
+    output: 50,
+    fast: 2,
+    ultrafast: 6,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-6.2-astra"],
+    input: 8,
+    cacheRead: 0.4,
+    output: 40,
+    fast: 2,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-6.1-sol"],
+    input: 2,
+    cacheRead: 0.1,
+    output: 10,
+    fast: 2,
+    ultrafast: 6,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-6.2-sol"],
+    input: 2,
+    cacheRead: 0.1,
+    output: 10,
+    fast: 2,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-6-sol"],
+    input: 2,
+    cacheRead: 0.2,
+    output: 10,
+    fast: 2,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-6.1-terra"],
+    input: 1,
+    cacheRead: 0.05,
+    output: 5,
+    fast: 2,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-6-luna"],
+    input: 0.1,
+    cacheRead: 0.01,
+    output: 0.5,
+    fast: 2,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-5.6-sol"],
+    input: 5,
+    cacheRead: 0.5,
+    output: 30,
+    fast: 2,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-5.6-terra"],
+    input: 2,
+    cacheRead: 0.2,
+    output: 12,
+    fast: 2,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-5.6-luna"],
+    input: 0.2,
+    cacheRead: 0.02,
+    output: 1.2,
+    fast: 2,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-5.5"],
+    input: 5,
+    cacheRead: 0.5,
+    output: 30,
+    fast: 2.5,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-5.4"],
+    input: 2.5,
+    cacheRead: 0.25,
+    output: 15,
+    fast: 2,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  {
+    models: ["gpt-5.5-pro", "gpt-5.4-pro"],
+    input: 30,
+    output: 180,
+    longContext: OPENAI_LONG_CONTEXT,
+  },
+  { models: ["gpt-5.4-mini"], input: 0.75, cacheRead: 0.075, output: 4.5, fast: 2 },
+  { models: ["gpt-5.4-nano"], input: 0.2, cacheRead: 0.02, output: 1.25 },
+  { models: ["gpt-5.3-codex", "gpt-5.2"], input: 1.75, cacheRead: 0.175, output: 14, fast: 2 },
+  { models: ["gpt-5.2-pro"], input: 21, output: 168 },
+  { models: ["gpt-5.1", "gpt-5"], input: 1.25, cacheRead: 0.125, output: 10, fast: 2 },
+  { models: ["gpt-5-mini"], input: 0.25, cacheRead: 0.025, output: 2, fast: 1.8 },
+  { models: ["gpt-5-nano"], input: 0.05, cacheRead: 0.005, output: 0.4 },
+  { models: ["gpt-5-pro"], input: 15, output: 120 },
+
+  // Gemini Priority is 1.8x Standard across the board.
+  {
+    models: ["gemini-4-carbon", "gemini-4-argon"],
+    input: 4,
+    cacheRead: 0.2,
+    output: 20,
+    fast: 1.8,
+  },
+  { models: ["gemini-4-neon"], input: 3, cacheRead: 0.15, output: 15, fast: 1.8 },
+  { models: ["gemini-4-hydrogen"], input: 1.5, cacheRead: 0.075, output: 7.5, fast: 1.8 },
+  {
+    models: ["gemini-3.1-pro-preview", "gemini-3.1-pro-preview-customtools"],
+    input: 2,
+    cacheRead: 0.2,
+    output: 12,
+    fast: 1.8,
+    longContext: { aboveTokens: 200_000, input: 2, output: 1.5 },
+  },
+  { models: ["gemini-3.5-flash-lite"], input: 0.3, cacheRead: 0.03, output: 2.5, fast: 1.8 },
+  { models: ["gemini-3.1-flash-lite"], input: 0.25, cacheRead: 0.025, output: 1.5, fast: 1.8 },
+  { models: ["gemini-3-flash-preview"], input: 0.5, cacheRead: 0.05, output: 3, fast: 1.8 },
+  { models: ["gemini-2.5-flash-lite"], input: 0.1, cacheRead: 0.01, output: 0.4, fast: 1.8 },
+
+  {
+    models: ["grok-4.7", "grok-4.6"],
+    input: 2,
+    cacheRead: 0.5,
+    output: 6,
+    longContext: GROK_LONG_CONTEXT,
+  },
+  { models: ["grok-4.5"], input: 2, cacheRead: 0.3, output: 6, longContext: GROK_LONG_CONTEXT },
+  {
+    models: [
+      "grok-4.3",
+      "grok-4.20-0309-reasoning",
+      "grok-4.20-0309-non-reasoning",
+      "grok-4.20-multi-agent-0309",
+    ],
+    input: 1.25,
+    cacheRead: 0.2,
+    output: 2.5,
+    longContext: GROK_LONG_CONTEXT,
+  },
+
+  { models: ["muse-wonder-1.0"], input: 4, cacheRead: 0.2, output: 20 },
+  {
+    models: ["muse-spark-1.1", "muse-spark-1.2", "muse-spark-1.3"],
+    input: 1.25,
+    cacheRead: 0.15,
+    output: 4.25,
+  },
   {
     models: ["muse-spark-1.2-contributor", "muse-spark-1.3-contributor"],
     input: 0.1,
-    output: 0.2,
     cacheRead: 0.002,
+    output: 0.2,
   },
   {
-    models: ["muse-spark-1.2", "muse-spark-1.3"],
-    input: 1.25,
-    output: 4.25,
-    cacheRead: 0.15,
+    models: ["muse-ember-1.0"],
+    input: 0.1,
+    cacheRead: 0.004,
+    output: 0.5,
+    longContext: { aboveTokens: 200_000, input: 3, output: 3 },
   },
 ];
+
+function builtinTokenRates(entry: BuiltinRate, inputMultiple = 1, outputMultiple = 1): TokenRates {
+  const perToken = (perMillion: number, multiple: number) => (perMillion * multiple) / 1_000_000;
+  const cacheWrite = entry.cacheWrite ?? entry.input;
+  return {
+    inputCostPerToken: perToken(entry.input, inputMultiple),
+    outputCostPerToken: perToken(entry.output, outputMultiple),
+    cacheReadCostPerToken: perToken(entry.cacheRead ?? entry.input, inputMultiple),
+    cacheCreationCostPerToken: perToken(cacheWrite, inputMultiple),
+    cacheCreation1hCostPerToken: perToken(entry.cacheWrite1h ?? cacheWrite, inputMultiple),
+  };
+}
+
+function builtinSpeedRates(entry: BuiltinRate, standard: TokenRates): SpeedRates {
+  return {
+    ...standard,
+    fast: entry.fast === undefined ? null : scaleTokenRates(standard, entry.fast),
+    ultrafast: entry.ultrafast === undefined ? null : scaleTokenRates(standard, entry.ultrafast),
+  };
+}
 
 export function builtinRateTable(): RateTable {
   const table = new Map<string, ModelRate>();
   for (const entry of BUILTIN_RATES_PER_MILLION) {
-    for (const model of entry.models) {
-      table.set(model, {
-        inputCostPerToken: entry.input / 1_000_000,
-        outputCostPerToken: entry.output / 1_000_000,
-        cacheReadCostPerToken: entry.cacheRead / 1_000_000,
-        // Unpublished: price cache creation at the input rate.
-        cacheCreationCostPerToken: entry.input / 1_000_000,
-        cacheCreation1hCostPerToken: entry.input / 1_000_000,
-        // No published fast or context tiers for these models.
-        fast: null,
-        ultrafast: null,
-        contextTiers: [],
-      });
-    }
+    const { longContext } = entry;
+    const rate: ModelRate = {
+      ...builtinSpeedRates(entry, builtinTokenRates(entry)),
+      contextTiers:
+        longContext === undefined
+          ? []
+          : [
+              {
+                thresholdTokens: longContext.aboveTokens,
+                rate: builtinSpeedRates(
+                  entry,
+                  builtinTokenRates(entry, longContext.input, longContext.output),
+                ),
+              },
+            ],
+    };
+    for (const model of entry.models) table.set(model, rate);
   }
   return table;
 }

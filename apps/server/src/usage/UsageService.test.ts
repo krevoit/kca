@@ -53,6 +53,7 @@ import * as AntigravityUsage from "../provider/Drivers/AntigravityUsage.ts";
 import * as ProviderHostLive from "../provider/ProviderHostLive.ts";
 import { totalTokens, type UsageRecord } from "@t3tools/provider-core/server/usage";
 import * as UsageService from "./UsageService.ts";
+import { builtinRateTable } from "./usagePricing.ts";
 import { DESKTOP_HOST_SCOPE_ENV, physicalSourceIdOf } from "./usageTranscriptReader.ts";
 import * as MuseSdk from "../../../../packages/provider-muse/src/server/sdk.ts";
 import { MuseUsageHome } from "@t3tools/provider-muse/server";
@@ -4526,7 +4527,7 @@ describe("UsageService", () => {
 
         const summary = yield* service.readSummary(WINDOW);
         assert.strictEqual(summary.pricing.status, "fresh");
-        assert.strictEqual(summary.pricing.knownModels, 5);
+        assert.strictEqual(summary.pricing.knownModels, builtinRateTable().size);
         assert.closeTo(summary.buckets[0]?.costUsd ?? -1, 0.00035, 1e-12);
         assert.deepStrictEqual(
           requests.map((request) => request.url),

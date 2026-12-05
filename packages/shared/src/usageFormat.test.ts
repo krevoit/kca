@@ -3,12 +3,18 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import type { UsageSource } from "@t3tools/contracts";
 
 import {
+  USAGE_ALL_TIME_SINCE_DAY,
+  enumeratePeriods,
   formatDateTimeShort,
   formatHourShort,
+  formatMonthShort,
   formatPercent,
   formatTokens,
   formatUsd,
+  makeAllTimeWindow,
   makeWindow,
+  rollUpDailyTotals,
+  usagePeriodFor,
   usageSourceMessages,
 } from "./usageFormat.ts";
 import { usageSourceMessages as localizedUsageSourceMessages } from "./usageFormatCopy.ts";
@@ -248,6 +254,70 @@ describe("hourly usage formatting", () => {
     } finally {
       resolvedOptions.mockRestore();
     }
+  });
+});
+
+describe("long usage spans", () => {
+  it("builds a daily all-time window that ends today", () => {
+    const now = new Date("2026-08-11T12:37:42.123Z");
+    const window = makeAllTimeWindow(now);
+
+    expect(window.sinceDay).toBe(USAGE_ALL_TIME_SINCE_DAY);
+    expect(window.untilDay).toBe(makeWindow(30, now).untilDay);
+    expect(window.resolution).toBe("day");
+    expect(window.sinceTime).toBeUndefined();
+  });
+
+  it("keeps the fixed windows daily and groups longer spans into weeks or months", () => {
+    expect(usagePeriodFor("2026-05-14", "2026-08-11")).toBe("day");
+    expect(usagePeriodFor("2026-03-01", "2026-08-11")).toBe("week");
+    expect(usagePeriodFor("2024-01-15", "2026-08-11")).toBe("month");
+    expect(usagePeriodFor(USAGE_ALL_TIME_SINCE_DAY, "2026-08-11")).toBe("month");
+  });
+
+  it("lists ISO weeks and calendar months covering the span", () => {
+    // 2026-08-11 is a Tuesday; its week starts Monday 2026-08-10.
+    expect(enumeratePeriods("2026-07-29", "2026-08-11", "week")).toEqual([
+      "2026-07-27",
+      "2026-08-03",
+      "2026-08-10",
+    ]);
+    expect(enumeratePeriods("2025-11-30", "2026-02-01", "month")).toEqual([
+      "2025-11-01",
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+    ]);
+    // A 26-year sentinel span stays a few hundred points instead of ~9,700 days.
+    expect(enumeratePeriods(USAGE_ALL_TIME_SINCE_DAY, "2026-08-11", "month")).toHaveLength(320);
+  });
+
+  it("sums daily totals into the period that contains each day", () => {
+    const day = (date: string, codex: number, claude: number) => ({
+      day: date,
+      costUsd: codex + claude,
+      totalTokens: (codex + claude) * 10,
+      byProvider: new Map([
+        ["codex" as const, { costUsd: codex, totalTokens: codex * 10 }],
+        ["claude" as const, { costUsd: claude, totalTokens: claude * 10 }],
+      ]),
+    });
+    const months = rollUpDailyTotals(
+      [day("2026-01-30", 1, 2), day("2026-01-31", 3, 0), day("2026-02-02", 5, 1)],
+      "month",
+    );
+
+    expect(months.map((entry) => [entry.day, entry.costUsd, entry.totalTokens])).toEqual([
+      ["2026-01-01", 6, 60],
+      ["2026-02-01", 6, 60],
+    ]);
+    expect(months[0]?.byProvider.get("codex")).toEqual({ costUsd: 4, totalTokens: 40 });
+    expect(rollUpDailyTotals(months, "day")).toBe(months);
+  });
+
+  it("formats a month with its year", () => {
+    expect(formatMonthShort("2026-03-01")).toBe("Mar 2026");
+    expect(formatMonthShort("2026-03-17")).toBe("Mar 2026");
   });
 });
 

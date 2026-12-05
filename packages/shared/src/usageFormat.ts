@@ -1,12 +1,13 @@
 // @effect-diagnostics globalDate:off -- Usage windows are calendar days in the viewer's zone, derived from wall-clock "now" via Intl.
 import {
   UsageDay,
+  type UsageProviderKind,
   type UsageResolution,
   type UsageSource,
   type UsageSummaryInput,
 } from "@t3tools/contracts";
 
-import { sourceIdentity } from "./usageMerge.ts";
+import { sourceIdentity, type DailyTotals } from "./usageMerge.ts";
 
 const CURRENCY = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -208,6 +209,97 @@ export function enumerateDays(sinceDay: string, untilDay: string): readonly stri
   return days;
 }
 
+/** Chart granularity for a daily window; long spans group into weeks or months. */
+export type UsagePeriod = "day" | "week" | "month";
+
+const DAY_MS = 86_400_000;
+
+export function usagePeriodFor(sinceDay: string, untilDay: string): UsagePeriod {
+  const spanDays =
+    (Date.parse(`${untilDay}T00:00:00Z`) - Date.parse(`${sinceDay}T00:00:00Z`)) / DAY_MS;
+  if (!(spanDays >= 92)) return "day";
+  return spanDays < 366 ? "week" : "month";
+}
+
+/** The day a period starts on: the day itself, its ISO week's Monday, or the 1st of its month. */
+function usagePeriodStart(day: string, period: UsagePeriod): string {
+  if (period === "day") return day;
+  if (period === "month") return `${day.slice(0, 7)}-01`;
+  const date = new Date(`${day}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return day;
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  return date.toISOString().slice(0, 10);
+}
+
+export function enumeratePeriods(
+  sinceDay: string,
+  untilDay: string,
+  period: UsagePeriod,
+): readonly string[] {
+  if (period === "day") return enumerateDays(sinceDay, untilDay);
+  const periods: string[] = [];
+  const end = usagePeriodStart(untilDay, period);
+  const cursor = new Date(`${usagePeriodStart(sinceDay, period)}T00:00:00Z`);
+  if (Number.isNaN(cursor.getTime())) return periods;
+  for (let start = cursor.toISOString().slice(0, 10); start <= end;) {
+    periods.push(start);
+    if (period === "week") cursor.setUTCDate(cursor.getUTCDate() + 7);
+    else cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+    start = cursor.toISOString().slice(0, 10);
+  }
+  return periods;
+}
+
+/** Sums daily totals into the periods {@link enumeratePeriods} lists, keyed by period start. */
+export function rollUpDailyTotals(
+  daily: readonly DailyTotals[],
+  period: UsagePeriod,
+): readonly DailyTotals[] {
+  if (period === "day") return daily;
+  const byPeriod = new Map<
+    string,
+    {
+      costUsd: number;
+      totalTokens: number;
+      byProvider: Map<UsageProviderKind, { costUsd: number; totalTokens: number }>;
+    }
+  >();
+  for (const entry of daily) {
+    const key = usagePeriodStart(entry.day, period);
+    let totals = byPeriod.get(key);
+    if (totals === undefined) {
+      totals = { costUsd: 0, totalTokens: 0, byProvider: new Map() };
+      byPeriod.set(key, totals);
+    }
+    totals.costUsd += entry.costUsd;
+    totals.totalTokens += entry.totalTokens;
+    for (const [provider, value] of entry.byProvider) {
+      const sum = totals.byProvider.get(provider) ?? { costUsd: 0, totalTokens: 0 };
+      totals.byProvider.set(provider, {
+        costUsd: sum.costUsd + value.costUsd,
+        totalTokens: sum.totalTokens + value.totalTokens,
+      });
+    }
+  }
+  return [...byPeriod]
+    .map(([day, totals]) => ({ day, ...totals }))
+    .sort((a, b) => a.day.localeCompare(b.day));
+}
+
+/** Abbreviated month and year, such as "Mar 2026". */
+export function formatMonthShort(day: string, locale?: string): string {
+  const date = new Date(`${day.slice(0, 7)}-01T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return day;
+  return dateTimeFormatter(formatLocale(locale), {
+    timeZone: "UTC",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
+/** Sentinel lower bound for an all-time window; servers keep only days with usage. */
+export const USAGE_ALL_TIME_SINCE_DAY = "2000-01-01";
+
 const HOUR_MS = 60 * 60 * 1000;
 
 const dateTimeFormatters = new Map<string, Intl.DateTimeFormat>();
@@ -337,6 +429,11 @@ export function formatRelativeHourShort(
 
   if (calendarDaysAgo === 0 || calendarDaysAgo === 1) return relativeDay(hour, calendarDaysAgo);
   return formatDateTimeShort(hourStart, timeZone, hour12, locale);
+}
+
+/** A daily window from {@link USAGE_ALL_TIME_SINCE_DAY} through today. */
+export function makeAllTimeWindow(now = new Date()): UsageSummaryInput {
+  return { ...makeWindow(1, now), sinceDay: UsageDay.make(USAGE_ALL_TIME_SINCE_DAY) };
 }
 
 export function makeWindow(

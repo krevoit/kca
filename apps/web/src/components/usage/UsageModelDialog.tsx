@@ -1,5 +1,10 @@
 import { T, useGT, useLocale, Var, plural, part } from "gt-react";
-import { formatPercent, formatTokens, formatUsd } from "@t3tools/shared/usageFormat";
+import {
+  formatPercent,
+  formatTokens,
+  formatUsd,
+  type UsagePeriod,
+} from "@t3tools/shared/usageFormat";
 import { isModelCostUnknown, type ModelTotals } from "@t3tools/shared/usageMerge";
 
 import { mergeAnsweredUsage, type EnvironmentUsageStatus } from "../../state/usage";
@@ -28,7 +33,7 @@ import { PROVIDER_PRESENTATION } from "./usageProviders";
 export interface UsageChartWindow {
   readonly days: readonly string[];
   readonly hours: readonly string[];
-  readonly resolution: "day" | "hour";
+  readonly resolution: UsagePeriod | "hour";
   readonly timeZone: string;
   readonly referenceTime: string | undefined;
   readonly hour12: boolean;

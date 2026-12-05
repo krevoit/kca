@@ -71,6 +71,25 @@ function aggregate(
 }
 
 describe("UsageAggregator", () => {
+  it("keeps every active day of an all-time window and none of its empty ones", () => {
+    const aggregator = new UsageAggregator({
+      timeZone: "UTC",
+      sinceDay: "2000-01-01",
+      untilDay: "2026-08-31",
+      rates,
+    });
+    for (const at of ["2021-03-04T10:00:00Z", "2024-11-30T23:59:00Z", "2026-08-07T04:05:13Z"]) {
+      expect(aggregator.add(record({ timestampMs: Date.parse(at) }))).toBe(true);
+    }
+    expect(aggregator.add(record({ timestampMs: Date.parse("1999-12-31T12:00:00Z") }))).toBe(false);
+
+    expect(aggregator.finish().buckets.map((bucket) => bucket.day)).toEqual([
+      "2021-03-04",
+      "2024-11-30",
+      "2026-08-07",
+    ]);
+  });
+
   it("splits a bucket's cost by category and speed", () => {
     const [bucket] = aggregate([record(), record({ speed: "fast" })]).buckets;
 

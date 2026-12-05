@@ -57,3 +57,33 @@ it.each([
     expect(tooltipLabel()).toBe(labelAt(to, after));
   },
 );
+
+it("sums daily usage into the monthly columns an all-time span charts", async () => {
+  await using screen = await render(
+    <div style={{ width: 960 }}>
+      <UsageProviderChart
+        providers={["codex"]}
+        days={["2026-08-01", "2026-09-01", "2026-10-01"]}
+        daily={daily}
+        hours={[]}
+        hourly={[]}
+        metric="cost"
+        referenceTime={undefined}
+        resolution="month"
+        timeZone="UTC"
+        hour12={false}
+      />
+    </div>,
+  );
+  const rows = [...screen.container.querySelectorAll("tbody tr")].map((row) =>
+    [...row.children].map((cell) => cell.textContent),
+  );
+
+  // August holds days 1-31 of the fixture, September 32-61, and October 62-90.
+  expect(screen.container.querySelector("caption")?.textContent).toBe("Monthly cost by provider");
+  expect(rows).toEqual([
+    ["Aug 2026", "$496.00"],
+    ["Sep 2026", "$1,395.00"],
+    ["Oct 2026", "$2,204.00"],
+  ]);
+});
