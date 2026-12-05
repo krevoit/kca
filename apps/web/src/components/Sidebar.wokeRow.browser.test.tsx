@@ -54,6 +54,8 @@ it.each([
     __setClientSettingsForTests({
       ...DEFAULT_CLIENT_SETTINGS,
       boringSidebarEnabled,
+      // The fork's default legacy sidebar would render folder rows in both cases.
+      legacySidebarEnabled: false,
       onboardingCompletedAt: "2026-01-01T00:00:00.000Z",
     });
     const router = getRouter(createMemoryHistory({ initialEntries: ["/"] }));

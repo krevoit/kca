@@ -51,8 +51,9 @@ it("shows the titled preview inside and outside search results from a collapsed 
     // AppRoot brings its own router.
     router: false,
   });
-  const folder = page.getByRole("button", { name: /^render/ });
-  await expect.element(folder).toHaveAttribute("aria-expanded", "true");
+  // The projects rail also lists the project as a button, so match the expanded folder header.
+  const folder = page.getByRole("button", { name: /^render/, expanded: true });
+  await expect.element(folder).toBeInTheDocument();
   // A removed row fades out as a clone without its test id, so match the live row only.
   const secondRow = page.getByTestId("sidebar-row-folder").filter({ hasText: second.title });
   await expect.element(secondRow).toBeInTheDocument();

@@ -47,7 +47,8 @@ function ChatTabItem({
   const gt = useGT();
   const shell = useThreadShell(tab);
   const environment = useEnvironment(tab.environmentId);
-  const status = useThreadStatus(tab.draftId && !shell ? null : tab);
+  // Only the shown tab reads detail status: any other read keeps that thread's full detail stream alive.
+  const status = useThreadStatus(!active || (tab.draftId && !shell) ? null : tab);
   const button = useRef<HTMLButtonElement>(null);
   const close = useChatTabsStore((state) => state.close);
   const open = useChatTabsStore((state) => state.open);
