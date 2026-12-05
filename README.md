@@ -44,8 +44,8 @@ What the fork changes:
   its threads, flat and uncapped, or All for the grouped tree. **Thread
   density** under **Settings → General** switches comfortable and compact
   thread rows.
-- **Binaries from this repo.** Linux AppImage + `.deb` and Apple Silicon DMG
-  are built by this repo's Release workflow, and the desktop app auto-updates
+- **Binaries from this repo.** Linux AppImage + `.deb`, Apple Silicon DMG and
+  Windows x64 installer are built by this repo's Release workflow, and the desktop app auto-updates
   from `krevoit/kca` releases. Server self-update and remote-install messages
   reference the `kca-code` npm package (not upstream `t3`).
 
@@ -139,10 +139,10 @@ it beyond your LAN/Tailnet.
 
 #### Debian, Ubuntu (`.deb`)
 
-Download the `.deb` from [GitHub Releases](https://github.com/pingdotgg/t3code/releases), then:
+Download the `.deb` from [GitHub Releases](https://github.com/krevoit/kca/releases), then:
 
 ```bash
-sudo apt install ./T3-Code-*.deb
+sudo apt install ./KCA-*.deb
 ```
 
 #### Arch Linux (AUR)
@@ -317,8 +317,16 @@ machines simply contribute nothing until they reconnect.
    **Download manually** button to grab the DMG from the release page and
    replace the app yourself.
 
-Intel Macs are not shipped (no CI runners for them); the Linux AppImage/`.deb`
-and the Docker image cover the rest.
+Intel Macs are not shipped (no CI runners for them); the Linux AppImage/`.deb`,
+the Windows installer and the Docker image cover the rest.
+
+## 4. Windows (x64)
+
+Download `KCA-<version>-x64.exe` from the
+[releases page](https://github.com/krevoit/kca/releases) and run it. The
+installer is unsigned unless the release had Azure Trusted Signing secrets, so
+SmartScreen may ask you to confirm (**More info → Run anyway**). Windows on Arm
+is not shipped.
 
 ## Docs & development
 
@@ -327,8 +335,8 @@ and the Docker image cover the rest.
   [remote access](./docs/user/remote-access.md), and
   [running as a background service](./docs/user/background-service.md).
 - Releases (desktop, Docker) are cut from tags: `git tag v0.0.40 && git push origin v0.0.40`.
-  The Release workflow builds macOS arm64 DMG + Linux AppImage/`.deb` on
-  standard GitHub runners; npm/Vercel/AUR/finalize steps are opt-in via
+  The Release workflow builds macOS arm64 DMG, Linux AppImage/`.deb` and a
+  Windows x64 NSIS installer on standard GitHub runners; npm/Vercel/AUR/finalize steps are opt-in via
   `KCA_PUBLISH_NPM` / `KCA_DEPLOY_WEB` / `KCA_PUBLISH_AUR` / `KCA_FINALIZE` repo variables.
 - The npm package is `kca-code` (bin: `kca`), published with each release:
   run it without installing via `npx kca-code`, or `npm install -g kca-code`

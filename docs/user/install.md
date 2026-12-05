@@ -54,8 +54,10 @@ Download a release from [GitHub Releases](https://github.com/krevoit/kca/release
 | --------------------- | --------------------------------------------------------------------------- |
 | macOS (Apple Silicon) | `KCA-<version>-arm64.dmg`                                                   |
 | Debian / Ubuntu       | `sudo apt install ./KCA-<version>-amd64.deb` (an AppImage is published too) |
+| Windows (x64)         | Run `KCA-<version>-x64.exe`                                                 |
 
-- macOS builds are signed and notarized, so in-place updates work. Intel Macs and Windows are not shipped.
+- macOS builds are signed and notarized, so in-place updates work. Intel Macs and Windows on Arm are not shipped.
+- The Windows installer may be unsigned; if SmartScreen blocks it, choose **More info → Run anyway**.
 - The `.deb` updates itself and asks for your password to install each update. If your desktop has no password prompt, download the new `.deb` and install it the same way.
 
 ### The `kca` command

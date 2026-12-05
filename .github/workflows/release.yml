@@ -698,6 +698,36 @@ jobs:
       # desktop_linux_x64 saves the shared pnpm store on the same runner type.
       save_pnpm_store: false
 
+  # KCA fork: Windows x64 packages and signs on Linux (Azure Trusted Signing
+  # when its secrets are set, otherwise unsigned) and runs the native checks on
+  # a Windows runner. No CLI archive, so no bundled WSL runtime: the WSL
+  # backend launches from the mounted server tree instead.
+  desktop_win_x64:
+    name: Desktop Windows x64
+    needs: [preflight, relay_public_config, build_bundle]
+    if: ${{ !cancelled() && needs.preflight.result == 'success' && needs.relay_public_config.result == 'success' && needs.build_bundle.result == 'success' }}
+    uses: ./.github/workflows/release-desktop.yml
+    secrets: inherit
+    with:
+      version: ${{ needs.preflight.outputs.version }}
+      ref: ${{ needs.preflight.outputs.ref }}
+      release_channel: ${{ needs.preflight.outputs.release_channel }}
+      clerk_publishable_key: ${{ needs.relay_public_config.outputs.clerk_publishable_key }}
+      clerk_jwt_template: ${{ needs.relay_public_config.outputs.clerk_jwt_template }}
+      clerk_cli_oauth_client_id: ${{ needs.relay_public_config.outputs.clerk_cli_oauth_client_id }}
+      relay_url: ${{ needs.relay_public_config.outputs.relay_url }}
+      label: Windows x64
+      runner: ubuntu-24.04
+      verify_runner: windows-2025
+      platform: win
+      target: nsis
+      arch: x64
+      rust_target: x86_64-pc-windows-msvc
+      resource_key: win32-x64
+      cli_archive: false
+      # desktop_linux_x64 saves the shared pnpm store on the same runner type.
+      save_pnpm_store: false
+
   # A preview release stays a draft and sets no npm dist-tag, so a preview
   # never publishes the CLI.
   publish_cli:
@@ -716,8 +746,9 @@ jobs:
         desktop_mac_arm64,
         desktop_linux_x64,
         desktop_linux_deb,
+        desktop_win_x64,
       ]
-    if: ${{ !failure() && !cancelled() && vars.KCA_PUBLISH_NPM == 'true' && needs.preflight.outputs.release_channel != 'preview' && needs.preflight.result == 'success' && needs.relay_public_config.result == 'success' && needs.quality.result == 'success' && needs.desktop_mac_arm64.result == 'success' && needs.desktop_linux_x64.result == 'success' && needs.desktop_linux_deb.result == 'success' }}
+    if: ${{ !failure() && !cancelled() && vars.KCA_PUBLISH_NPM == 'true' && needs.preflight.outputs.release_channel != 'preview' && needs.preflight.result == 'success' && needs.relay_public_config.result == 'success' && needs.quality.result == 'success' && needs.desktop_mac_arm64.result == 'success' && needs.desktop_linux_x64.result == 'success' && needs.desktop_linux_deb.result == 'success' && needs.desktop_win_x64.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     # Matches the trusted publisher's environment, which admits only main and
@@ -791,9 +822,10 @@ jobs:
     # Do not publish a release until the shared quality gate passes. The npm
     # CLI publish remains opt-in, but a failed quality run must not leave a
     # release pointing at an unavailable CLI version.
-    # KCA fork: desktop jobs are mac-arm64 + linux AppImage/deb (no archives).
-    needs: [preflight, quality, desktop_mac_arm64, desktop_linux_x64, desktop_linux_deb]
-    if: ${{ !failure() && !cancelled() && needs.preflight.result == 'success' && needs.quality.result == 'success' && needs.desktop_mac_arm64.result == 'success' && needs.desktop_linux_x64.result == 'success' && needs.desktop_linux_deb.result == 'success' }}
+    # KCA fork: desktop jobs are mac-arm64, linux AppImage/deb and windows x64 (no archives).
+    needs:
+      [preflight, quality, desktop_mac_arm64, desktop_linux_x64, desktop_linux_deb, desktop_win_x64]
+    if: ${{ !failure() && !cancelled() && needs.preflight.result == 'success' && needs.quality.result == 'success' && needs.desktop_mac_arm64.result == 'success' && needs.desktop_linux_x64.result == 'success' && needs.desktop_linux_deb.result == 'success' && needs.desktop_win_x64.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -846,8 +878,8 @@ jobs:
       # the file entry whose name carries the running arch, so the per-arch
       # manifests the build jobs wrote are merged back into that one file.
       # KCA fork: upstream's merge-release-update-manifests.ts requires both
-      # macOS archs and both Windows archs. The fork ships macOS arm64 only and
-      # no Windows, so merge whichever pairs exist and pass singles through.
+      # macOS archs and both Windows archs. The fork ships macOS arm64 and
+      # Windows x64 only, so merge whichever pairs exist and pass singles through.
       - name: Merge macOS updater manifests
         if: needs.preflight.outputs.release_channel != 'preview'
         run: |
@@ -888,6 +920,7 @@ jobs:
             echo 'release-assets/*.zip'
             echo 'release-assets/*.AppImage'
             echo 'release-assets/*.deb'
+            echo 'release-assets/*.exe'
             if [[ "${{ needs.preflight.outputs.release_channel }}" != "preview" ]]; then
               echo 'release-assets/*.blockmap'
               echo 'release-assets/*.yml'
