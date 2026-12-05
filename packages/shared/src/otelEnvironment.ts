@@ -6,9 +6,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";
 
-import type { OtlpEndpointSource } from "@t3tools/contracts";
-
-import { OtlpHeadersFromString, OtlpProtocol, type SignalExport } from "./observability.ts";
+import { OtlpHeadersFromString, OtlpProtocol } from "./observability.ts";
 
 type OtlpSignalName = "TRACES" | "METRICS" | "LOGS";
 
@@ -317,99 +315,6 @@ export const load: Effect.Effect<OtelEnvironment> = Config.all({
   }),
   Effect.orDie,
 );
-
-// Variables CI services set on their runners. `CI=false` or `CI=0` means not CI.
-const CI_VARIABLES = [
-  "CI",
-  "GITHUB_ACTIONS",
-  "GITLAB_CI",
-  "CIRCLECI",
-  "TRAVIS",
-  "BUILDKITE",
-  "JENKINS_URL",
-  "TEAMCITY_VERSION",
-  "TF_BUILD",
-  "BITBUCKET_BUILD_NUMBER",
-  "CODEBUILD_BUILD_ID",
-  "DRONE",
-  "APPVEYOR",
-] as const;
-
-/** CI runs are not installs, so telemetry is off there unless `T3CODE_TELEMETRY_ENABLED` says otherwise. */
-export const isCiEnvironment = (env: Readonly<Record<string, string | undefined>>) =>
-  CI_VARIABLES.some((name) => {
-    const value = env[name]?.trim().toLowerCase();
-    return value !== undefined && value !== "" && value !== "false" && value !== "0";
-  });
-
-/** The cross-tool `DO_NOT_TRACK=1` convention turns off product analytics and relay tracing. */
-export const isDoNotTrackSet = (env: Readonly<Record<string, string | undefined>>) =>
-  T3CODE_TRUE.includes(env.DO_NOT_TRACK?.trim().toLowerCase() ?? "");
-
-export const isRelayTracingEnabled = (env: Readonly<Record<string, string | undefined>>) =>
-  Config.all({
-    ...sdkFlags,
-    telemetry: flag("T3CODE_TELEMETRY_ENABLED", T3CODE_TRUE, T3CODE_FALSE, String),
-  }).pipe(
-    Effect.map(
-      ({ telemetry, t3, spec }) =>
-        (telemetry.value ?? !isCiEnvironment(env)) &&
-        !isDoNotTrackSet(env) &&
-        !(t3.value ?? spec.value ?? false),
-    ),
-    Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnvRecord(env))),
-    Effect.orDie,
-    Effect.runSync,
-  );
-
-export type SignalName = "traces" | "metrics" | "logs";
-
-export interface SignalEndpoint {
-  readonly url: string;
-  readonly export: SignalExport;
-  readonly source: OtlpEndpointSource;
-  /** The environment variable that set the endpoint, when `source` is `environment`. */
-  readonly variable?: string;
-}
-
-export const resolveSignalEndpoint = (
-  otel: OtelEnvironment,
-  signal: SignalName,
-  t3: { readonly url: string | undefined; readonly export: SignalExport },
-  fallback: { readonly bootstrapUrl: string | undefined; readonly settingsUrl: string | undefined },
-): SignalEndpoint | undefined => {
-  if (otel.disabled) {
-    return undefined;
-  }
-  const t3Url = blankAsUnset(t3.url);
-  if (t3Url !== undefined) {
-    return {
-      url: t3Url,
-      export: t3.export,
-      source: "environment",
-      variable: `T3CODE_OTLP_${signal.toUpperCase()}_URL`,
-    };
-  }
-  return OtelSignal.$match(otel[signal], {
-    Export: ({ url, variable, protocol, headers }): SignalEndpoint => ({
-      url,
-      export: { protocol, headers, exportIntervalMs: t3.export.exportIntervalMs },
-      source: "environment",
-      variable,
-    }),
-    Off: () => undefined,
-    Unset: (): SignalEndpoint | undefined => {
-      const settingsUrl = blankAsUnset(fallback.settingsUrl);
-      // The desktop forwards the saved setting as its bootstrap URL, so only a differing one is
-      // the desktop's own.
-      const url = blankAsUnset(fallback.bootstrapUrl) ?? settingsUrl;
-      if (url === undefined) return undefined;
-      if (url !== settingsUrl) return { url, export: t3.export, source: "bootstrap" };
-      // A saved endpoint is not the operator's, so it does not get their T3CODE_OTLP_HEADERS.
-      return { url, export: { ...t3.export, headers: undefined }, source: "settings" };
-    },
-  });
-};
 
 /** Give OTLP exporters the accepted resource attributes so their own decoding cannot fail. */
 export const layerResourceAttributes = (attributes: Readonly<Record<string, string>>) =>

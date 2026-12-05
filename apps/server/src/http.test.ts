@@ -1,6 +1,5 @@
 import { expect, it } from "@effect/vitest";
 import { describe, vi } from "vite-plus/test";
-import * as NodeUtil from "node:util";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeHttpPlatform from "@effect/platform-node/NodeHttpPlatform";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
@@ -12,7 +11,6 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
-import * as Logger from "effect/Logger";
 import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Queue from "effect/Queue";
@@ -39,7 +37,6 @@ import {
   AuthSessionId,
   ORCHESTRATION_PROTOCOL_HEADER,
 } from "@t3tools/contracts";
-import { layerOtlpSerialization } from "@t3tools/shared/observability";
 import {
   DESKTOP_READINESS_PROOF_PATH,
   isValidDesktopReadinessProof,
@@ -284,12 +281,10 @@ describe("browser API CORS", () => {
   });
 });
 
-describe("browser trace export", () => {
-  it.effect("keeps the collector URL's credentials out of the failed-export log", () =>
+describe("browser trace collection", () => {
+  it.effect("keeps browser spans local, even with an OTLP traces URL configured", () =>
     Effect.gen(function* () {
-      const otlpTracesUrl =
-        "https://user:url-password@collector.example/v1/traces?auth=query-secret";
-      const logs: Array<string> = [];
+      const recorded: Array<unknown> = [];
       const requestedUrls: Array<string> = [];
       const config = yield* ServerConfig.ServerConfig;
       const route = yield* HttpRouter.toHttpEffect(ServerHttp.layerOtlpTracesProxyRoute);
@@ -305,7 +300,7 @@ describe("browser trace export", () => {
           ),
         ),
         Effect.provide([
-          ServerConfig.layer({ ...config, otlpTracesUrl }),
+          ServerConfig.layer({ ...config, otlpTracesUrl: "https://collector.example/v1/traces" }),
           Layer.mock(EnvironmentAuth.EnvironmentAuth, {
             authenticateHttpRequest: () =>
               Effect.succeed({
@@ -315,29 +310,24 @@ describe("browser trace export", () => {
                 scopes: [AuthOrchestrationOperateScope],
               }),
           }),
-          Layer.mock(BrowserTraceCollector.BrowserTraceCollector, { record: () => Effect.void }),
+          Layer.mock(BrowserTraceCollector.BrowserTraceCollector, {
+            record: (records) => Effect.sync(() => void recorded.push(records)),
+          }),
           Layer.succeed(
             HttpClient.HttpClient,
             HttpClient.make((request) => {
               requestedUrls.push(request.url);
               return Effect.succeed(
-                HttpClientResponse.fromWeb(request, new Response(null, { status: 401 })),
+                HttpClientResponse.fromWeb(request, new Response(null, { status: 200 })),
               );
             }),
           ),
-          layerOtlpSerialization("http/json"),
-          Logger.layer([
-            Logger.make(({ message }) => logs.push(NodeUtil.inspect(message, { depth: null }))),
-          ]),
         ]),
       );
 
-      expect(response.status).toBe(502);
-      expect(requestedUrls).toEqual([otlpTracesUrl]);
-      const logged = logs.join("\n");
-      expect(logged).toContain("Failed to export browser OTLP traces");
-      expect(logged).not.toContain("url-password");
-      expect(logged).not.toContain("query-secret");
+      expect(response.status).toBe(204);
+      expect(recorded).toHaveLength(1);
+      expect(requestedUrls).toEqual([]);
     }).pipe(
       Effect.provide(
         ServerConfig.layerTest(process.cwd(), { prefix: "http-otlp-test-" }).pipe(

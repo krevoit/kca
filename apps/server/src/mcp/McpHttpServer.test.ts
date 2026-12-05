@@ -778,7 +778,6 @@ it.effect("records invalid_params for rejected arguments and notes it for feedba
             record: (event, properties) =>
               Deferred.succeed(recorded, { event, properties: properties ?? {} }),
             flush: Effect.void,
-            recordOwners: () => Effect.void,
           }),
         ),
       ),
@@ -824,7 +823,6 @@ it.effect("records cancelled for interrupted tool calls without noting a tool fa
             record: (event, properties) =>
               Deferred.succeed(recorded, { event, properties: properties ?? {} }),
             flush: Effect.void,
-            recordOwners: () => Effect.void,
           }),
         ),
       ),
