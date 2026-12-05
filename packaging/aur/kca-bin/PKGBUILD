@@ -44,14 +44,11 @@ conflicts=('kca')
 options=('!debug' '!strip')
 
 _appimage="KCA-${pkgver}-x86_64.AppImage"
-source=(
-  "$_appimage::https://github.com/krevoit/kca/releases/download/v${pkgver}/$_appimage"
-  "${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/krevoit/kca/v${pkgver}/LICENSE"
-)
-sha256sums=(
-  '415c8648f43c3d22d572f27f2c50fdc8c310ea7fcde9537b903e1e2f1c8775a1' # AppImage
-  '935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43' # upstream license
-)
+_asset_x86_64="KCA-0.0.33-x86_64.AppImage"
+source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/krevoit/kca/v${pkgver}/LICENSE")
+sha256sums=('935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43') # upstream license
+source_x86_64=("KCA-${pkgver}-x86_64.AppImage::https://github.com/krevoit/kca/releases/download/v${pkgver}/$_asset_x86_64")
+sha256sums_x86_64=('415c8648f43c3d22d572f27f2c50fdc8c310ea7fcde9537b903e1e2f1c8775a1')
 
 prepare() {
   chmod +x "$srcdir/$_appimage"
@@ -73,7 +70,9 @@ package() {
 
   install -Dm755 /dev/stdin "$pkgdir/usr/bin/kca" <<'EOF'
 #!/bin/sh
-exec /opt/kca-bin/AppRun "$@"
+# AppRun computes APPDIR but doesn't export it. The server's AppImage env scrub needs it
+# to keep /opt/kca-bin/usr/lib etc. out of terminal and agent shells (#28993).
+exec env APPDIR=/opt/kca-bin /opt/kca-bin/AppRun "$@"
 EOF
 
   # Icon lookup only sees sizes registered in hicolor's index.theme (max 512x512).
@@ -93,7 +92,7 @@ TryExec=kca
 Terminal=false
 Type=Application
 Icon=kca
-StartupWMClass=kca
+StartupWMClass=com.t3tools.T3Code
 Categories=Development;
 MimeType=x-scheme-handler/t3code;
 EOF

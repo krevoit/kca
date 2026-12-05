@@ -5,8 +5,10 @@ import * as NodeCrypto from "node:crypto";
 import * as EffectNodeCrypto from "@effect/platform-node/NodeCrypto";
 import { describe, expect, it } from "@effect/vitest";
 import { RelayApi, RelayHookDeliveryProofPayload } from "@t3tools/contracts/relay";
+import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Tracer from "effect/Tracer";
@@ -495,6 +497,95 @@ describe("HookForwarder", () => {
       expect(serialized).not.toContain("header-secret");
       const server = spans.find((span) => span.kind === "server");
       expect(server?.attributes.get("url.path")).toBe(`/v1/hooks/${endpointKey}/hook-1/redacted`);
+
+      // Every spelling the router sends to the hook route is redacted, even ones the hook then rejects.
+      for (const path of [
+        `/V1/Hooks/${endpointKey}/hook-1/super-secret-token`,
+        `//v1/hooks/${endpointKey}/hook-1/super-secret-token`,
+        `/v1//hooks/${endpointKey}/hook-1/super-secret-token`,
+        `/v1/%68ooks/${endpointKey}/hook-1/super-secret-token`,
+        `/v1/hooks//${endpointKey}/hook-1/super-secret-token`,
+        `/v1/hooks/${endpointKey}/hook-1/super-secret-token;x=1`,
+      ]) {
+        spans.length = 0;
+        yield* traceRelayHttpRequestWith(handler, Layer.succeed(Tracer.Tracer, tracer)).pipe(
+          Effect.provideService(
+            HttpServerRequest.HttpServerRequest,
+            HttpServerRequest.fromWeb(
+              new Request(`https://relay.test${path}`, { method: "POST", body: "{}" }),
+            ),
+          ),
+        );
+        yield* Effect.yieldNow;
+        expect(
+          spans.some((span) => span.attributes.has("relay.hook.outcome")),
+          path,
+        ).toBe(true);
+        expect(
+          spans.find((span) => span.kind === "server")?.attributes.get("url.path"),
+          path,
+        ).toMatch(/\/redacted$/);
+        expect(
+          spans.flatMap((span) => Array.from(span.attributes.values(), String)).join("\n"),
+          path,
+        ).not.toContain("super-secret-token");
+      }
+
+      // Paths without the hook route's shape miss the route but still keep the token out of spans.
+      for (const path of [
+        `/v1/hooks/${endpointKey}//super-secret-token`,
+        `/v1/hooks/${endpointKey}/hook-1/super-secret-token/extra`,
+      ]) {
+        spans.length = 0;
+        yield* traceRelayHttpRequestWith(handler, Layer.succeed(Tracer.Tracer, tracer)).pipe(
+          Effect.provideService(
+            HttpServerRequest.HttpServerRequest,
+            HttpServerRequest.fromWeb(
+              new Request(`https://relay.test${path}`, { method: "POST", body: "{}" }),
+            ),
+          ),
+        );
+        yield* Effect.yieldNow;
+        expect(
+          spans.find((span) => span.kind === "server")?.attributes.get("url.path"),
+          path,
+        ).toMatch(new RegExp(`^/v1/hooks/${endpointKey}/redacted`));
+        expect(
+          spans
+            .flatMap((span) => [span.name, ...Array.from(span.attributes.values(), String)])
+            .join("\n"),
+          path,
+        ).not.toContain("super-secret-token");
+      }
+
+      spans.length = 0;
+      const failing = makeHarness({
+        execute: (request) =>
+          Effect.fail(
+            new HttpClientError.HttpClientError({
+              reason: new HttpClientError.TransportError({ request, cause: new Error("reset") }),
+            }),
+          ),
+      });
+      const unavailable = yield* traceRelayHttpRequestWith(
+        yield* failing.httpEffect,
+        Layer.succeed(Tracer.Tracer, tracer),
+      ).pipe(
+        Effect.provideService(
+          HttpServerRequest.HttpServerRequest,
+          HttpServerRequest.fromWeb(
+            new Request(hookUrl("hook-1/super-secret-token"), { method: "POST" }),
+          ),
+        ),
+      );
+      expect(unavailable.status).toBe(503);
+      const failures = spans.flatMap((span) =>
+        span.status._tag === "Ended" && Exit.isFailure(span.status.exit)
+          ? [`${span.name}: ${Cause.pretty(span.status.exit.cause)}`]
+          : [],
+      );
+      expect(failures.join("\n")).toContain("upstream.sendUpstream: ");
+      expect(failures.join("\n")).not.toContain("super-secret-token");
     }),
   );
 

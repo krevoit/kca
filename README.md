@@ -61,6 +61,9 @@ _where the KCA server will run_:
 - OpenCode: install [OpenCode](https://opencode.ai) and run `opencode auth login`
 - Antigravity: enable it in Settings, then use **Install Antigravity** and **Sign in with Google**. No CLI is required.
 
+Kiro, Pi, Muse Code, fx, and any ACP agent work too; see
+[provider setup](./docs/user/install.md#providers) for each one.
+
 ## 1. WebUI (Docker — any host, including headless Linux)
 
 The container runs the KCA server with the web client bundled. No Node.js or
@@ -344,3 +347,7 @@ and the Docker image cover the rest.
 
 MIT, © T3 Tools Inc — see [LICENSE](./LICENSE). Fork maintained at
 [github.com/krevoit/kca](https://github.com/krevoit/kca).
+
+KCA is an unofficial fork and is not affiliated with or endorsed by T3 Tools,
+Inc. The MIT license covers the source code only, not the T3 Code name or
+branding; see [TRADEMARK.md](./TRADEMARK.md).

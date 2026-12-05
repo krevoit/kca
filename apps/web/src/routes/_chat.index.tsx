@@ -2,6 +2,7 @@ import { workspaceAreaProps } from "../lib/workspaceFocus";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { scopeProjectRef } from "@t3tools/client-runtime/environment";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { T, useGT } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { PlusIcon } from "lucide-react";
 
@@ -44,19 +45,25 @@ function ChatIndexRouteView() {
 function ClosedChatsLanding() {
   return (
     <ChatWorkspace className="h-dvh min-h-0 overflow-hidden">
-      <WorkspacePageHeader electron={Boolean(window.desktopBridge)}>Chats</WorkspacePageHeader>
+      <WorkspacePageHeader electron={Boolean(window.desktopBridge)}>
+        <T>Chats</T>
+      </WorkspacePageHeader>
       <ChatTabs />
       <Empty className="flex-1">
         <EmptyHeader>
-          <EmptyTitle>No open chats</EmptyTitle>
+          <EmptyTitle>
+            <T>No open chats</T>
+          </EmptyTitle>
           <EmptyDescription>
-            Open a chat from the sidebar or start a new one. Your agents keep running when you close
-            their tabs.
+            <T>
+              Open a chat from the sidebar or start a new one. Your agents keep running when you
+              close their tabs.
+            </T>
           </EmptyDescription>
         </EmptyHeader>
         <Button onClick={() => openCommandPalette({ open: "new-thread-in" })}>
           <PlusIcon className="size-4" />
-          New chat
+          <T>New chat</T>
         </Button>
       </Empty>
     </ChatWorkspace>
@@ -121,7 +128,8 @@ function IndexDraftLanding() {
 }
 
 function DraftStartError({ onRetry }: { readonly onRetry: () => void }) {
-  const contentArea = workspaceAreaProps("home", 1, "Home");
+  const gt = useGT();
+  const contentArea = workspaceAreaProps("home", 1, gt({ context: "the home screen" })`Home`);
   return (
     <ChatWorkspace
       {...contentArea}
@@ -131,14 +139,16 @@ function DraftStartError({ onRetry }: { readonly onRetry: () => void }) {
       {isElectron ? <WorkspacePageHeader electron /> : null}
       <Empty className="flex-1">
         <EmptyHeader className="max-w-md">
-          <EmptyTitle>Couldn’t start a new thread</EmptyTitle>
+          <EmptyTitle>
+            <T>Couldn’t start a new thread</T>
+          </EmptyTitle>
           <EmptyDescription>
-            The project is still available. Try opening the draft again.
+            <T>The project is still available. Try opening the draft again.</T>
           </EmptyDescription>
           <div className="mt-5 flex justify-center">
             <Button size="sm" onClick={onRetry}>
               <RefreshIcon size="md" />
-              Try again
+              <T>Try again</T>
             </Button>
           </div>
         </EmptyHeader>
