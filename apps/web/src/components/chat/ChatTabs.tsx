@@ -1,6 +1,7 @@
 import { Tooltip, TooltipTrigger, TooltipPopup } from "../ui/tooltip";
 import { useEnvironment } from "../../state/environments";
 import { useAtomValue } from "@effect/atom-react";
+import { useGT } from "gt-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { PlusIcon, XIcon } from "lucide-react";
@@ -43,6 +44,7 @@ function ChatTabItem({
   dragging: boolean;
   onDragStateChange: (key: string | null) => void;
 }) {
+  const gt = useGT();
   const shell = useThreadShell(tab);
   const environment = useEnvironment(tab.environmentId);
   const status = useThreadStatus(tab.draftId && !shell ? null : tab);
@@ -61,7 +63,7 @@ function ChatTabItem({
   useEffect(() => {
     if (active) button.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [active]);
-  const title = shell?.title ?? (tab.draftId ? "New chat" : "Chat");
+  const title = shell?.title ?? (tab.draftId ? gt`New chat` : gt`Chat`);
   const modelInstanceId = shell?.providerInstanceId ?? shell?.modelSelection.instanceId ?? null;
   const providerEntry =
     modelInstanceId === null ? null : (providerEntryByInstanceId.get(modelInstanceId) ?? null);
@@ -72,7 +74,7 @@ function ChatTabItem({
   const modelLabel = selectedModel
     ? getTriggerDisplayModelName(selectedModel, driverKind)
     : (shell?.modelSelection.model ?? null);
-  const tooltip = `${title}${modelLabel ? ` · ${modelLabel}` : ""} · ${environment?.label ?? "Disconnected environment"}`;
+  const tooltip = `${title}${modelLabel ? ` · ${modelLabel}` : ""} · ${environment?.label ?? gt`Disconnected environment`}`;
   const tabKey = chatTabKey(tab);
   return (
     <div
@@ -126,7 +128,7 @@ function ChatTabItem({
               {shell?.latestRun?.status === "running" ? (
                 <span
                   className="size-1.5 shrink-0 animate-pulse rounded-full bg-primary"
-                  aria-label="Running"
+                  aria-label={gt({ context: "chat thread status" })`Running`}
                 />
               ) : null}
               {driverKind ? (
@@ -136,7 +138,7 @@ function ChatTabItem({
                     providerEntry?.displayName ??
                     shell?.runtime?.providerName ??
                     modelInstanceId ??
-                    "Unknown provider"
+                    gt`Unknown provider`
                   }
                   accentColor={providerEntry?.accentColor}
                   showBadge={
@@ -154,7 +156,7 @@ function ChatTabItem({
       </Tooltip>
       <button
         type="button"
-        aria-label={`Close ${title} tab`}
+        aria-label={gt`Close ${{ title }} tab`}
         onClick={onClose}
         className={cn(
           "mr-0.5 rounded p-0.5 hover:bg-accent",
@@ -169,6 +171,7 @@ function ChatTabItem({
 }
 
 export function ChatTabs() {
+  const gt = useGT();
   const tabsEnabled = useClientSettings((settings) => settings.chatTabsEnabled);
   const hydrated = useClientSettingsHydrated();
   const enabled = tabsEnabled && hydrated;
@@ -217,7 +220,7 @@ export function ChatTabs() {
     <div className="relative z-10 flex shrink-0 items-center border-b border-border bg-background/90 pt-0.5 [-webkit-app-region:no-drag]">
       <div
         role="tablist"
-        aria-label="Open chats. Drag tabs to reorder, or press Control with arrow keys to move the focused tab."
+        aria-label={gt`Open chats. Drag tabs to reorder, or press Control with arrow keys to move the focused tab.`}
         className="flex min-w-0 flex-1 gap-1 overflow-x-auto px-2"
         onKeyDown={(event) => {
           const index = tabs.findIndex((tab) => chatTabKey(tab) === key);
@@ -282,7 +285,7 @@ export function ChatTabs() {
       </div>
       <button
         type="button"
-        aria-label="New chat"
+        aria-label={gt`New chat`}
         className="mx-1 rounded-md p-1.5 hover:bg-accent"
         onClick={() => openCommandPalette({ open: "new-thread-in" })}
       >

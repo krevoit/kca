@@ -1,3 +1,4 @@
+import { T, useGT } from "gt-react";
 import { FolderIcon } from "lucide-react";
 import { memo } from "react";
 
@@ -34,9 +35,10 @@ export const SidebarProjectPicker = memo(function SidebarProjectPicker(
   props: SidebarProjectPickerProps,
 ) {
   const { onSelect, projects, selectedKey } = props;
+  const gt = useGT();
   if (projects.length === 0) return null;
   return (
-    <section aria-label="Projects" className="flex w-full min-w-0 flex-col gap-1">
+    <section aria-label={gt`Projects`} className="flex w-full min-w-0 flex-col gap-1">
       <ul role="list" className="flex w-full min-w-0 flex-col gap-1">
         <li className="list-none">
           <Tooltip>
@@ -57,9 +59,13 @@ export const SidebarProjectPicker = memo(function SidebarProjectPicker(
               }
             >
               <FolderIcon className="size-6 shrink-0" />
-              <span className="w-full text-4xs leading-tight font-medium wrap-break-word">All</span>
+              <span className="w-full text-4xs leading-tight font-medium wrap-break-word">
+                <T context="all projects">All</T>
+              </span>
             </TooltipTrigger>
-            <TooltipPopup side="right">All projects</TooltipPopup>
+            <TooltipPopup side="right">
+              <T>All projects</T>
+            </TooltipPopup>
           </Tooltip>
         </li>
         {projects.map((project) => {

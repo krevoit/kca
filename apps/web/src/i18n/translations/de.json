@@ -9236,7 +9236,6 @@
   "8911e168161fd65e": "Der WSL-Status des Desktops ist nicht verfügbar.",
   "540fd44cfe628730": "Der WSL-Status konnte nicht geladen werden.",
   "857a246a038cdef7": "Das Projekt ist nicht in der Desktop-App erschienen.",
-  "408c27891222a45e": [["organization"], " hat Produktnutzungsdaten deaktiviert."],
   "004b2b37fbbf025e": ["Verwaltet von ", ["organization"], "."],
   "32fc030f2962f0cf": "Verbinde dich mit diesem Server, um nach Releases zu suchen.",
   "14cba9a2080ebbc9": "Dieser Server unterstützt keine Registry-Abfragen. Aktualisiere ihn, bevor du den Kanal wechselst.",
@@ -9582,6 +9581,13 @@
   "cf29d70fe35f9529": "Auch Repositorys zurücksetzen",
   "95021203628e2378": "Auch Dateien zurücksetzen",
   "c1c9ebabaa960f8c": "Zurücksetzen und Änderungen behalten",
+  "a959d634705a5dc5": "Neuer Chat",
+  "009cca2f3dd7fb4d": "Chat",
+  "b8b2b9c58250d997": "Getrennte Umgebung",
+  "de4248e1424c606a": "Läuft",
+  "746f47c3588e9f3a": "Unbekannter Anbieter",
+  "6cddd0fcb0dd805c": ["Tab ", ["title"], " schließen"],
+  "3cbb7c8ddabd8f96": "Offene Chats. Ziehe Tabs, um sie neu anzuordnen, oder drücke Strg mit den Pfeiltasten, um den fokussierten Tab zu verschieben.",
   "a1aa5adb2216d8b8": ["Genehmigung von ", ["title"]],
   "a78c8455ab1af621": "Die Genehmigungsentscheidung konnte nicht übermittelt werden.",
   "3c3c80c2618f768d": [
@@ -10861,6 +10867,29 @@
   "70821a606b7a7b4f": "Gesamten Workflow stoppen",
   "14172f88d51d8511": "Fehlgeschlagen",
   "2a61b633ec5035a5": "Noch keine Agenten",
+  "ada53a1192075800": "Notiz konnte nicht gespeichert werden",
+  "bb22250f1e21b2e2": "Diese Notiz entfernen?",
+  "02be19ea78fc4dd0": "Notiz konnte nicht entfernt werden",
+  "2cf66eaf10d01542": "Notiz entfernt",
+  "f5ba2f4789987ae6": "Notiz öffnen",
+  "0810b154e46d38a4": "Notiz zu diesem Thread hinzufügen",
+  "01fce9fd240965bf": "Notiz schließen",
+  "65d781580f6032c6": "Thread-Notiz",
+  "91ad860976746d1f": "Enter zum Speichern; Shift+Enter für eine neue Zeile; Escape zum Abbrechen.",
+  "cbfa3f076905eeee": "Notiere dir Kontext…",
+  "d8fb8905018d4e0c": "Notiz kürzen",
+  "16062ac4bcd9ab9e": "Notiz",
+  "8aba6cd3b0dc973a": [
+    "Notizen dürfen höchstens",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " Zeichen enthalten."
+  ],
+  "f5b66c481aa3e4df": "Bearbeiten",
+  "111a44209dc6e701": "Entfernen",
   "46a1f59b084a6fbe": "Startet",
   "9d5919ee08628e3e": "Läuft",
   "e5a415ec6e6134ad": "Eingereiht",
@@ -11923,6 +11952,15 @@
   "b7839c9072cf0aa7": "Route hinzufügen",
   "b807c0ec8ad11835": "Hinzufügen",
   "c246e33dafd359cc": "Hinzufügen",
+  "28b83757d33d5364": [
+    "Der Tunnel von T3 Connect ist nicht verfügbar. Andere Geräte können sich möglicherweise nicht verbinden.",
+    " ",
+    {
+      "t": "Link",
+      "i": 1,
+      "c": "Verbindungseinstellungen prüfen"
+    }
+  ],
   "6e9c8c936d00accd": "Autorisierungsanfrage",
   "574d77de110f6229": "Dieser Verbindungslink ist unvollständig",
   "44a4ac4b96c80f53": "Dem Link fehlt die Autorisierungsanfrage. Führe `t3 connect` in deinem Terminal erneut aus und öffne die neu ausgegebene URL.",
@@ -13262,26 +13300,6 @@
   ],
   "216ab7514aea1d61": "Ohne Agenten starten",
   "501ce2d99da8bfd1": "Richte einen Agenten ein, um zu starten.",
-  "b089e0792d542bed": [
-    "T3 Code erfasst pseudonyme Produktnutzungsdaten, um die App zu verbessern. Wie du widersprichst, steht in der",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Datenschutzerklärung"
-    },
-    "."
-  ],
-  "b33f35083757b42c": [
-    "Siehe",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Datenschutzerklärung"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Aktivieren",
   "4ed27bf946e504db": "Einrichten",
   "d45aa3e45e1f98e3": [
@@ -16131,6 +16149,24 @@
     "um die Tasten freizugeben."
   ],
   "4bf700ad94c0c486": "Ich habe das Tastenkürzel hinzugefügt",
+  "340854f617c6e104": "Wähle ein PNG-, JPEG- oder WebP-Bild.",
+  "c9d91dabd4351407": "Wähle ein Bild kleiner als 20 MB.",
+  "0997d878ed220de6": "Dieses Bild konnte nicht gelesen werden.",
+  "598fe3a22ae7f765": "Dieses Bild ist zu detailreich. Versuche ein kleineres Bild.",
+  "32e19433f8e66f3a": "Darstellungseinstellungen konnten nicht gespeichert werden.",
+  "9f595a9896addd27": "Chat-Arbeitsbereich",
+  "82f421ff12778d2f": "Chat-Tabs",
+  "b81ae49890907735": "Behalte geöffnete Chats in einer Tableiste. Das Schließen eines Tabs lässt den Chat und seine Agenten weiterlaufen.",
+  "e4631c9b339bb0a9": "Hintergrundbild",
+  "367037206741bf45": "Wähle dein eigenes Bild oder Foto. Bilder werden für schnelles Laden verkleinert.",
+  "96debfd2169c18c2": "Bild konnte nicht geladen werden.",
+  "48f65d9a2a8c32b8": "Bild auswählen",
+  "e69db68545eee6a8": "Hintergrundvorschau",
+  "0ccfd6a5704c6f5b": "Hintergrund abdunkeln",
+  "4a08ce052e65cdf3": "Blende das Bild in dein aktuelles Design über.",
+  "cb380df7b1775d83": "Punktraster",
+  "aa2701b69d824c97": "Lege ein statisches Rastermuster über das Bild.",
+  "aa0278fac39c248e": "Deine Nachrichten bleiben über deinem Hintergrund lesbar.",
   "cfbbe439fd61d6dd": "Zu verbindendes ChatGPT-Konto",
   "b0f535667fb1e651": "ChatGPT neu verbinden",
   "0060cf3253f851c6": "Melde dich bei OpenAI mit dem Konto an, das du hier wählst.",
@@ -16694,7 +16730,6 @@
   "28ae40441a7b3ab3": [["platform"], " teilweise verfügbar"],
   "d12a179efc5bf053": [["platform"], " nicht verfügbar"],
   "66d57dda38bd60f6": "Auf diesem Rechner nicht eingerichtet.",
-  "f5b66c481aa3e4df": "Bearbeiten",
   "3b20ef0670ae4b0b": "Rechner über SSH",
   "121ccffacb6b8c6d": "Expo-Simulatoren",
   "130b55a1410a8030": "Simlock-Pool (Alpha)",
@@ -17894,7 +17929,6 @@
   "ef0e6fc93fbefb08": [["name"], " zum Projekt hinzufügen"],
   "6d08f0285e2bbf34": "Ordner hinzufügen",
   "b7820a37d8ff1918": "Repositorys in diesem Ordner gehören zum Projekt, sobald sie dort liegen. Füge einen Ordner hinzu, um eines von woanders einzubinden.",
-  "111a44209dc6e701": "Entfernen",
   "daafb41c2b3c066f": "In Arbeitsbereichsdatei",
   "2c5c798252f91fdc": "Hinzufügen",
   "7e4d1ce9725c2327": "Verfolge ein Repository oder einen Ordner an beliebiger Stelle auf dem Rechner dieses Projekts.",
@@ -19165,8 +19199,7 @@
   ],
   "f21837892a7c1322": "Sieh deine Agenten, importiere Projekte und richte dein Smartphone ein.",
   "4caaafb5bd6e5556": "Rechtliches",
-  "3f03f3e80b3c8c28": "Wie wir mit deinen Daten umgehen, einschließlich der pseudonymen Produktnutzungsdaten, die T3 Code erfasst.",
-  "839480a750be0623": ["Wie wir mit deinen Daten umgehen. ", ["telemetryOff"]],
+  "a15f7e0e17cdfd4d": "Dieser Build sendet keine Nutzungsdaten, Traces, Logs oder Absturzberichte.",
   "54519fa37a8ba2b2": "Hinweise zu Abhängigkeiten, Assets und optionalen Tools, die T3 Code verwendet.",
   "e39a57514be028e9": "Review",
   "7c0512387c3a42ea": "Stable",
@@ -20144,58 +20177,6 @@
   "a899361f5deb3476": "Beliebige lokale Dateien",
   "8c92f29a2b29adb5": "Nicht committete Änderungen",
   "deb572d6e83f3818": "Bearbeitete versionierte Dateien",
-  "d359c0e820b71a1f": "Traces-Endpunkt",
-  "e3c9ceb7fbf1f7e7": "Metriken-Endpunkt",
-  "92331a279d905231": "Logs-Endpunkt",
-  "a6fb4a7a5e002875": "Durch Umgebung festgelegt",
-  "f0381bc9a7b934d9": "Durch Desktop festgelegt",
-  "af08214326726066": "Aus",
-  "c27287920a7628e6": ["Verbunden · ", ["ms"], " ms"],
-  "a93110dedc086b1c": ["Abgelehnt · HTTP ", ["status"]],
-  "1471c1a627424816": "Zeitüberschreitung",
-  "ae8232a856c7a755": "OpenTelemetry-Export",
-  "56658a30ce5e5c0a": "Wähle eine Umgebung, um ihre Telemetrie-Exporte zu konfigurieren.",
-  "94c6908fba9b107a": "Gespeichert. Starte den Server neu, um es anzuwenden.",
-  "9025be40db4cc87f": [
-    "Dieser Verbindung fehlt die Berechtigung, Einstellungen auf ",
-    ["environment"],
-    " zu ändern."
-  ],
-  "cf24fc99165c6b36": "Gib einen HTTP- oder HTTPS-Endpunkt ein oder lass das Feld leer, um den Export zu deaktivieren.",
-  "87fb0a5eaba4f3c3": ["Aktiv: ", ["url"]],
-  "e5de18ea241cee1e": "Laufend: Deaktiviert",
-  "6d0831556a517821": "Traces, Metriken und Logs an einen OTLP-HTTP-Empfänger senden. Starte den Server neu, um es anzuwenden. Umgebungsvariablen überschreiben diese Einstellungen.",
-  "f7c3ae7a79ede728": "Testen",
-  "32714b603fb8d007": [
-    "Aktiv: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " aus",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "v": "v"
-      }
-    }
-  ],
-  "8fb3727695864f33": [
-    "Laufend: Deaktiviert über",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "97585565390197f6": "Verwerfen",
   "9d751177d2dfe094": "Verbinden",
   "1be0173cb31a7f78": "Verwenden",
   "55691ca2a2110600": "Thread-Titel und andere generierte Texte",
@@ -20282,6 +20263,7 @@
     " hat geantwortet. Es funktioniert."
   ],
   "74718b8533319acb": "Folgt dem Modell für Textgenerierung",
+  "f7c3ae7a79ede728": "Testen",
   "b2ae5ae37b088f1b": "Keine passenden Modelle.",
   "726e44c1a56e4a44": "Hintergrund",
   "89d6e86f80c8fc6b": "Hintergrund der Werkzeugleiste",
@@ -21003,7 +20985,6 @@
   "a1b1741582304d10": "Dieses Projekt hat keinen Checkout in dieser Umgebung.",
   "0ece23c84a555473": "Die Umgebung dieses Checkouts ist nicht mehr verfügbar.",
   "236a3358c0e50ed0": "Allgemein",
-  "009cca2f3dd7fb4d": "Chat",
   "057b5e3a90013be0": "Diffs & Pull Requests",
   "6cc80e231e32f6d3": "Tastenkürzel",
   "c1d65ff684515b18": "Geplante Aufgaben",
@@ -21146,7 +21127,6 @@
   "52cc0414cbdbfbcf": "onboarding einrichtung erster start erste schritte agenten import projekte",
   "c3bdc69d53bbc007": "Datenschutzerklärung",
   "0c46d104588a93ed": "telemetrie analyse nutzungsdaten tracking rechtliches deaktivieren",
-  "4a235d1b7925d25e": "OTel OTLP telemetrie export endpunkte logs traces metriken Grafana",
   "ed563ada609c0b4a": "logs traces prozesse ressourcenverlauf fehler spans cpu speicher",
   "6d39b0ef101b8992": "bericht fehler problem t3 team senden feedback agenten tools automatisch wenn ich darum bitte",
   "1848f90490ef6426": "composer meter usage tokens circle",
@@ -21367,6 +21347,8 @@
   "47b0ec14afc8d78e": ", fehlgeschlagen",
   "d65c42826207b5ea": ", fertig",
   "ed6d7d499e49f776": ", arbeitet",
+  "3f6733b242a471f3": "Alle",
+  "9eda62107551fc6d": "Alle Projekte",
   "e2d530b6975f1016": "Hinweis zum Anbieter-Update schließen",
   "3cef7762c22f5fb1": "Ausblenden, bis sich der Anbieterstatus ändert",
   "689aaab6a2ebc383": ["Neuer Thread (", ["shortcut"], ")"],

@@ -10099,11 +10099,6 @@
   "8911e168161fd65e": "Stan WSL desktopa jest niedostępny.",
   "540fd44cfe628730": "Nie udało się wczytać stanu WSL.",
   "857a246a038cdef7": "Projekt nie pojawił się w aplikacji desktopowej.",
-  "408c27891222a45e": [
-    "Organizacja ",
-    ["organization"],
-    " wyłączyła zbieranie danych o użytkowaniu produktu."
-  ],
   "004b2b37fbbf025e": ["Zarządzane przez ", ["organization"], "."],
   "32fc030f2962f0cf": "Połącz się z tym serwerem, aby sprawdzić wydania.",
   "14cba9a2080ebbc9": "Ten serwer nie obsługuje sprawdzania rejestru. Zaktualizuj go przed przełączeniem torów.",
@@ -10453,6 +10448,13 @@
   "cf29d70fe35f9529": "Przywróć też repozytoria",
   "95021203628e2378": "Przywróć też pliki",
   "c1c9ebabaa960f8c": "Przywróć i zachowaj zmiany",
+  "a959d634705a5dc5": "Nowy czat",
+  "009cca2f3dd7fb4d": "Czat",
+  "b8b2b9c58250d997": "Rozłączone środowisko",
+  "de4248e1424c606a": "Działa",
+  "746f47c3588e9f3a": "Nieznany dostawca",
+  "6cddd0fcb0dd805c": ["Zamknij kartę ", ["title"]],
+  "3cbb7c8ddabd8f96": "Otwarte czaty. Przeciągnij karty, aby zmienić ich kolejność, lub naciśnij Control ze strzałkami, aby przenieść zaznaczoną kartę.",
   "a1aa5adb2216d8b8": ["Zatwierdzenie od ", ["title"]],
   "a78c8455ab1af621": "Nie udało się przesłać decyzji zatwierdzenia.",
   "3c3c80c2618f768d": [
@@ -11727,6 +11729,29 @@
   "70821a606b7a7b4f": "Zatrzymaj cały przepływ pracy",
   "14172f88d51d8511": "Niepowodzenie",
   "2a61b633ec5035a5": "Nie ma jeszcze agentów",
+  "ada53a1192075800": "Nie udało się zapisać notatki",
+  "bb22250f1e21b2e2": "Usunąć tę notatkę?",
+  "02be19ea78fc4dd0": "Nie udało się usunąć notatki",
+  "2cf66eaf10d01542": "Usunięto notatkę",
+  "f5ba2f4789987ae6": "Otwórz notatkę",
+  "0810b154e46d38a4": "Dodaj notatkę do tego wątku",
+  "01fce9fd240965bf": "Zamknij notatkę",
+  "65d781580f6032c6": "Notatka wątku",
+  "91ad860976746d1f": "Enter, aby zapisać; Shift+Enter, aby dodać nowy wiersz; Escape, aby anulować.",
+  "cbfa3f076905eeee": "Zanotuj kontekst dla siebie…",
+  "d8fb8905018d4e0c": "Skróć notatkę",
+  "16062ac4bcd9ab9e": "Notatka",
+  "8aba6cd3b0dc973a": [
+    "Notatki mogą mieć maksymalnie",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " znaków."
+  ],
+  "f5b66c481aa3e4df": "Edytuj",
+  "111a44209dc6e701": "Usuń",
   "46a1f59b084a6fbe": "Rozpoczynanie",
   "9d5919ee08628e3e": "W toku",
   "e5a415ec6e6134ad": "W kolejce",
@@ -12846,6 +12871,15 @@
   "b7839c9072cf0aa7": "Dodaj trasę",
   "b807c0ec8ad11835": "Dodaj",
   "c246e33dafd359cc": "Dodaj",
+  "28b83757d33d5364": [
+    "Tunel T3 Connect jest niedostępny. Inne urządzenia mogą nie móc się połączyć.",
+    " ",
+    {
+      "t": "Link",
+      "i": 1,
+      "c": "Sprawdź ustawienia połączenia"
+    }
+  ],
   "6e9c8c936d00accd": "Prośba o autoryzację",
   "574d77de110f6229": "Ten link połączenia jest niekompletny",
   "44a4ac4b96c80f53": "W tym linku brakuje prośby o autoryzację. Uruchom ponownie \\`t3 connect\\` w terminalu i otwórz świeżo wypisany adres URL.",
@@ -14239,26 +14273,6 @@
   ],
   "216ab7514aea1d61": "Rozpocznij bez agenta",
   "501ce2d99da8bfd1": "Aby rozpocząć, skonfiguruj jednego agenta.",
-  "b089e0792d542bed": [
-    "T3 Code zbiera pseudonimowe dane o użytkowaniu produktu, aby ulepszać aplikację. Jak z tego zrezygnować, opisuje",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "polityka prywatności"
-    },
-    "."
-  ],
-  "b33f35083757b42c": [
-    "Zobacz",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "politykę prywatności"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Włącz",
   "4ed27bf946e504db": "Skonfiguruj",
   "d45aa3e45e1f98e3": [
@@ -17438,6 +17452,24 @@
     "aby zwolnić klawisze."
   ],
   "4bf700ad94c0c486": "Dodałem skrót",
+  "340854f617c6e104": "Wybierz obraz PNG, JPEG lub WebP.",
+  "c9d91dabd4351407": "Wybierz obraz mniejszy niż 20 MB.",
+  "0997d878ed220de6": "Nie można odczytać tego obrazu.",
+  "598fe3a22ae7f765": "Ten obraz jest zbyt szczegółowy. Spróbuj mniejszego obrazu.",
+  "32e19433f8e66f3a": "Nie można zapisać ustawień wyglądu.",
+  "9f595a9896addd27": "Obszar czatu",
+  "82f421ff12778d2f": "Karty czatów",
+  "b81ae49890907735": "Przechowuj otwarte czaty na pasku kart. Zamknięcie karty nie zatrzymuje czatu ani jego agentów.",
+  "e4631c9b339bb0a9": "Obraz tła",
+  "367037206741bf45": "Wybierz własną grafikę lub zdjęcie. Obrazy są zmniejszane, aby szybko się wczytywały.",
+  "96debfd2169c18c2": "Nie można wczytać obrazu.",
+  "48f65d9a2a8c32b8": "Wybierz obraz",
+  "e69db68545eee6a8": "Podgląd tła",
+  "0ccfd6a5704c6f5b": "Przyciemnienie tła",
+  "4a08ce052e65cdf3": "Wtop obraz w bieżący motyw.",
+  "cb380df7b1775d83": "Tekstura kropek",
+  "aa2701b69d824c97": "Dodaj statyczną teksturę rastra na grafikę.",
+  "aa0278fac39c248e": "Twoje wiadomości pozostają czytelne na tle.",
   "cfbbe439fd61d6dd": "Konto ChatGPT do połączenia",
   "b0f535667fb1e651": "Połącz ponownie z ChatGPT",
   "0060cf3253f851c6": "Na OpenAI zaloguj się kontem, które wybierzesz tutaj.",
@@ -18007,7 +18039,6 @@
   "28ae40441a7b3ab3": [["platform"], " dostępne na niektórych"],
   "d12a179efc5bf053": [["platform"], " niedostępne"],
   "66d57dda38bd60f6": "Nie skonfigurowano na tym komputerze.",
-  "f5b66c481aa3e4df": "Edytuj",
   "3b20ef0670ae4b0b": "Komputer przez SSH",
   "121ccffacb6b8c6d": "Symulatory Expo",
   "130b55a1410a8030": "Pula Simlock (alfa)",
@@ -19244,7 +19275,6 @@
   "ef0e6fc93fbefb08": ["Dodaj ", ["name"], " do projektu"],
   "6d08f0285e2bbf34": "Dodaj folder",
   "b7820a37d8ff1918": "Repozytoria w tym folderze są częścią projektu, gdy tylko się w nim znajdą. Dodaj folder, aby sprowadzić jeden z innego miejsca.",
-  "111a44209dc6e701": "Usuń",
   "daafb41c2b3c066f": "W pliku workspace",
   "2c5c798252f91fdc": "Dodaj",
   "7e4d1ce9725c2327": "Śledź repozytorium lub folder w dowolnym miejscu na komputerze tego projektu.",
@@ -20551,8 +20581,7 @@
   ],
   "f21837892a7c1322": "Zobacz swoje agenty, zaimportuj projekty i skonfiguruj telefon.",
   "4caaafb5bd6e5556": "Informacje prawne",
-  "3f03f3e80b3c8c28": "Jak postępujemy z Twoimi danymi, w tym z pseudonimowymi danymi o użytkowaniu produktu, które zbiera T3 Code.",
-  "839480a750be0623": ["Jak przetwarzamy Twoje dane. ", ["telemetryOff"]],
+  "a15f7e0e17cdfd4d": "Ta kompilacja nie wysyła nigdzie danych o użyciu, śladów, logów ani raportów o awariach.",
   "54519fa37a8ba2b2": "Uwagi o zależnościach, zasobach i opcjonalnych narzędziach używanych przez T3 Code.",
   "e39a57514be028e9": "Przegląd",
   "7c0512387c3a42ea": "Stable",
@@ -21551,58 +21580,6 @@
   "a899361f5deb3476": "Dowolne lokalne pliki",
   "8c92f29a2b29adb5": "Niezacommitowane zmiany",
   "deb572d6e83f3818": "Edytowane pliki śledzone",
-  "d359c0e820b71a1f": "Punkt końcowy trace'ów",
-  "e3c9ceb7fbf1f7e7": "Punkt końcowy metryk",
-  "92331a279d905231": "Punkt końcowy logów",
-  "a6fb4a7a5e002875": "Ustawione przez środowisko",
-  "f0381bc9a7b934d9": "Ustawione przez aplikację na pulpit",
-  "af08214326726066": "Wył.",
-  "c27287920a7628e6": ["Połączono · ", ["ms"], " ms"],
-  "a93110dedc086b1c": ["Odrzucono · HTTP ", ["status"]],
-  "1471c1a627424816": "Przekroczono limit czasu",
-  "ae8232a856c7a755": "Eksport OpenTelemetry",
-  "56658a30ce5e5c0a": "Wybierz jedno środowisko, aby skonfigurować jego eksporty telemetrii.",
-  "94c6908fba9b107a": "Zapisano. Uruchom serwer ponownie, aby zastosować.",
-  "9025be40db4cc87f": [
-    "To połączenie nie ma uprawnień do zmiany ustawień na ",
-    ["environment"],
-    "."
-  ],
-  "cf24fc99165c6b36": "Podaj punkt końcowy HTTP lub HTTPS albo zostaw puste, aby wyłączyć eksport.",
-  "87fb0a5eaba4f3c3": ["Działa: ", ["url"]],
-  "e5de18ea241cee1e": "Działa: wyłączone",
-  "6d0831556a517821": "Wysyła trace'y, metryki i logi do odbiornika OTLP HTTP. Uruchom serwer ponownie, aby zastosować. Zmienne środowiskowe nadpisują te ustawienia.",
-  "f7c3ae7a79ede728": "Testuj",
-  "32714b603fb8d007": [
-    "Działa: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " z",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "v": "v"
-      }
-    }
-  ],
-  "8fb3727695864f33": [
-    "Działa: wyłączone z",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "97585565390197f6": "Odrzuć",
   "9d751177d2dfe094": "Połącz",
   "1be0173cb31a7f78": "Użyj tego",
   "55691ca2a2110600": "Tytuły wątków i inny generowany tekst",
@@ -21710,6 +21687,7 @@
     " odpowiedziało. Działa."
   ],
   "74718b8533319acb": "Podąża za modelem generowania tekstu",
+  "f7c3ae7a79ede728": "Testuj",
   "b2ae5ae37b088f1b": "Brak pasujących modeli.",
   "726e44c1a56e4a44": "Tło",
   "89d6e86f80c8fc6b": "Tło paska narzędzi",
@@ -22435,7 +22413,6 @@
   "a1b1741582304d10": "Ten projekt nie ma checkoutu w tym środowisku.",
   "0ece23c84a555473": "Środowisko tego checkoutu nie jest już dostępne.",
   "236a3358c0e50ed0": "Ogólne",
-  "009cca2f3dd7fb4d": "Czat",
   "057b5e3a90013be0": "Diffy i pull requesty",
   "6cc80e231e32f6d3": "Skróty klawiszowe",
   "c1d65ff684515b18": "Zaplanowane zadania",
@@ -22578,7 +22555,6 @@
   "52cc0414cbdbfbcf": "onboarding konfiguracja pierwsze uruchomienie zaczynamy agenci import projekty",
   "c3bdc69d53bbc007": "Polityka prywatności",
   "0c46d104588a93ed": "telemetria analityka dane użycia śledzenie kwestie prawne rezygnacja",
-  "4a235d1b7925d25e": "OTel OTLP telemetria eksport punkty końcowe logi trace'y metryki Grafana",
   "ed563ada609c0b4a": "logi trace'y procesy historia zasobów awarie spany cpu pamięć",
   "6d39b0ef101b8992": "zgłoś błąd problem zespół t3 wyślij opinię agenci narzędzia automatycznie kiedy poproszę",
   "1848f90490ef6426": "composer meter usage tokens circle",
@@ -22853,6 +22829,8 @@
   "47b0ec14afc8d78e": ", niepowodzenie",
   "d65c42826207b5ea": ", gotowe",
   "ed6d7d499e49f776": ", pracuje",
+  "3f6733b242a471f3": "Wszystkie",
+  "9eda62107551fc6d": "Wszystkie projekty",
   "e2d530b6975f1016": "Ukryj powiadomienie o aktualizacji dostawcy",
   "3cef7762c22f5fb1": "Ukryj do zmiany stanu dostawcy",
   "689aaab6a2ebc383": ["Nowy wątek (", ["shortcut"], ")"],

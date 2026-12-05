@@ -8,6 +8,7 @@ import {
   type EnvironmentId,
   type ThreadId,
 } from "@t3tools/contracts";
+import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 import { PencilIcon, StickyNoteIcon, Trash2Icon, XIcon } from "lucide-react";
 
@@ -35,6 +36,7 @@ export function ThreadNoteCard({
   readonly editorRequested: boolean;
   readonly canEdit: boolean;
 }) {
+  const gt = useGT();
   const [expanded, setExpanded] = useState(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
@@ -96,8 +98,8 @@ export function ThreadNoteCard({
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: "Failed to save note",
-            description: error instanceof Error ? error.message : "An error occurred.",
+            title: gt`Failed to save note`,
+            description: error instanceof Error ? error.message : gt`An error occurred.`,
           }),
         );
       }
@@ -111,7 +113,7 @@ export function ThreadNoteCard({
     const api = readLocalApi();
     if (api) {
       const confirmed = await settlePromise(() =>
-        api.dialogs.confirm("Remove this note?", { variant: "destructive" }),
+        api.dialogs.confirm(gt`Remove this note?`, { variant: "destructive" }),
       );
       if (confirmed._tag === "Failure" || !confirmed.value) return;
     }
@@ -125,8 +127,8 @@ export function ThreadNoteCard({
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: "Failed to remove note",
-            description: error instanceof Error ? error.message : "An error occurred.",
+            title: gt`Failed to remove note`,
+            description: error instanceof Error ? error.message : gt`An error occurred.`,
           }),
         );
       }
@@ -136,7 +138,7 @@ export function ThreadNoteCard({
     setEditing(false);
     closeNoteEditor();
     toastManager.add(
-      stackedThreadToast({ type: "success", title: "Note removed", timeout: 3_000 }),
+      stackedThreadToast({ type: "success", title: gt`Note removed`, timeout: 3_000 }),
     );
   };
 
@@ -148,7 +150,7 @@ export function ThreadNoteCard({
       <div className="relative z-30" data-thread-note={threadKey}>
         <button
           type="button"
-          aria-label={hasThreadNote(note) ? "Open note" : "Add a note to this thread"}
+          aria-label={hasThreadNote(note) ? gt`Open note` : gt`Add a note to this thread`}
           onClick={openWidget}
           className="flex items-center gap-1.5 rounded-full border border-warning bg-warning-surface py-1.5 pr-3 pl-2.5 text-xs text-warning-foreground shadow-md backdrop-blur transition-colors hover:bg-warning-surface hover:text-warning-foreground dark:border-warning dark:bg-warning-surface dark:text-warning-foreground dark:hover:bg-warning-surface dark:hover:text-warning-foreground"
         >
@@ -164,7 +166,7 @@ export function ThreadNoteCard({
               />
             ) : null}
           </span>
-          Note
+          <T>Note</T>
         </button>
       </div>
     );
@@ -189,12 +191,14 @@ export function ThreadNoteCard({
         <div className="flex items-center justify-between gap-2 text-xs font-medium text-warning-foreground dark:text-warning-foreground">
           <div className="flex items-center gap-1.5">
             <StickyNoteIcon className="size-3.5" aria-hidden="true" />
-            <span>Note</span>
+            <span>
+              <T>Note</T>
+            </span>
           </div>
           <Button
             variant="warning-outline"
             size="icon-xs"
-            aria-label="Close note"
+            aria-label={gt`Close note`}
             onClick={closeWidget}
           >
             <XIcon className="size-3" aria-hidden="true" />
@@ -212,10 +216,10 @@ export function ThreadNoteCard({
             }}
           >
             <textarea
-              aria-label="Thread note"
-              aria-description="Enter to save; Shift+Enter for a new line; Escape to cancel."
+              aria-label={gt`Thread note`}
+              aria-description={gt`Enter to save; Shift+Enter for a new line; Escape to cancel.`}
               aria-invalid={tooLong || undefined}
-              placeholder="Jot down context for yourself…"
+              placeholder={gt`Jot down context for yourself…`}
               rows={3}
               className="field-sizing-content mt-1.5 block min-w-0 max-h-[min(12rem,24dvh)] min-h-16 w-full resize-none overflow-y-auto wrap-anywhere bg-transparent text-sm outline-none placeholder:text-muted-foreground"
               value={draft}
@@ -234,8 +238,10 @@ export function ThreadNoteCard({
             />
             {tooLong ? (
               <p role="status" className="pt-1 text-xs text-destructive">
-                Notes can contain up to {ORCHESTRATION_V2_THREAD_NOTE_MAX_LENGTH.toLocaleString()}{" "}
-                characters.
+                <T>
+                  Notes can contain up to{" "}
+                  <Var>{ORCHESTRATION_V2_THREAD_NOTE_MAX_LENGTH.toLocaleString()}</Var> characters.
+                </T>
               </p>
             ) : null}
             <div className="mt-1.5 flex flex-col items-stretch gap-2">
@@ -245,10 +251,10 @@ export function ThreadNoteCard({
               </span>
               <span className="flex justify-end gap-2">
                 <Button variant="outline" size="xs" onClick={cancelEditing}>
-                  Cancel
+                  <T>Cancel</T>
                 </Button>
                 <Button size="xs" disabled={tooLong} onClick={() => void saveNote()}>
-                  {tooLong ? "Shorten note" : "Save"}
+                  {tooLong ? gt`Shorten note` : gt`Save`}
                 </Button>
               </span>
             </div>
@@ -262,11 +268,11 @@ export function ThreadNoteCard({
               <div className="mt-2 flex justify-end gap-1">
                 <Button variant="warning-outline" size="xs" onClick={startEditing}>
                   <PencilIcon className="size-3" aria-hidden="true" />
-                  Edit
+                  <T>Edit</T>
                 </Button>
                 <Button variant="warning-outline" size="xs" onClick={() => void removeNote()}>
                   <Trash2Icon className="size-3" aria-hidden="true" />
-                  Remove
+                  <T>Remove</T>
                 </Button>
               </div>
             ) : null}

@@ -9150,7 +9150,6 @@
   "8911e168161fd65e": "El estado de WSL del escritorio no está disponible.",
   "540fd44cfe628730": "No se pudo cargar el estado de WSL.",
   "857a246a038cdef7": "El proyecto no apareció en la app de escritorio.",
-  "408c27891222a45e": [["organization"], " desactivó los datos de uso del producto."],
   "004b2b37fbbf025e": ["Gestionado por ", ["organization"], "."],
   "32fc030f2962f0cf": "Conéctate a este servidor para comprobar las versiones.",
   "14cba9a2080ebbc9": "Este servidor no permite consultas al registro. Actualízalo antes de cambiar de canal.",
@@ -9496,6 +9495,13 @@
   "cf29d70fe35f9529": "Revertir también los repositorios",
   "95021203628e2378": "Revertir también los archivos",
   "c1c9ebabaa960f8c": "Revertir y conservar los cambios",
+  "a959d634705a5dc5": "Nuevo chat",
+  "009cca2f3dd7fb4d": "Chat",
+  "b8b2b9c58250d997": "Entorno desconectado",
+  "de4248e1424c606a": "En ejecución",
+  "746f47c3588e9f3a": "Proveedor desconocido",
+  "6cddd0fcb0dd805c": ["Cerrar la pestaña ", ["title"]],
+  "3cbb7c8ddabd8f96": "Chats abiertos. Arrastra las pestañas para reordenarlas o pulsa Control con las flechas para mover la pestaña enfocada.",
   "a1aa5adb2216d8b8": ["Aprobación de ", ["title"]],
   "a78c8455ab1af621": "No se pudo enviar la decisión de aprobación.",
   "3c3c80c2618f768d": [
@@ -10730,6 +10736,29 @@
   "70821a606b7a7b4f": "Detener todo el flujo de trabajo",
   "14172f88d51d8511": "Falló",
   "2a61b633ec5035a5": "Aún no hay agentes",
+  "ada53a1192075800": "No se pudo guardar la nota",
+  "bb22250f1e21b2e2": "¿Quitar esta nota?",
+  "02be19ea78fc4dd0": "No se pudo quitar la nota",
+  "2cf66eaf10d01542": "Nota quitada",
+  "f5ba2f4789987ae6": "Abrir nota",
+  "0810b154e46d38a4": "Añadir una nota a este hilo",
+  "01fce9fd240965bf": "Cerrar nota",
+  "65d781580f6032c6": "Nota del hilo",
+  "91ad860976746d1f": "Enter para guardar; Shift+Enter para una nueva línea; Escape para cancelar.",
+  "cbfa3f076905eeee": "Apunta contexto para ti…",
+  "d8fb8905018d4e0c": "Acorta la nota",
+  "16062ac4bcd9ab9e": "Nota",
+  "8aba6cd3b0dc973a": [
+    "Las notas pueden tener hasta",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " caracteres."
+  ],
+  "f5b66c481aa3e4df": "Editar",
+  "111a44209dc6e701": "Quitar",
   "46a1f59b084a6fbe": "Iniciando",
   "9d5919ee08628e3e": "En ejecución",
   "e5a415ec6e6134ad": "En cola",
@@ -11795,6 +11824,15 @@
   "b7839c9072cf0aa7": "Añadir ruta",
   "b807c0ec8ad11835": "Añadir",
   "c246e33dafd359cc": "Añadir",
+  "28b83757d33d5364": [
+    "El túnel de T3 Connect no está disponible. Es posible que otros dispositivos no puedan conectarse.",
+    " ",
+    {
+      "t": "Link",
+      "i": 1,
+      "c": "Revisar los ajustes de conexión"
+    }
+  ],
   "6e9c8c936d00accd": "Solicitud de autorización",
   "574d77de110f6229": "Este enlace de conexión está incompleto",
   "44a4ac4b96c80f53": "Al enlace le falta su solicitud de autorización. Vuelve a ejecutar `t3 connect` en tu terminal y abre la URL que se acaba de imprimir.",
@@ -13131,26 +13169,6 @@
   ],
   "216ab7514aea1d61": "Empezar sin agente",
   "501ce2d99da8bfd1": "Configura un agente para empezar.",
-  "b089e0792d542bed": [
-    "T3 Code recopila datos de uso del producto seudonimizados para mejorar la app. Para desactivarlo, consulta la",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "política de privacidad"
-    },
-    "."
-  ],
-  "b33f35083757b42c": [
-    "Consulta la",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "política de privacidad"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Activar",
   "4ed27bf946e504db": "Configurar",
   "d45aa3e45e1f98e3": [
@@ -16066,6 +16084,24 @@
     "para liberar las teclas."
   ],
   "4bf700ad94c0c486": "Ya he añadido el atajo",
+  "340854f617c6e104": "Elige una imagen PNG, JPEG o WebP.",
+  "c9d91dabd4351407": "Elige una imagen de menos de 20 MB.",
+  "0997d878ed220de6": "No se pudo leer esta imagen.",
+  "598fe3a22ae7f765": "Esta imagen tiene demasiado detalle. Prueba con una imagen más pequeña.",
+  "32e19433f8e66f3a": "No se pudieron guardar los ajustes de apariencia.",
+  "9f595a9896addd27": "Espacio de chat",
+  "82f421ff12778d2f": "Pestañas de chat",
+  "b81ae49890907735": "Mantén los chats abiertos en una barra de pestañas. Cerrar una pestaña deja su chat y sus agentes en ejecución.",
+  "e4631c9b339bb0a9": "Imagen de fondo",
+  "367037206741bf45": "Elige tu propia ilustración o foto. Las imágenes se redimensionan para que carguen rápido.",
+  "96debfd2169c18c2": "No se pudo cargar la imagen.",
+  "48f65d9a2a8c32b8": "Elegir imagen",
+  "e69db68545eee6a8": "Vista previa del fondo",
+  "0ccfd6a5704c6f5b": "Atenuación del fondo",
+  "4a08ce052e65cdf3": "Funde la imagen con tu tema actual.",
+  "cb380df7b1775d83": "Textura de puntos",
+  "aa2701b69d824c97": "Añade una textura de semitono estática sobre la imagen.",
+  "aa0278fac39c248e": "Tus mensajes siguen siendo legibles sobre tu fondo.",
   "cfbbe439fd61d6dd": "Cuenta de ChatGPT que conectar",
   "b0f535667fb1e651": "Volver a conectar ChatGPT",
   "0060cf3253f851c6": "En OpenAI, inicia sesión con la cuenta que elijas aquí.",
@@ -16619,7 +16655,6 @@
   "28ae40441a7b3ab3": [["platform"], " disponible en algunos"],
   "d12a179efc5bf053": [["platform"], " no disponible"],
   "66d57dda38bd60f6": "No configurado en esta máquina.",
-  "f5b66c481aa3e4df": "Editar",
   "3b20ef0670ae4b0b": "Máquina por SSH",
   "121ccffacb6b8c6d": "Simuladores de Expo",
   "130b55a1410a8030": "Pool de Simlock (alfa)",
@@ -17821,7 +17856,6 @@
   "ef0e6fc93fbefb08": ["Añadir ", ["name"], " al proyecto"],
   "6d08f0285e2bbf34": "Añadir carpeta",
   "b7820a37d8ff1918": "Los repositorios dentro de esta carpeta forman parte del proyecto en cuanto están ahí. Añade una carpeta para incorporar uno de otro lugar.",
-  "111a44209dc6e701": "Quitar",
   "daafb41c2b3c066f": "En el archivo del espacio de trabajo",
   "2c5c798252f91fdc": "Añadir",
   "7e4d1ce9725c2327": "Sigue un repositorio o una carpeta en cualquier lugar del equipo de este proyecto.",
@@ -19110,8 +19144,7 @@
   ],
   "f21837892a7c1322": "Consulta tus agentes, importa proyectos y configura tu teléfono.",
   "4caaafb5bd6e5556": "Legal",
-  "3f03f3e80b3c8c28": "Cómo tratamos tus datos, incluidos los datos de uso del producto seudonimizados que recopila T3 Code.",
-  "839480a750be0623": ["Cómo tratamos tus datos. ", ["telemetryOff"]],
+  "a15f7e0e17cdfd4d": "Esta compilación no envía datos de uso, trazas, registros ni informes de errores a ninguna parte.",
   "54519fa37a8ba2b2": "Avisos de las dependencias, recursos y herramientas opcionales que usa T3 Code.",
   "e39a57514be028e9": "Revisar",
   "7c0512387c3a42ea": "Estable",
@@ -20082,58 +20115,6 @@
   "a899361f5deb3476": "Cualquier archivo local",
   "8c92f29a2b29adb5": "Cambios sin commit",
   "deb572d6e83f3818": "Archivos con seguimiento editados",
-  "d359c0e820b71a1f": "Endpoint de trazas",
-  "e3c9ceb7fbf1f7e7": "Endpoint de métricas",
-  "92331a279d905231": "Endpoint de registros",
-  "a6fb4a7a5e002875": "Definido por el entorno",
-  "f0381bc9a7b934d9": "Definido por el escritorio",
-  "af08214326726066": "Desactivado",
-  "c27287920a7628e6": ["Conectado · ", ["ms"], " ms"],
-  "a93110dedc086b1c": ["Rechazado · HTTP ", ["status"]],
-  "1471c1a627424816": "Tiempo de espera agotado",
-  "ae8232a856c7a755": "Exportación de OpenTelemetry",
-  "56658a30ce5e5c0a": "Elige un entorno para configurar sus exportaciones de telemetría.",
-  "94c6908fba9b107a": "Guardado. Reinicia el servidor para aplicarlo.",
-  "9025be40db4cc87f": [
-    "Esta conexión no tiene permiso para cambiar los ajustes de ",
-    ["environment"],
-    "."
-  ],
-  "cf24fc99165c6b36": "Introduce un endpoint HTTP o HTTPS, o déjalo vacío para desactivar la exportación.",
-  "87fb0a5eaba4f3c3": ["En ejecución: ", ["url"]],
-  "e5de18ea241cee1e": "En ejecución: desactivado",
-  "6d0831556a517821": "Envía trazas, métricas y registros a un receptor OTLP HTTP. Reinicia el servidor para aplicarlo. Las variables de entorno anulan estos ajustes.",
-  "f7c3ae7a79ede728": "Probar",
-  "32714b603fb8d007": [
-    "En ejecución: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " desde",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "v": "v"
-      }
-    }
-  ],
-  "8fb3727695864f33": [
-    "En ejecución: desactivado desde",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "97585565390197f6": "Descartar",
   "9d751177d2dfe094": "Conectar",
   "1be0173cb31a7f78": "Usarlo",
   "55691ca2a2110600": "Títulos de hilos y otros textos generados",
@@ -20221,6 +20202,7 @@
     " respondió. Funciona."
   ],
   "74718b8533319acb": "Sigue al modelo de generación de texto",
+  "f7c3ae7a79ede728": "Probar",
   "b2ae5ae37b088f1b": "Ningún modelo coincide.",
   "726e44c1a56e4a44": "Fondo",
   "89d6e86f80c8fc6b": "Fondo de la barra de herramientas",
@@ -20925,7 +20907,6 @@
   "a1b1741582304d10": "Este proyecto no tiene checkout en este entorno.",
   "0ece23c84a555473": "El entorno de este checkout ya no está disponible.",
   "236a3358c0e50ed0": "General",
-  "009cca2f3dd7fb4d": "Chat",
   "057b5e3a90013be0": "Diffs y pull requests",
   "6cc80e231e32f6d3": "Atajos de teclado",
   "c1d65ff684515b18": "Tareas programadas",
@@ -21068,7 +21049,6 @@
   "52cc0414cbdbfbcf": "bienvenida configuración primer inicio primeros pasos agentes importar proyectos",
   "c3bdc69d53bbc007": "Política de privacidad",
   "0c46d104588a93ed": "telemetría analítica datos de uso seguimiento legal desactivar",
-  "4a235d1b7925d25e": "OTel OTLP telemetría exportar endpoints registros trazas métricas Grafana",
   "ed563ada609c0b4a": "registros trazas procesos historial de recursos fallos spans cpu memoria",
   "6d39b0ef101b8992": "informe error problema t3 equipo enviar comentarios agentes herramientas automático cuando lo pida",
   "1848f90490ef6426": "composer meter usage tokens circle",
@@ -21289,6 +21269,8 @@
   "47b0ec14afc8d78e": ", con errores",
   "d65c42826207b5ea": ", terminado",
   "ed6d7d499e49f776": ", en curso",
+  "3f6733b242a471f3": "Todos",
+  "9eda62107551fc6d": "Todos los proyectos",
   "e2d530b6975f1016": "Descartar aviso de actualización del proveedor",
   "3cef7762c22f5fb1": "Descartar hasta que cambie el estado del proveedor",
   "689aaab6a2ebc383": ["Nuevo hilo (", ["shortcut"], ")"],

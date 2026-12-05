@@ -3,6 +3,7 @@ import {
   type EnvironmentId,
   type ThreadId,
 } from "@t3tools/contracts";
+import { T, useGT, Var } from "gt-react-native";
 import { useCallback, useState } from "react";
 import { Alert, Pressable, TextInput, View } from "react-native";
 
@@ -29,6 +30,7 @@ export function ThreadNoteCard({
   readonly note: string | null | undefined;
   readonly canEdit: boolean;
 }) {
+  const gt = useGT();
   const [expanded, setExpanded] = useState(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
@@ -49,23 +51,26 @@ export function ThreadNoteCard({
       input: { threadId, note: draft.trim().length === 0 ? null : draft },
     });
     if (result._tag === "Failure") {
-      Alert.alert("Could not save note", "The note could not be saved. Try again.");
+      Alert.alert(gt`Could not save note`, gt`The note could not be saved. Try again.`);
       return;
     }
     setEditing(false);
-  }, [draft, environmentId, threadId, updateThreadMetadata]);
+  }, [draft, environmentId, gt, threadId, updateThreadMetadata]);
 
   const removeNote = useCallback(() => {
-    Alert.alert("Remove note?", "This removes the note from the thread.", [
-      { text: "Cancel", style: "cancel" },
+    Alert.alert(gt`Remove note?`, gt`This removes the note from the thread.`, [
+      { text: gt`Cancel`, style: "cancel" },
       {
-        text: "Remove",
+        text: gt`Remove`,
         style: "destructive",
         onPress: () => {
           void updateThreadMetadata({ environmentId, input: { threadId, note: null } }).then(
             (result) => {
               if (result._tag === "Failure") {
-                Alert.alert("Could not remove note", "The note could not be removed. Try again.");
+                Alert.alert(
+                  gt`Could not remove note`,
+                  gt`The note could not be removed. Try again.`,
+                );
                 return;
               }
               setEditing(false);
@@ -75,7 +80,7 @@ export function ThreadNoteCard({
         },
       },
     ]);
-  }, [environmentId, threadId, updateThreadMetadata]);
+  }, [environmentId, gt, threadId, updateThreadMetadata]);
 
   if ((note === null || note === undefined || note.length === 0) && !editing && !canEdit)
     return null;
@@ -93,12 +98,12 @@ export function ThreadNoteCard({
       <View className="mx-4 mb-1.5 flex-row">
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={hasNote ? "Open note" : "Add a note to this thread"}
+          accessibilityLabel={hasNote ? gt`Open note` : gt`Add a note to this thread`}
           onPress={() => (hasNote ? setExpanded(true) : startEditing())}
           className="flex-row items-center gap-1.5 rounded-full border border-adaptive-amber-500-a45 px-2.5 py-1.5"
         >
           <Text className="text-xs font-medium text-adaptive-amber-700-300">
-            {hasNote ? "● Note" : "+ Note"}
+            {hasNote ? gt`● Note` : gt`+ Note`}
           </Text>
         </Pressable>
       </View>
@@ -108,33 +113,41 @@ export function ThreadNoteCard({
   return (
     <View className="mx-4 mb-1.5 max-h-72 rounded-xl border border-adaptive-neutral-200-white-a6 bg-adaptive-amber-500-a12-a16 px-3 py-2">
       <View className="flex-row items-center gap-1.5">
-        <Text className="text-xs font-semibold text-adaptive-amber-700-300">Note</Text>
+        <Text className="text-xs font-semibold text-adaptive-amber-700-300">
+          <T>Note</T>
+        </Text>
         <View className="ml-auto flex-row items-center gap-2">
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Close note"
+            accessibilityLabel={gt`Close note`}
             onPress={() => {
               setExpanded(false);
               setEditing(false);
             }}
           >
-            <Text className="text-xs font-medium text-muted-foreground">Close</Text>
+            <Text className="text-xs font-medium text-muted-foreground">
+              <T>Close</T>
+            </Text>
           </Pressable>
           {!editing && canEdit && !showEmptyAffordance ? (
             <>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Edit note"
+                accessibilityLabel={gt`Edit note`}
                 onPress={startEditing}
               >
-                <Text className="text-xs font-medium text-adaptive-amber-700-300">Edit</Text>
+                <Text className="text-xs font-medium text-adaptive-amber-700-300">
+                  <T>Edit</T>
+                </Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Remove note"
+                accessibilityLabel={gt`Remove note`}
                 onPress={removeNote}
               >
-                <Text className="text-xs font-medium text-adaptive-amber-700-300">Remove</Text>
+                <Text className="text-xs font-medium text-adaptive-amber-700-300">
+                  <T>Remove</T>
+                </Text>
               </Pressable>
             </>
           ) : null}
@@ -143,19 +156,21 @@ export function ThreadNoteCard({
       {editing ? (
         <View>
           <TextInput
-            aria-label="Thread note"
+            aria-label={gt`Thread note`}
             multiline
             numberOfLines={3}
             maxLength={ORCHESTRATION_V2_THREAD_NOTE_MAX_LENGTH + 100}
-            placeholder="Jot down context for yourself…"
+            placeholder={gt`Jot down context for yourself…`}
             className="mt-1.5 min-h-16 text-sm text-foreground"
             value={draft}
             onChangeText={setDraft}
           />
           {tooLong ? (
             <Text className="pt-1 text-xs text-destructive">
-              Notes can contain up to {ORCHESTRATION_V2_THREAD_NOTE_MAX_LENGTH.toLocaleString()}{" "}
-              characters.
+              <T>
+                Notes can contain up to{" "}
+                <Var>{ORCHESTRATION_V2_THREAD_NOTE_MAX_LENGTH.toLocaleString()}</Var> characters.
+              </T>
             </Text>
           ) : null}
           <View className="mt-1.5 flex-row items-center justify-between">
@@ -166,22 +181,24 @@ export function ThreadNoteCard({
             <View className="flex-row items-center gap-3">
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Cancel editing note"
+                accessibilityLabel={gt`Cancel editing note`}
                 onPress={() => {
                   setEditing(false);
                   if (!hasNote) setExpanded(false);
                 }}
               >
-                <Text className="text-xs font-medium text-muted-foreground">Cancel</Text>
+                <Text className="text-xs font-medium text-muted-foreground">
+                  <T>Cancel</T>
+                </Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Save note"
+                accessibilityLabel={gt`Save note`}
                 disabled={tooLong}
                 onPress={() => void saveNote()}
               >
                 <Text className={cn("text-xs font-semibold", tooLong && "opacity-40")}>
-                  {tooLong ? "Shorten note" : "Save"}
+                  {tooLong ? gt`Shorten note` : gt`Save`}
                 </Text>
               </Pressable>
             </View>
@@ -190,11 +207,13 @@ export function ThreadNoteCard({
       ) : showEmptyAffordance ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Add a note to this thread"
+          accessibilityLabel={gt`Add a note to this thread`}
           onPress={startEditing}
           className="mt-1 flex-row items-center gap-1.5 rounded-lg border border-dashed border-adaptive-neutral-200-white-a6 px-2.5 py-2"
         >
-          <Text className="text-sm text-adaptive-amber-700-300">Add a note…</Text>
+          <Text className="text-sm text-adaptive-amber-700-300">
+            <T>Add a note…</T>
+          </Text>
         </Pressable>
       ) : (
         <Text className="mt-1 text-sm">{note}</Text>

@@ -9007,7 +9007,6 @@
   "8911e168161fd65e": "Desktop WSL state is unavailable.",
   "540fd44cfe628730": "Failed to load WSL state.",
   "857a246a038cdef7": "The project did not appear in the desktop app.",
-  "408c27891222a45e": [["organization"], " turned off product usage data."],
   "004b2b37fbbf025e": ["Managed by ", ["organization"], "."],
   "32fc030f2962f0cf": "Connect to this server to check releases.",
   "14cba9a2080ebbc9": "This server does not support registry lookups. Update it before switching tracks.",
@@ -9353,6 +9352,13 @@
   "cf29d70fe35f9529": "Revert repositories too",
   "95021203628e2378": "Revert files too",
   "c1c9ebabaa960f8c": "Revert and keep changes",
+  "a959d634705a5dc5": "New chat",
+  "009cca2f3dd7fb4d": "Chat",
+  "b8b2b9c58250d997": "Disconnected environment",
+  "de4248e1424c606a": "Running",
+  "746f47c3588e9f3a": "Unknown provider",
+  "6cddd0fcb0dd805c": ["Close ", ["title"], " tab"],
+  "3cbb7c8ddabd8f96": "Open chats. Drag tabs to reorder, or press Control with arrow keys to move the focused tab.",
   "a1aa5adb2216d8b8": ["Approval from ", ["title"]],
   "a78c8455ab1af621": "Failed to submit approval decision.",
   "3c3c80c2618f768d": [
@@ -10573,6 +10579,29 @@
   "70821a606b7a7b4f": "Stop entire workflow",
   "14172f88d51d8511": "Failed",
   "2a61b633ec5035a5": "No agents yet",
+  "ada53a1192075800": "Failed to save note",
+  "bb22250f1e21b2e2": "Remove this note?",
+  "02be19ea78fc4dd0": "Failed to remove note",
+  "2cf66eaf10d01542": "Note removed",
+  "f5ba2f4789987ae6": "Open note",
+  "0810b154e46d38a4": "Add a note to this thread",
+  "01fce9fd240965bf": "Close note",
+  "65d781580f6032c6": "Thread note",
+  "91ad860976746d1f": "Enter to save; Shift+Enter for a new line; Escape to cancel.",
+  "cbfa3f076905eeee": "Jot down context for yourself…",
+  "d8fb8905018d4e0c": "Shorten note",
+  "16062ac4bcd9ab9e": "Note",
+  "8aba6cd3b0dc973a": [
+    "Notes can contain up to",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " characters."
+  ],
+  "f5b66c481aa3e4df": "Edit",
+  "111a44209dc6e701": "Remove",
   "46a1f59b084a6fbe": "Starting",
   "9d5919ee08628e3e": "Running",
   "e5a415ec6e6134ad": "Queued",
@@ -11613,6 +11642,15 @@
   "b7839c9072cf0aa7": "Add route",
   "b807c0ec8ad11835": "Add",
   "c246e33dafd359cc": "Add",
+  "28b83757d33d5364": [
+    "T3 Connect’s tunnel is unavailable. Other devices may not be able to connect.",
+    " ",
+    {
+      "t": "Link",
+      "i": 1,
+      "c": "Check connection settings"
+    }
+  ],
   "6e9c8c936d00accd": "Authorization request",
   "574d77de110f6229": "This connect link is incomplete",
   "44a4ac4b96c80f53": "The link is missing its authorization request. Re-run `t3 connect` in your terminal and open the freshly printed URL.",
@@ -12919,26 +12957,6 @@
   ],
   "216ab7514aea1d61": "Start without an agent",
   "501ce2d99da8bfd1": "Set up one agent to start.",
-  "b089e0792d542bed": [
-    "T3 Code collects pseudonymous product usage data to improve the app. To opt out, see the",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "privacy policy"
-    },
-    "."
-  ],
-  "b33f35083757b42c": [
-    "See the",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "privacy policy"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Turn on",
   "4ed27bf946e504db": "Set up",
   "d45aa3e45e1f98e3": [
@@ -15879,6 +15897,24 @@
     "to free up the keys."
   ],
   "4bf700ad94c0c486": "I've added the shortcut",
+  "340854f617c6e104": "Choose a PNG, JPEG, or WebP image.",
+  "c9d91dabd4351407": "Choose an image smaller than 20 MB.",
+  "0997d878ed220de6": "Could not read this image.",
+  "598fe3a22ae7f765": "This image is too detailed. Try a smaller image.",
+  "32e19433f8e66f3a": "Could not save appearance settings.",
+  "9f595a9896addd27": "Chat workspace",
+  "82f421ff12778d2f": "Chat tabs",
+  "b81ae49890907735": "Keep opened chats in a tab bar. Closing a tab leaves its chat and agents running.",
+  "e4631c9b339bb0a9": "Background image",
+  "367037206741bf45": "Choose your own artwork or photo. Images are resized for fast loading.",
+  "96debfd2169c18c2": "Could not load image.",
+  "48f65d9a2a8c32b8": "Choose image",
+  "e69db68545eee6a8": "Background preview",
+  "0ccfd6a5704c6f5b": "Background dimming",
+  "4a08ce052e65cdf3": "Fade the image into your current theme.",
+  "cb380df7b1775d83": "Dotted texture",
+  "aa2701b69d824c97": "Add a static halftone texture over the artwork.",
+  "aa0278fac39c248e": "Your messages stay readable over your background.",
   "cfbbe439fd61d6dd": "ChatGPT account to connect",
   "b0f535667fb1e651": "Reconnect ChatGPT",
   "0060cf3253f851c6": "On OpenAI, sign in with the account you choose here.",
@@ -16426,7 +16462,6 @@
   "28ae40441a7b3ab3": [["platform"], " available on some"],
   "d12a179efc5bf053": [["platform"], " not available"],
   "66d57dda38bd60f6": "Not set up on this machine.",
-  "f5b66c481aa3e4df": "Edit",
   "3b20ef0670ae4b0b": "Machine over SSH",
   "121ccffacb6b8c6d": "Expo Simulators",
   "130b55a1410a8030": "Simlock pool (alpha)",
@@ -17609,7 +17644,6 @@
   "ef0e6fc93fbefb08": ["Add ", ["name"], " to the project"],
   "6d08f0285e2bbf34": "Add folder",
   "b7820a37d8ff1918": "Repositories inside this folder are part of the project as soon as they are there. Add a folder to bring in one from somewhere else.",
-  "111a44209dc6e701": "Remove",
   "daafb41c2b3c066f": "In workspace file",
   "2c5c798252f91fdc": "Add",
   "7e4d1ce9725c2327": "Track a repository or folder anywhere on this project's machine.",
@@ -18890,8 +18924,7 @@
   ],
   "f21837892a7c1322": "See your agents, import projects, and set up your phone.",
   "4caaafb5bd6e5556": "Legal",
-  "3f03f3e80b3c8c28": "How we handle your data, including the pseudonymous product usage data T3 Code collects.",
-  "839480a750be0623": ["How we handle your data. ", ["telemetryOff"]],
+  "a15f7e0e17cdfd4d": "This build sends no usage data, traces, logs, or crash reports anywhere.",
   "54519fa37a8ba2b2": "Notices for dependencies, assets, and optional tools used by T3 Code.",
   "e39a57514be028e9": "Review",
   "7c0512387c3a42ea": "Stable",
@@ -19858,58 +19891,6 @@
   "a899361f5deb3476": "Any local files",
   "8c92f29a2b29adb5": "Uncommitted changes",
   "deb572d6e83f3818": "Edited tracked files",
-  "d359c0e820b71a1f": "Traces endpoint",
-  "e3c9ceb7fbf1f7e7": "Metrics endpoint",
-  "92331a279d905231": "Logs endpoint",
-  "a6fb4a7a5e002875": "Set by environment",
-  "f0381bc9a7b934d9": "Set by desktop",
-  "af08214326726066": "Off",
-  "c27287920a7628e6": ["Connected · ", ["ms"], " ms"],
-  "a93110dedc086b1c": ["Rejected · HTTP ", ["status"]],
-  "1471c1a627424816": "Timed out",
-  "ae8232a856c7a755": "OpenTelemetry export",
-  "56658a30ce5e5c0a": "Choose one environment to configure its telemetry exports.",
-  "94c6908fba9b107a": "Saved. Restart the server to apply.",
-  "9025be40db4cc87f": [
-    "This connection lacks permission to change settings on ",
-    ["environment"],
-    "."
-  ],
-  "cf24fc99165c6b36": "Enter an HTTP or HTTPS endpoint, or leave empty to disable export.",
-  "87fb0a5eaba4f3c3": ["Running: ", ["url"]],
-  "e5de18ea241cee1e": "Running: Disabled",
-  "6d0831556a517821": "Send traces, metrics, and logs to an OTLP HTTP receiver. Restart the server to apply. Environment variables override these settings.",
-  "f7c3ae7a79ede728": "Test",
-  "32714b603fb8d007": [
-    "Running: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " from",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "v": "v"
-      }
-    }
-  ],
-  "8fb3727695864f33": [
-    "Running: Disabled from",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "97585565390197f6": "Discard",
   "9d751177d2dfe094": "Connect",
   "1be0173cb31a7f78": "Use it",
   "55691ca2a2110600": "Thread titles and other generated text",
@@ -19991,6 +19972,7 @@
     " answered. It works."
   ],
   "74718b8533319acb": "Follows the text generation model",
+  "f7c3ae7a79ede728": "Test",
   "b2ae5ae37b088f1b": "No models match.",
   "726e44c1a56e4a44": "Background",
   "89d6e86f80c8fc6b": "Toolbar background",
@@ -20679,7 +20661,6 @@
   "a1b1741582304d10": "This project has no checkout on this environment.",
   "0ece23c84a555473": "This checkout's environment is no longer available.",
   "236a3358c0e50ed0": "General",
-  "009cca2f3dd7fb4d": "Chat",
   "057b5e3a90013be0": "Diffs & pull requests",
   "6cc80e231e32f6d3": "Keybindings",
   "c1d65ff684515b18": "Scheduled tasks",
@@ -20822,7 +20803,6 @@
   "52cc0414cbdbfbcf": "onboarding setup first run getting started agents import projects",
   "c3bdc69d53bbc007": "Privacy policy",
   "0c46d104588a93ed": "telemetry analytics usage data tracking legal opt out",
-  "4a235d1b7925d25e": "OTel OTLP telemetry export endpoints logs traces metrics Grafana",
   "ed563ada609c0b4a": "logs traces processes resource history failures spans cpu memory",
   "6d39b0ef101b8992": "report bug problem t3 team send feedback agents tools automatic when i ask",
   "1848f90490ef6426": "composer meter usage tokens circle",
@@ -21028,6 +21008,8 @@
   "47b0ec14afc8d78e": ", failed",
   "d65c42826207b5ea": ", done",
   "ed6d7d499e49f776": ", working",
+  "3f6733b242a471f3": "All",
+  "9eda62107551fc6d": "All projects",
   "e2d530b6975f1016": "Dismiss provider update notice",
   "3cef7762c22f5fb1": "Dismiss until provider status changes",
   "689aaab6a2ebc383": ["New thread (", ["shortcut"], ")"],
