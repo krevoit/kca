@@ -12,6 +12,10 @@ import {
   type UsagePricing,
   UsageSummary,
   type UsageSummaryInput,
+  type UsageSessionCostInput,
+  UsageDay,
+  type UsageSessionCosts,
+  type UsageTokenTotals,
   UsageReadError,
 } from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
@@ -60,6 +64,7 @@ import {
   createOverrideRateTable,
   isUnlistedModel,
   parseRateTable,
+  priceUsage,
   withBuiltinRates,
   type RateTable,
 } from "./usagePricing.ts";
@@ -104,6 +109,15 @@ const SUMMARY_CACHE_CAPACITY = 16;
 const PERSISTED_SUMMARY_LIMIT = 6;
 const SUMMARY_DISK_CACHE_FILE_NAME = "usage-summary-cache-v1.json";
 const FILE_ROLLUP_CONTEXT_LIMIT = 2;
+const SESSION_COST_LOOKBACK_MS = 31 * 24 * 60 * 60 * 1000;
+const SESSION_COST_MAX_STALE_MS = 20_000;
+const EMPTY_SESSION_TOTALS: UsageTokenTotals = {
+  uncachedInputTokens: 0,
+  cachedInputTokens: 0,
+  cacheCreationTokens: 0,
+  outputTokens: 0,
+  reasoningTokens: 0,
+};
 
 const transcriptReaders = BUILT_IN_USAGE_DRIVERS.flatMap((driver) =>
   driver.usage?.kind === "transcripts" ? [{ driver, reader: driver.usage }] : [],
@@ -303,6 +317,9 @@ export class UsageService extends Context.Service<
   {
     readonly readSummary: (input: UsageSummaryInput) => Effect.Effect<UsageSummary, UsageReadError>;
     readonly refreshRates: Effect.Effect<UsagePricing>;
+    readonly readSessionCosts: (
+      input: UsageSessionCostInput,
+    ) => Effect.Effect<UsageSessionCosts, UsageReadError>;
   }
 >()("kca-code/usage/UsageService") {}
 
@@ -2405,7 +2422,79 @@ export const make = Effect.gen(function* () {
     return yield* Deferred.await(deferred);
   });
 
-  return { readSummary, refreshRates, awaitPersisted } as const;
+  // Totals come from the transcript scan, so a recent summary read keeps them fresh.
+  const readSessionCosts = Effect.fn("UsageService.readSessionCosts")(function* (
+    input: UsageSessionCostInput,
+  ) {
+    const wanted = new Set(input.sessionIds);
+    const now = yield* Clock.currentTimeMillis;
+    const readAt = DateTime.formatIso(DateTime.makeUnsafe(now));
+    if (wanted.size === 0) return { readAt, sessions: [] } satisfies UsageSessionCosts;
+    const day = (ms: number) =>
+      UsageDay.make(DateTime.formatIso(DateTime.makeUnsafe(ms)).slice(0, 10));
+    yield* readSummary({
+      sinceDay: day(now - SESSION_COST_LOOKBACK_MS),
+      untilDay: day(now),
+      timeZone: "UTC",
+      maxStaleMs: SESSION_COST_MAX_STALE_MS,
+    });
+    const settings = yield* readSettings;
+    const overrides = createOverrideRateTable(settings.usagePriceOverrides);
+    const seen = new Set<string>();
+    const bySession = new Map<
+      string,
+      {
+        costUsd: number;
+        totals: { -readonly [K in keyof UsageTokenTotals]: number };
+        models: Set<string>;
+        records: number;
+        unpricedRecords: number;
+      }
+    >();
+    for (const entry of fileCache.values()) {
+      for (const list of [entry.records, entry.tailRecords]) {
+        for (const record of list) {
+          if (!wanted.has(record.sessionId)) continue;
+          if (record.dedupeKey !== null) {
+            if (seen.has(record.dedupeKey)) continue;
+            seen.add(record.dedupeKey);
+          }
+          let session = bySession.get(record.sessionId);
+          if (session === undefined) {
+            session = {
+              costUsd: 0,
+              totals: { ...EMPTY_SESSION_TOTALS },
+              models: new Set(),
+              records: 0,
+              unpricedRecords: 0,
+            };
+            bySession.set(record.sessionId, session);
+          }
+          const priced = priceUsage(rates, record, overrides);
+          session.costUsd += priced.costUsd;
+          if (priced.costSource === "unpriced") session.unpricedRecords += 1;
+          session.records += 1;
+          session.models.add(record.model);
+          for (const key of Object.keys(session.totals) as (keyof UsageTokenTotals)[]) {
+            session.totals[key] += record.totals[key];
+          }
+        }
+      }
+    }
+    return {
+      readAt,
+      sessions: [...bySession].map(([sessionId, session]) => ({
+        sessionId,
+        costUsd: session.costUsd,
+        totals: session.totals,
+        models: [...session.models],
+        records: session.records,
+        unpricedRecords: session.unpricedRecords,
+      })),
+    } satisfies UsageSessionCosts;
+  });
+
+  return { readSummary, refreshRates, readSessionCosts, awaitPersisted } as const;
 });
 
 export const layer = Layer.effect(UsageService, make);

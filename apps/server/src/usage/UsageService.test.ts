@@ -750,6 +750,31 @@ describe("UsageService", () => {
     }),
   );
 
+  it.effect("totals one session's transcript records without other sessions", () =>
+    Effect.gen(function* () {
+      const { transcript, settings, home } = yield* setup;
+      yield* Effect.promise(() =>
+        NodeFSP.writeFile(
+          transcript,
+          claudeLine(1, 5) + claudeLine(2, 7) + claudeLine(3, 100, "claude-fable-5", "session-2"),
+        ),
+      );
+      const costs = yield* Effect.gen(function* () {
+        const service = yield* UsageService.make;
+        return yield* service.readSessionCosts({ sessionIds: ["session-1", "missing"] });
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(layerService({ prefix: "usage-session-cost", home, settings })),
+      );
+      assert.strictEqual(costs.sessions.length, 1);
+      const [session] = costs.sessions;
+      assert.strictEqual(session?.sessionId, "session-1");
+      assert.strictEqual(session?.records, 2);
+      assert.strictEqual(session?.totals.outputTokens, 12);
+      assert.deepStrictEqual(session?.models, ["claude-fable-5"]);
+    }),
+  );
+
   it.effect("keeps the first host identity across recreation and explicit override removal", () =>
     Effect.gen(function* () {
       const { transcript, settings, home } = yield* setup;

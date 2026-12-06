@@ -2236,6 +2236,14 @@ export function createServerEnvironmentAtoms<R, E>(
           JSON.stringify([environmentId, input.threadId, input.turnItemId]),
       },
     }),
+    // Cost of a thread's native provider session, from the same transcript scan as the usage page.
+    usageSessionCosts: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:usage-session-costs",
+      tag: WS_METHODS.serverGetUsageSessionCosts,
+      staleTimeMs: 30_000,
+      idleTtlMs: 60_000,
+      refreshIntervalMs: 60_000,
+    }),
     refreshUsageRates: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:server:refresh-usage-rates",
       tag: WS_METHODS.serverRefreshUsageRates,

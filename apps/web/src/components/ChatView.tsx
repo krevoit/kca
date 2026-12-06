@@ -323,6 +323,7 @@ import {
 } from "../state/entities";
 import { useEnvironmentShellHasSnapshot } from "../state/shell";
 import { ChatComposer, type ChatComposerHandle } from "./chat/ChatComposer";
+import { ComposerUsageStrip } from "./chat/ComposerUsageStrip";
 import {
   buildComposerPromptHistoryEntries,
   type ComposerPromptHistory,
@@ -4371,6 +4372,17 @@ export default function ChatView(props: ChatViewProps) {
                           </div>
                         </div>
                       </ComposerSurface.Shell>
+                      {!embedded && !isDraftHeroState ? (
+                        <ComposerUsageStrip
+                          environmentId={environmentId}
+                          nativeSessionId={activeProviderThread?.nativeThreadRef?.nativeId ?? null}
+                          providerInstanceId={activeProviderInstanceId}
+                          model={activeUsageModel}
+                          providers={providerStatuses}
+                          sources={serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES}
+                          contextWindow={activeContextWindow}
+                        />
+                      ) : null}
                       {isDraftHeroState && composerBannerItems.length > 0 ? (
                         // Out of flow, like the headline, so a notice never moves the centered composer.
                         // Short windows keep the notice in flow so it can use the space above.
