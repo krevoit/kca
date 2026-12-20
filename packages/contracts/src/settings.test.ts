@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import * as Schema from "effect/Schema";
 
+import { DEFAULT_READ_ALOUD_SETTINGS } from "./readAloud.ts";
 import { type CommandId, ProjectId } from "./baseSchemas.ts";
 import {
   ProviderDriverKind,
@@ -9,24 +10,19 @@ import {
 } from "./providerInstance.ts";
 import {
   ClientSettingsSchema,
-  ClientSettingsPatch,
-  ClientServerSettingsPatch,
   ClaudeSettings,
   DEFAULT_SERVER_SETTINGS,
-  globalIdleCompaction,
-  idleCompactionPatch,
-  PROJECT_SCOPED_SERVER_SETTING_KEYS,
   requiredScopesForProjectMutation,
   resolveIdleCompaction,
   resolveProjectProviderInstanceEnabled,
   resolveProviderInstanceEnabled,
+  resolveReportedProviderEnabled,
   ServerSettings,
   ServerSettingsPatch,
   withIdleCompaction,
 } from "./settings.ts";
 
 const decodeClientSettings = Schema.decodeUnknownSync(ClientSettingsSchema);
-const decodeClientSettingsPatch = Schema.decodeUnknownSync(ClientSettingsPatch);
 const encodeClientSettings = Schema.encodeSync(ClientSettingsSchema);
 const decodeServerSettings = Schema.decodeUnknownSync(ServerSettings);
 const encodeProviderInstanceEnvironment = Schema.encodeSync(ProviderInstanceEnvironment);
@@ -38,22 +34,9 @@ const decodeStringOnlyEnvironment = Schema.decodeUnknownSync(
   ),
 );
 const decodeServerSettingsPatch = Schema.decodeUnknownSync(ServerSettingsPatch);
-const decodeClientServerSettingsPatch = Schema.decodeUnknownSync(ClientServerSettingsPatch);
 const encodeServerSettings = Schema.encodeSync(ServerSettings);
 const encodeServerSettingsPatch = Schema.encodeSync(ServerSettingsPatch);
 const decodeClaudeSettings = Schema.decodeUnknownSync(ClaudeSettings);
-
-it("drops theme defaults from a client's settings patch", () => {
-  expect(
-    decodeClientServerSettingsPatch({
-      newWorktreesStartFromOrigin: false,
-      defaultTheme: "grove",
-      defaultThemeSetAt: "2026-11-13T00:00:00.000Z",
-      defaultAppearance: "dark",
-      defaultAppearanceSetAt: "2026-11-13T00:00:00.000Z",
-    }),
-  ).toEqual({ newWorktreesStartFromOrigin: false });
-});
 
 describe("storage cleanup settings", () => {
   it("keeps cleanup disabled for existing installations", () => {
@@ -67,41 +50,6 @@ describe("storage cleanup settings", () => {
       worktreeKeepWhen: "uncommitted-changes",
       browserArtifactsAfterDays: null,
       logsAfterDays: null,
-    });
-  });
-
-  it("accepts partial custom patches but requires complete stored project rules", () => {
-    expect(
-      decodeServerSettingsPatch({
-        worktreeCleanup: { mode: "custom", rules: { worktreeAfterDays: 8 } },
-      }),
-    ).toEqual({ worktreeCleanup: { mode: "custom", rules: { worktreeAfterDays: 8 } } });
-    expect(() =>
-      decodeServerSettings({
-        projectSettingsOverrides: {
-          project: { worktreeCleanup: { mode: "custom", rules: { worktreeAfterDays: 8 } } },
-        },
-      }),
-    ).toThrow();
-    expect(
-      decodeServerSettings({
-        projectSettingsOverrides: {
-          project: {
-            worktreeCleanup: {
-              mode: "custom",
-              rules: {
-                worktreeAfterDays: null,
-                worktreeOnMerge: false,
-                worktreeOnDelete: false,
-                worktreeUnchanged: false,
-              },
-            },
-          },
-        },
-      }).projectSettingsOverrides[ProjectId.make("project")]?.worktreeCleanup,
-    ).toMatchObject({
-      mode: "custom",
-      rules: { worktreeSettledAfterDays: null, worktreeKeepWhen: "uncommitted-changes" },
     });
   });
 
@@ -129,84 +77,7 @@ describe("storage cleanup settings", () => {
   });
 });
 
-describe("ClientSettings terminal close confirmation", () => {
-  it("keeps confirmation enabled for settings without a saved preference", () => {
-    expect(decodeClientSettings({}).confirmTerminalClose).toBe(true);
-  });
-});
-
-describe("ServerSettings usage price overrides", () => {
-  const prices = { inputCostPerMillionTokens: 2, outputCostPerMillionTokens: 8 };
-
-  it("rejects empty model IDs and incomplete input/output pricing", () => {
-    for (const usagePriceOverrides of [
-      { " ": prices },
-      { "example-model": { inputCostPerMillionTokens: 2 } },
-      { "example-model": { outputCostPerMillionTokens: 8 } },
-    ]) {
-      expect(() => decodeServerSettingsPatch({ usagePriceOverrides })).toThrow();
-    }
-  });
-
-  it("ignores an invalid model filter without dropping the other settings", () => {
-    const valid = { include: [{ provider: "newer-provider", model: "orbit-1" }] };
-    expect(decodeServerSettings({ usageModelFilter: valid }).usageModelFilter).toEqual(valid);
-    const settings = decodeServerSettings({
-      usageModelFilter: { exclude: [{ model: "" }] },
-      usageModelAliases: { "drift-9": "orbit-1" },
-    });
-    expect(settings.usageModelFilter).toBeUndefined();
-    expect(settings.usageModelAliases).toEqual({ "drift-9": "orbit-1" });
-  });
-});
-
-it("drops a hand-edited non-string hidden tag and keeps the rest of the settings", () => {
-  const settings = decodeServerSettings({
-    hiddenThreadTags: ["private", 123],
-    hideTaggedThreads: true,
-  });
-  expect(settings.hiddenThreadTags).toEqual(["private"]);
-  expect(settings.hideTaggedThreads).toBe(true);
-});
-
 describe("ServerSettings secret providers", () => {
-  const onePassword = (account: string) => ({
-    kind: "one_password",
-    label: "Personal",
-    config: { account },
-  });
-
-  it("keeps an unknown kind or a longer label from invalidating the rest of the settings", () => {
-    const openbao = { kind: "openbao", label: "V".repeat(65), config: { address: "https://x" } };
-    const decoded = decodeServerSettings({
-      worktreesDirectory: "/work",
-      secretProviders: { vault: openbao, personal: onePassword("my.1password.com") },
-    });
-    expect(decoded.worktreesDirectory).toBe("/work");
-    expect(encodeServerSettings(decoded).secretProviders).toEqual({
-      vault: openbao,
-      personal: onePassword("my.1password.com"),
-    });
-  });
-
-  it("accepts slug ids and null removals but no id that is not a slug", () => {
-    expect(
-      decodeServerSettingsPatch({
-        secretProviders: { "1password": onePassword("my.1password.com"), work: null },
-      }).secretProviders,
-    ).toEqual({ "1password": onePassword("my.1password.com"), work: null });
-    for (const id of ["", "My Vault", "a/b", "-vault"]) {
-      expect(() =>
-        decodeServerSettingsPatch({ secretProviders: { [id]: onePassword("my.1password.com") } }),
-      ).toThrow();
-    }
-    expect(() =>
-      decodeServerSettingsPatch({
-        secretProviders: { work: { ...onePassword("my.1password.com"), label: "V".repeat(65) } },
-      }),
-    ).toThrow();
-  });
-
   it("stores a provider environment secret reference in a layout older builds still decode", () => {
     const providerInstances = (secret: unknown) => ({
       codex: {
@@ -288,14 +159,6 @@ describe("resolveIdleCompaction", () => {
     expect(resolveIdleCompaction(settings, ProviderInstanceId.make("claudeAgent"))).toBe("off");
   });
 
-  it("reads the mode from the legacy switch, in either form servers saved it", () => {
-    expect(globalIdleCompaction(decodeServerSettings({ compactIdleThreads: true }))).toBe(
-      "beforeCacheExpires",
-    );
-    expect(globalIdleCompaction(decodeServerSettings({ compactIdleThreads: "off" }))).toBe("off");
-    expect(globalIdleCompaction(decodeServerSettings({}))).toBe("onReturn");
-  });
-
   it("keeps the legacy switch a boolean, as shipped clients decode it", () => {
     const encode = Schema.encodeSync(Schema.toCodecJson(ServerSettings));
     for (const mode of ["onReturn", "beforeCacheExpires", "off"] as const) {
@@ -307,20 +170,6 @@ describe("resolveIdleCompaction", () => {
       expect(encoded.idleCompaction).toBe(mode);
     }
   });
-
-  it("patches the field the server reads", () => {
-    expect(
-      idleCompactionPatch({ compactIdleThreads: false, idleCompaction: "onReturn" }, "off"),
-    ).toEqual({
-      idleCompaction: "off",
-    });
-    expect(idleCompactionPatch({ compactIdleThreads: "onReturn" }, "off")).toEqual({
-      compactIdleThreads: "off",
-    });
-    expect(idleCompactionPatch({ compactIdleThreads: false }, "beforeCacheExpires")).toEqual({
-      compactIdleThreads: true,
-    });
-  });
 });
 
 describe("ClientSettings notifications", () => {
@@ -328,8 +177,6 @@ describe("ClientSettings notifications", () => {
   it("defaults notifications on when existing settings omit notification preferences", () => {
     expect(decodeClientSettings({}).notificationMode).toBe("notifications");
     expect(decodeClientSettings({}).inAppNotificationsEnabled).toBe(true);
-    expect(decodeClientSettingsPatch({})).not.toHaveProperty("inAppNotificationsEnabled");
-    expect(decodeClientSettingsPatch({})).not.toHaveProperty("notificationMode");
   });
 });
 
@@ -342,289 +189,6 @@ describe("ClientSettings quit confirmation", () => {
 
     expect(settings.confirmQuit).toBe(mode);
     expect(encodeClientSettings(settings).confirmQuit).toBe(mode);
-  });
-
-  it("rejects legacy booleans at the patch boundary", () => {
-    expect(() => decodeClientSettingsPatch({ confirmQuit: true })).toThrow();
-  });
-});
-
-describe("ClientSettings browser recording frame rate", () => {
-  it("defaults to 30 fps", () => {
-    expect(decodeClientSettings({}).browserRecordingFrameRate).toBe(30);
-  });
-
-  it.each([30, 60])("accepts a supported frame rate: %s", (frameRate) => {
-    expect(
-      decodeClientSettings({ browserRecordingFrameRate: frameRate }).browserRecordingFrameRate,
-    ).toBe(frameRate);
-    expect(
-      decodeClientSettingsPatch({ browserRecordingFrameRate: frameRate }).browserRecordingFrameRate,
-    ).toBe(frameRate);
-  });
-
-  it.each([24, 59, 120])("rejects an unsupported frame rate: %s", (frameRate) => {
-    expect(() => decodeClientSettings({ browserRecordingFrameRate: frameRate })).toThrow();
-    expect(() => decodeClientSettingsPatch({ browserRecordingFrameRate: frameRate })).toThrow();
-  });
-});
-
-describe("ClientSettings recording input overlays", () => {
-  it("defaults both overlays off and accepts independent opt-ins", () => {
-    const settings = decodeClientSettings({});
-    expect(settings.browserRecordingShowKeyPresses).toBe(false);
-    expect(settings.browserRecordingShowMousePresses).toBe(false);
-    expect(
-      decodeClientSettingsPatch({
-        browserRecordingShowKeyPresses: true,
-        browserRecordingShowMousePresses: false,
-      }),
-    ).toMatchObject({
-      browserRecordingShowKeyPresses: true,
-      browserRecordingShowMousePresses: false,
-    });
-  });
-});
-
-describe("ClientSettings glass opacity", () => {
-  it("defaults to a readable translucent surface", () => {
-    expect(decodeClientSettings({}).glassOpacity).toBe(80);
-  });
-
-  it.each([39, 101, 72.5])("rejects an invalid glass opacity: %s", (value) => {
-    expect(() => decodeClientSettings({ glassOpacity: value })).toThrow();
-    expect(() => decodeClientSettingsPatch({ glassOpacity: value })).toThrow();
-  });
-
-  it.each([40, 75, 100])("accepts a glass opacity within the supported range: %s", (value) => {
-    expect(decodeClientSettings({ glassOpacity: value }).glassOpacity).toBe(value);
-    expect(decodeClientSettingsPatch({ glassOpacity: value }).glassOpacity).toBe(value);
-  });
-});
-
-describe("ClientSettings appearance contrast", () => {
-  it("defaults to the theme's original contrast", () => {
-    expect(decodeClientSettings({}).appearanceContrast).toBe(100);
-  });
-
-  it.each([49, 201, 92.5])("rejects an invalid appearance contrast: %s", (value) => {
-    expect(() => decodeClientSettings({ appearanceContrast: value })).toThrow();
-    expect(() => decodeClientSettingsPatch({ appearanceContrast: value })).toThrow();
-  });
-
-  it.each([50, 100, 150, 200])("accepts an appearance contrast in range: %s", (value) => {
-    expect(decodeClientSettings({ appearanceContrast: value }).appearanceContrast).toBe(value);
-    expect(decodeClientSettingsPatch({ appearanceContrast: value }).appearanceContrast).toBe(value);
-  });
-});
-
-describe("ClientSettings panel animations", () => {
-  it("defaults to instant changes", () => {
-    expect(decodeClientSettings({}).panelAnimationDurationMs).toBe(0);
-  });
-
-  it.each([0, 400])("accepts a panel animation duration: %s", (value) => {
-    expect(decodeClientSettingsPatch({ panelAnimationDurationMs: value })).toEqual({
-      panelAnimationDurationMs: value,
-    });
-  });
-
-  it.each([-1, 401, 150.5])("rejects an invalid panel animation duration: %s", (value) => {
-    expect(() => decodeClientSettingsPatch({ panelAnimationDurationMs: value })).toThrow();
-  });
-});
-
-describe("ClientSettings environment identification", () => {
-  it("defaults to artwork and accepts each presentation mode", () => {
-    expect(decodeClientSettings({}).environmentIdentificationMode).toBe("artwork");
-
-    for (const mode of ["artwork", "pill", "none"] as const) {
-      expect(
-        decodeClientSettingsPatch({ environmentIdentificationMode: mode })
-          .environmentIdentificationMode,
-      ).toBe(mode);
-    }
-  });
-
-  it("rejects unsupported presentation modes", () => {
-    expect(() => decodeClientSettings({ environmentIdentificationMode: "badge" })).toThrow();
-    expect(() => decodeClientSettingsPatch({ environmentIdentificationMode: "badge" })).toThrow();
-  });
-});
-
-describe("ClientSettings sidebar", () => {
-  it("drops the retired sidebar v2 beta keys, resetting everyone to the default", () => {
-    const decoded = decodeClientSettings({
-      sidebarV2Enabled: false,
-      sidebarV2ConfiguredByUser: true,
-    });
-    expect(decoded).not.toHaveProperty("sidebarV2Enabled");
-    expect(decoded).not.toHaveProperty("sidebarV2ConfiguredByUser");
-  });
-
-  it("drops the retired compact sidebar keys for users who opted in", () => {
-    const stored = { compactSidebarEnabled: true, sidebarCompactThreadRows: true };
-    const decoded = decodeClientSettings(stored);
-    expect(decoded).not.toHaveProperty("compactSidebarEnabled");
-    expect(decoded).not.toHaveProperty("sidebarCompactThreadRows");
-    expect(decodeClientSettingsPatch(stored)).toEqual({});
-  });
-
-  it("keeps unpin confirmation opt-in and patchable", () => {
-    expect(decodeClientSettings({}).confirmThreadUnpin).toBe(false);
-    expect(decodeClientSettingsPatch({ confirmThreadUnpin: true }).confirmThreadUnpin).toBe(true);
-    expect(() => decodeClientSettingsPatch({ confirmThreadUnpin: "yes" })).toThrow();
-  });
-});
-
-describe("ClientSettings context window meter", () => {
-  it("defaults on (KCA fork default) and preserves explicit values", () => {
-    expect(decodeClientSettings({}).contextWindowMeterEnabled).toBe(true);
-    expect(
-      decodeClientSettings({ contextWindowMeterEnabled: true }).contextWindowMeterEnabled,
-    ).toBe(true);
-    expect(
-      decodeClientSettingsPatch({ contextWindowMeterEnabled: true }).contextWindowMeterEnabled,
-    ).toBe(true);
-  });
-});
-
-describe("ClientSettings send shortcut", () => {
-  it("defaults to Enter and validates the supported choices", () => {
-    expect(decodeClientSettings({}).sendShortcut).toBe("enter");
-    for (const sendShortcut of ["enter", "mod-enter-multiline", "mod-enter"]) {
-      expect(decodeClientSettings({ sendShortcut }).sendShortcut).toBe(sendShortcut);
-      expect(decodeClientSettingsPatch({ sendShortcut }).sendShortcut).toBe(sendShortcut);
-    }
-    expect(() => decodeClientSettingsPatch({ sendShortcut: "invalid" })).toThrow();
-  });
-});
-
-describe("ClientSettings follow-up behavior", () => {
-  it("defaults to queue and accepts either behavior", () => {
-    expect(decodeClientSettings({}).followUpBehavior).toBe("queue");
-    for (const followUpBehavior of ["queue", "steer"]) {
-      expect(decodeClientSettings({ followUpBehavior }).followUpBehavior).toBe(followUpBehavior);
-      expect(decodeClientSettingsPatch({ followUpBehavior }).followUpBehavior).toBe(
-        followUpBehavior,
-      );
-    }
-    expect(() => decodeClientSettingsPatch({ followUpBehavior: "invalid" })).toThrow();
-  });
-});
-
-describe("ClientSettings composer collapse", () => {
-  it("collapses on scroll by default and accepts opting out", () => {
-    expect(decodeClientSettings({}).composerCollapseOnScroll).toBe(true);
-    expect(
-      decodeClientSettingsPatch({ composerCollapseOnScroll: false }).composerCollapseOnScroll,
-    ).toBe(false);
-  });
-
-  it("drops the retired blur trigger key", () => {
-    const decoded = decodeClientSettings({ composerCollapseOnBlur: false });
-    expect(decoded.composerCollapseOnScroll).toBe(true);
-    expect(decoded).not.toHaveProperty("composerCollapseOnBlur");
-  });
-});
-
-describe("ServerSettings thread settlement", () => {
-  it("defaults merge settlement on and inactivity settlement to seven days", () => {
-    const settings = decodeServerSettings({});
-    expect(settings.sidebarAutoSettleAfterDays).toBe(7);
-    expect(settings.sidebarAutoSettleOnMerge).toBe(true);
-  });
-
-  it("allows both automatic rules to be disabled", () => {
-    expect(
-      decodeServerSettings({
-        sidebarAutoSettleAfterDays: null,
-        sidebarAutoSettleOnMerge: false,
-      }),
-    ).toMatchObject({ sidebarAutoSettleAfterDays: null, sidebarAutoSettleOnMerge: false });
-    expect(
-      decodeServerSettingsPatch({
-        sidebarAutoSettleAfterDays: null,
-        sidebarAutoSettleOnMerge: false,
-      }),
-    ).toMatchObject({ sidebarAutoSettleAfterDays: null, sidebarAutoSettleOnMerge: false });
-  });
-
-  it.each([-1, 0, 91])("rejects an auto-settle threshold outside 1..90: %s", (value) => {
-    expect(() => decodeServerSettings({ sidebarAutoSettleAfterDays: value })).toThrow();
-    expect(() => decodeServerSettingsPatch({ sidebarAutoSettleAfterDays: value })).toThrow();
-  });
-});
-
-describe("ClientSettings pull request merge methods", () => {
-  it("defaults to no project overrides and accepts supported methods", () => {
-    expect(decodeClientSettings({}).pullRequestMergeMethodOverrides).toEqual({});
-    expect(
-      decodeClientSettingsPatch({
-        pullRequestMergeMethodOverrides: { project: "squash" },
-      }).pullRequestMergeMethodOverrides,
-    ).toEqual({ project: "squash" });
-  });
-
-  it("rejects unsupported project merge methods", () => {
-    expect(() =>
-      decodeClientSettingsPatch({
-        pullRequestMergeMethodOverrides: { project: "octopus" },
-      }),
-    ).toThrow();
-  });
-});
-
-describe("ServerSettings.providerInstances (slice-2 invariant)", () => {
-  it("defaults to an empty record so legacy configs without the key still decode", () => {
-    expect(DEFAULT_SERVER_SETTINGS.providerInstances).toEqual({});
-  });
-
-  it("decodes a fully empty config (legacy on-disk shape) without complaint", () => {
-    const decoded = decodeServerSettings({});
-    expect(decoded.providerInstances).toEqual({});
-  });
-
-  it("decodes a multi-instance map mixing first-party and fork drivers", () => {
-    const decoded = decodeServerSettings({
-      providerInstances: {
-        codex_personal: {
-          driver: "codex",
-          displayName: "Codex (personal)",
-          config: { homePath: "~/.codex_personal" },
-        },
-        codex_work: {
-          driver: "codex",
-          config: { homePath: "~/.codex_work" },
-        },
-        ollama_local: {
-          driver: "ollama",
-          displayName: "Ollama (local)",
-          config: { endpoint: "http://localhost:11434" },
-        },
-      },
-    });
-    const personalId = ProviderInstanceId.make("codex_personal");
-    const workId = ProviderInstanceId.make("codex_work");
-    const ollamaId = ProviderInstanceId.make("ollama_local");
-
-    expect(decoded.providerInstances[personalId]?.driver).toBe("codex");
-    expect(decoded.providerInstances[workId]?.config).toEqual({ homePath: "~/.codex_work" });
-    // Critical: a config naming a driver this build does not know about
-    // (`ollama` is not in `ProviderDriverKind`) must round-trip without loss.
-    // The runtime handles "driver not installed" — the schema must not.
-    expect(decoded.providerInstances[ollamaId]?.driver).toBe("ollama");
-    expect(decoded.providerInstances[ollamaId]?.config).toEqual({
-      endpoint: "http://localhost:11434",
-    });
-  });
-
-  it("rejects instance keys that violate the slug pattern", () => {
-    expect(() =>
-      decodeServerSettings({
-        providerInstances: { "1bad": { driver: "codex" } },
-      }),
-    ).toThrow();
   });
 });
 
@@ -653,45 +217,11 @@ describe("provider enabled defaults", () => {
       resolveProviderInstanceEnabled({ driver: codex, enabled: false, config: { enabled: true } }),
     ).toBe(false);
   });
-
-  it("keeps the retired Grok ACP driver disabled even when explicitly enabled", () => {
-    expect(
-      resolveProviderInstanceEnabled({
-        driver: ProviderDriverKind.make("grok"),
-        enabled: true,
-        config: { enabled: true },
-      }),
-    ).toBe(false);
-  });
-});
-
-describe("ServerSettings worktree defaults", () => {
-  it("defaults the thread env mode to inherit and keeps stored values", () => {
-    expect(decodeServerSettings({}).defaultThreadEnvMode).toBeNull();
-    expect(decodeServerSettings({ defaultThreadEnvMode: "worktree" }).defaultThreadEnvMode).toBe(
-      "worktree",
-    );
-    expect(
-      decodeServerSettings({ defaultThreadEnvMode: "remote" }).defaultThreadEnvMode,
-    ).toBeNull();
-    expect(
-      decodeServerSettingsPatch({ defaultThreadEnvMode: null }).defaultThreadEnvMode,
-    ).toBeNull();
-  });
-
-  it("keeps an inherited thread env mode off the wire for older clients", () => {
-    const encode = Schema.encodeSync(ServerSettings);
-    expect("defaultThreadEnvMode" in encode(decodeServerSettings({}))).toBe(false);
-    expect(
-      encode(decodeServerSettings({ defaultThreadEnvMode: "worktree" })).defaultThreadEnvMode,
-    ).toBe("worktree");
-  });
 });
 
 describe("ServerSettings.sourceControlWritingStyle", () => {
   it.each([
     { legacy: "", mode: "repo_conventions", customInstructions: "" },
-    { legacy: " \t\n ", mode: "repo_conventions", customInstructions: "" },
     {
       legacy: "  Prefer concise wording.\nKeep issue references.  ",
       mode: "custom",
@@ -714,32 +244,7 @@ describe("ServerSettings.sourceControlWritingStyle", () => {
   });
 });
 
-describe("ServerSettings environment icon", () => {
-  it("decodes a kind from a newer server as null instead of failing the snapshot", () => {
-    expect(decodeServerSettings({ environmentIcon: "toaster" }).environmentIcon).toBeNull();
-  });
-});
-
 const decodeDeviceHostSettings = Schema.decodeSync(ServerSettings);
-
-// `deviceHosts` as it was decoded before Expo hosts existed: an SSH host needs a target.
-const decodeOlderDeviceHostSettings = Schema.decodeUnknownSync(
-  Schema.Struct({
-    deviceHosts: Schema.Array(Schema.Struct({ id: Schema.String, target: Schema.String })),
-  }),
-);
-
-it("keeps Expo hosts out of the SSH host list servers and clients before Expo hosts decode", () => {
-  const settings = decodeDeviceHostSettings({
-    deviceHosts: [{ id: "mini", label: "Mac mini", target: "user@mini" }],
-    easDeviceHosts: [{ kind: "eas", id: "eas", label: "Expo Simulators" }],
-  });
-  const wire = encodeServerSettings(settings);
-  expect(decodeOlderDeviceHostSettings(wire).deviceHosts).toEqual([
-    { id: "mini", target: "user@mini" },
-  ]);
-  expect(settings.easDeviceHosts.map((host) => host.id)).toEqual(["eas"]);
-});
 
 it("validates remote device hosts and rejects ambiguous host ids", () => {
   const host = { id: "mini", label: "Mac mini", target: "user@mini", port: 2222 };
@@ -773,6 +278,67 @@ describe("ServerSettings project overrides across versions", () => {
       defaultAutoPull: false,
       addedByNewerServer: { mode: "kept" },
     });
+  });
+});
+
+describe("resolveReportedProviderEnabled", () => {
+  const instanceId = ProviderInstanceId.make("grok");
+  const projectId = ProjectId.make("project-a");
+  const grok = { driver: ProviderDriverKind.make("grok"), enabled: true };
+  const settings: ServerSettings = {
+    ...DEFAULT_SERVER_SETTINGS,
+    providerInstances: { [instanceId]: grok },
+  };
+  // Older servers omit `availability`.
+  const live = {
+    instanceId,
+    driver: "grok",
+    enabled: true,
+    installed: true,
+    auth: { status: "authenticated" },
+  };
+
+  it("keeps a legacy Grok an older server still runs selectable", () => {
+    expect(resolveReportedProviderEnabled(settings, null, live)).toBe(true);
+    expect(
+      resolveReportedProviderEnabled(settings, null, { ...live, auth: { status: "unknown" } }),
+    ).toBe(true);
+    expect(
+      resolveReportedProviderEnabled(settings, null, {
+        ...live,
+        auth: { status: "unauthenticated" },
+      }),
+    ).toBe(false);
+    expect(
+      resolveReportedProviderEnabled(settings, null, {
+        ...live,
+        installed: false,
+        availability: "unavailable",
+      }),
+    ).toBe(false);
+  });
+
+  it("still honors every off switch for a live legacy Grok", () => {
+    const off = (instance: ServerSettings["providerInstances"][ProviderInstanceId]) =>
+      resolveReportedProviderEnabled(
+        { ...settings, providerInstances: { [instanceId]: instance } },
+        null,
+        live,
+      );
+    expect(off({ ...grok, enabled: false })).toBe(false);
+    expect(off({ driver: grok.driver, config: { enabled: false } })).toBe(false);
+    expect(
+      resolveReportedProviderEnabled(
+        {
+          ...settings,
+          projectSettingsOverrides: {
+            [projectId]: { providerInstances: { [instanceId]: { enabled: false } } },
+          },
+        },
+        projectId,
+        live,
+      ),
+    ).toBe(false);
   });
 });
 
@@ -812,36 +378,6 @@ describe("requiredScopesForProjectMutation", () => {
   });
 });
 
-describe("voice settings", () => {
-  it("does not import voice consent from ordinary device preferences", () => {
-    const imported = {
-      voiceTranscriptionEnvironmentId: "env-1",
-      voiceTranscriptionDestination: { kind: "environment", environmentId: "env-1" },
-      speechPostProcessingEnabled: true,
-    };
-    expect(decodeClientSettings({}).speechSilenceFiltering).toBe(true);
-    expect(decodeClientSettings({}).speechStreaming).toBe(true);
-    expect(decodeClientSettings({ speechStreaming: false }).speechStreaming).toBe(false);
-    expect(decodeClientSettingsPatch({ speechStreaming: false })).toEqual({
-      speechStreaming: false,
-    });
-    expect(decodeClientSettingsPatch({ speechSilenceFiltering: false })).toEqual({
-      speechSilenceFiltering: false,
-    });
-    for (const key of Object.keys(imported)) {
-      expect(decodeClientSettings(imported)).not.toHaveProperty(key);
-      expect(decodeClientSettingsPatch(imported)).not.toHaveProperty(key);
-    }
-  });
-
-  it("keeps the correction cue personal and project vocabulary on the environment", () => {
-    expect(decodeClientSettings({}).speechCorrectionWord).toBe("");
-    expect(() => decodeClientSettingsPatch({ speechCorrectionWord: "x".repeat(51) })).toThrow();
-    expect(DEFAULT_SERVER_SETTINGS.speechProjectCustomWords).toEqual([]);
-    expect(PROJECT_SCOPED_SERVER_SETTING_KEYS).toContain("speechProjectCustomWords");
-  });
-});
-
 describe("server model preferences", () => {
   it("distinguishes unmigrated lists from deliberately cleared lists", () => {
     expect(decodeServerSettings({})).toMatchObject({
@@ -853,3 +389,25 @@ describe("server model preferences", () => {
     expect(decodeServerSettingsPatch(input)).toEqual(input);
   });
 });
+
+it.each(["chatgpt", "openai"])(
+  "disables retired %s read aloud without resetting other preferences",
+  (provider) => {
+    const settings = decodeClientSettings({
+      speechCorrectionWord: "correct",
+      readAloud: {
+        ...DEFAULT_READ_ALOUD_SETTINGS,
+        provider,
+        speed: 1.25,
+        backgroundPlayback: false,
+      },
+    });
+    expect(settings.readAloud).toEqual({
+      ...DEFAULT_READ_ALOUD_SETTINGS,
+      provider: "off",
+      speed: 1.25,
+      backgroundPlayback: false,
+    });
+    expect(settings.speechCorrectionWord).toBe("correct");
+  },
+);

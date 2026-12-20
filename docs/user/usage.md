@@ -12,11 +12,26 @@ Usage aggregates history across Codex, Claude Code, Grok Build, OpenCode, Antigr
 - **Every Codex home**: Usage scans each configured Codex account's `CODEX_HOME`, including disabled accounts and `archived_sessions`, so runs made outside KCA count too. Accounts sharing a home count once.
 - **OpenCode**: Reads OpenCode's SQLite database (`opencode.db`) and older JSON history, using the per-message cost OpenCode reports when it knows one. Free-tier models (`*-free`) are priced at their paid API rates instead of showing $0.00.
 
-- **Usage access**: T3 Code reads an agent's local history only for agents you have turned on and allowed. The first time you open Usage, it asks which agents to include; change your answer per agent in **Settings → Providers → Usage access** (web/desktop). Grok Build and OpenCode Go limits, Claude reset credits, and matching Claude limits to your account read the agent's sign-in, so they also wait for this permission.
+- **Cache savings** compare the price of cached input with the full input price. A provider can report the total charge even when those rates are missing. Usage then shows **Unavailable** for savings. A partial amount covers only the cached input with known rates.
+- **Usage access**: T3 Code reads an agent's local history only for agents you have turned on and allowed. The first time you open Usage, it asks which agents to include; change your answer per agent in **Settings → Providers → Usage access** (web/desktop). Grok Build, OpenCode Go, and Antigravity limits, Claude reset credits, and matching Claude limits to your account read the agent's sign-in, so they also wait for this permission.
 - **Retention**: Servers keep scanned usage history indefinitely by default, so Claude history survives Claude's own 30-day transcript cleanup once T3 Code has scanned it. To cap it, set `usageHistoryRetentionDays` in `<t3-home>/userdata/settings.json` (e.g. `92`). **All time** (web/desktop) shows everything kept, grouped by week or month on longer spans. Usage from before T3 Code first scanned it, or that an earlier retention limit already pruned, can only come back if the agent still has the transcript.
 - **Legacy Grok Build ACP**: Usage history stays visible for instances previously granted usage access.
 - **Custom data directories**: Honors `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `GROK_HOME`, `PI_CODING_AGENT_DIR` / `PI_CODING_AGENT_SESSION_DIR`, `OPENCODE_DATA_DIR`, `ANTIGRAVITY_DATA_DIR`, and `XDG_DATA_HOME` (Muse). Use absolute or `~/` paths. Set `T3CODE_HOST_ID` to pin a container's host identity.
 - **Exclusions**: Codex and Claude Code 2.0.63+ text-generation runs (titles, commits, PR text, review guides) are not included.
+
+## Read usage from the CLI
+
+Run these commands on the machine hosting your T3 Code server. Each prints one JSON object for the running local environment. Use `--base-dir /path/to/t3-home` or `T3CODE_HOME` to select another local server.
+
+```sh
+t3 usage limits
+t3 usage tokens
+t3 usage cost --since 2026-09-01 --until 2026-09-26
+```
+
+`limits` reads cached quotas, counts duplicate accounts once, and reports remaining percentages, reset times, and when each account was checked. HTTP quotas appear under `quotaSources`. Check `notices` for failed readings. The command never refreshes providers or spends reset credits.
+
+`tokens` and `cost` report daily totals by model. Each date defaults to today in UTC. Both dates are inclusive. Token totals count reasoning tokens once. Costs estimate what the same usage would cost at API rates. In `cost`, check `cacheSavingsStatus` before using `cacheSavingsUsd`. Check `unpricedRecords` for records with no known price and `accessRequests` for providers awaiting usage access in the app.
 
 ## Custom model prices and filtering
 

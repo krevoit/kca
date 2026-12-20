@@ -1,4 +1,4 @@
-// @effect-diagnostics globalDate:off -- Usage windows are calendar days in the viewer's zone, derived from wall-clock "now" via Intl.
+// oxlint-disable effecttsgo/global-date -- Usage windows are calendar days in the viewer's zone, derived from wall-clock "now" via Intl.
 import {
   UsageDay,
   type UsageProviderKind,
@@ -9,21 +9,22 @@ import {
 
 import { sourceIdentity, type DailyTotals } from "./usageMerge.ts";
 
-const CURRENCY = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+let currencyFormatter: Intl.NumberFormat | undefined;
+let integerFormatter: Intl.NumberFormat | undefined;
+let smallCurrencyFormatterEnUs: Intl.NumberFormat | undefined;
 
-const SMALL_CURRENCY = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 4,
-});
+function getCurrencyFormatter(): Intl.NumberFormat {
+  return (currencyFormatter ??= new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }));
+}
 
-const INTEGER = new Intl.NumberFormat("en-US");
+function getIntegerFormatter(): Intl.NumberFormat {
+  return (integerFormatter ??= new Intl.NumberFormat("en-US"));
+}
 
 // Clients pass their UI locale; English (and the server, which passes none) keeps en-US.
 function formatLocale(locale: string | undefined): string {
@@ -33,7 +34,7 @@ function formatLocale(locale: string | undefined): string {
 const numberFormatters = new Map<string, Intl.NumberFormat>();
 
 function numberFormatter(locale: string, currency: boolean): Intl.NumberFormat {
-  if (locale === "en-US") return currency ? CURRENCY : INTEGER;
+  if (locale === "en-US") return currency ? getCurrencyFormatter() : getIntegerFormatter();
   const key = `${locale}:${currency}`;
   let formatter = numberFormatters.get(key);
   if (formatter === undefined) {
@@ -53,7 +54,14 @@ function numberFormatter(locale: string, currency: boolean): Intl.NumberFormat {
 const smallCurrencyFormatters = new Map<string, Intl.NumberFormat>();
 
 function smallCurrencyFormatter(locale: string): Intl.NumberFormat {
-  if (locale === "en-US") return SMALL_CURRENCY;
+  if (locale === "en-US") {
+    return (smallCurrencyFormatterEnUs ??= new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 4,
+    }));
+  }
   let formatter = smallCurrencyFormatters.get(locale);
   if (formatter === undefined) {
     formatter = new Intl.NumberFormat(locale, {
@@ -122,8 +130,8 @@ export function formatCount(value: number, locale?: string): string {
 
 const TOKEN_SUFFIXES = ["K", "M", "B", "T"] as const;
 
-export function formatTokens(value: number): string {
-  if (Math.abs(Math.round(value)) < 1e3) return INTEGER.format(Math.round(value));
+export function formatTokens(value: number, locale?: string): string {
+  if (Math.abs(Math.round(value)) < 1e3) return getIntegerFormatter().format(Math.round(value));
   let scaled = value / 1e3;
   let unit = 0;
   // Choose the unit after rounding, so 999,999 reads 1M rather than 1000K.
@@ -131,13 +139,31 @@ export function formatTokens(value: number): string {
     scaled /= 1e3;
     unit += 1;
   }
-  return `${trim(scaled)}${TOKEN_SUFFIXES[unit]}`;
+  return `${trim(scaled, formatLocale(locale))}${TOKEN_SUFFIXES[unit]}`;
 }
 
-function trim(value: number): string {
+const tokenFormatters = new Map<string, Intl.NumberFormat>();
+
+function tokenFormatter(locale: string, digits: number): Intl.NumberFormat {
+  const key = `${locale}:${digits}`;
+  let formatter = tokenFormatters.get(key);
+  if (formatter === undefined) {
+    formatter = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+      useGrouping: false,
+    });
+    tokenFormatters.set(key, formatter);
+  }
+  return formatter;
+}
+
+function trim(value: number, locale = "en-US"): string {
   const abs = Math.abs(value);
   const digits = abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
-  return value.toFixed(digits).replace(/\.0+$/, "");
+  const fixed = value.toFixed(digits).replace(/\.0+$/, "");
+  if (locale === "en-US") return fixed;
+  return tokenFormatter(locale, fixed.includes(".") ? digits : 0).format(Number(fixed));
 }
 
 const percentFormatters = new Map<string, Intl.NumberFormat>();
@@ -444,7 +470,7 @@ export function makeWindow(
   let timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   let format: Intl.DateTimeFormat;
   try {
-    format = new Intl.DateTimeFormat("en-CA", {
+    format = dateTimeFormatter("en-CA", {
       timeZone,
       year: "numeric",
       month: "2-digit",
@@ -452,7 +478,7 @@ export function makeWindow(
     });
   } catch {
     timeZone = "UTC";
-    format = new Intl.DateTimeFormat("en-CA", {
+    format = dateTimeFormatter("en-CA", {
       timeZone: "UTC",
       year: "numeric",
       month: "2-digit",

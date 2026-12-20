@@ -9,6 +9,7 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveCommandPath } from "@t3tools/shared/shell";
 
 import packageJson from "../../package.json" with { type: "json" };
+import { readPosixLauncherTarget } from "../cloud/pinnedRuntime.ts";
 
 export type CliRunner = "npx" | "pnpm dlx" | "bunx";
 
@@ -185,6 +186,7 @@ export const resolveHostCliCommand = Effect.fn("invocation.resolveHostCliCommand
   if (command !== `kca ${subcommand}`) return { command: withArgs(command), launcher: false };
   const onPath = yield* resolveCommandPath("kca");
   if (onPath !== null) {
+    const path = yield* Path.Path;
     const shim = (yield* HostProcess.Environment).T3CODE_CLI_PATH?.trim();
     const fs = yield* FileSystem.FileSystem;
     const real = (file: string) => fs.realPath(file).pipe(Effect.orElseSucceed(() => null));
@@ -198,8 +200,16 @@ export const resolveHostCliCommand = Effect.fn("invocation.resolveHostCliCommand
             ),
           )
         : null;
-    if (own === null || own === (yield* real(onPath))) {
-      const path = yield* Path.Path;
+    const realOnPath = own === null ? null : yield* real(onPath);
+    const launcherTarget =
+      own === null || realOnPath === null || realOnPath === own || platform === "win32"
+        ? undefined
+        : yield* readPosixLauncherTarget(realOnPath);
+    const matchesLauncher =
+      launcherTarget !== undefined &&
+      path.isAbsolute(launcherTarget) &&
+      (yield* real(launcherTarget)) === own;
+    if (own === null || realOnPath === own || matchesLauncher) {
       const searchPath = (yield* HostProcess.Environment).PATH ?? "";
       // With an empty or relative PATH entry, plain `kca` depends on the directory it runs from.
       const cwdDependent =

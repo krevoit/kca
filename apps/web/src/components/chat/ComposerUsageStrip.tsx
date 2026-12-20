@@ -13,6 +13,7 @@ import { type LimitPace } from "@t3tools/shared/usageLimits";
 import { formatDuration } from "@t3tools/shared/usageLimitsCopy";
 import { Link } from "@tanstack/react-router";
 import { msg, useGT, useLocale, useMessages } from "gt-react";
+import { useFormattingLocale } from "../../i18n/I18nProvider";
 import type { ReactNode } from "react";
 
 import { usePrimarySettings } from "../../hooks/useSettings";
@@ -208,9 +209,10 @@ function CostItem({
   readonly scanned?: UsageSessionCost;
 }) {
   const gt = useGT();
+  const locale = useFormattingLocale();
   const amount = useFormattedAmount(rawAmount, currency);
   const tokens = (value: number | null | undefined) =>
-    value == null ? null : formatContextWindowTokens(value);
+    value == null ? null : formatContextWindowTokens(value, locale);
   const rows = scanned
     ? [
         gt`Input: ${{ tokens: tokens(scanned.totals.uncachedInputTokens) }}`,

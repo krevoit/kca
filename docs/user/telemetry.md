@@ -13,8 +13,9 @@ crash log you can copy and share yourself.
 
 ## Agent feedback
 
-**Settings → Labs → Agent feedback** lets agents write reports about KCA Code problems. Reports are
-kept on this machine only and are never sent; inspect them with `t3 feedback list [--json]`.
+**Settings → Maintenance → Agent feedback** lets agents write reports about KCA Code problems.
+Reports are kept on this machine only and are never sent; inspect them with
+`kca feedback list [--json]`.
 
 ## Agent activity for mobile notifications
 

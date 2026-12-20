@@ -1,12 +1,12 @@
-import { msg, T, useGT } from "gt-react";
+import { getMessages, msg, T, useGT } from "gt-react";
 import { useRef, useState } from "react";
 import { useClientSettings, updateClientSettings } from "../../hooks/useSettings";
-import { m } from "../../i18n/messages";
 import { Button } from "../ui/button";
 import { Switch } from "../ui/switch";
 import { SettingsRow, SettingsSection } from "./settingsLayout";
 
 async function readBackground(file: File): Promise<string> {
+  const m = await getMessages();
   if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
     throw new Error(m(msg("Choose a PNG, JPEG, or WebP image.")));
   }

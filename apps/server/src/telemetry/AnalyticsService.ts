@@ -17,6 +17,12 @@ export class AnalyticsService extends Context.Service<
     ) => Effect.Effect<boolean>;
 
     readonly flush: Effect.Effect<void>;
+
+    /** Upstream records install owners here; this fork never reads or sends them. */
+    readonly recordOwners: (
+      owners: ReadonlyArray<unknown>,
+      observedBy: "server" | "client",
+    ) => Effect.Effect<void>;
   }
 >()("kca-code/telemetry/AnalyticsService") {
   static readonly layerTest = Layer.succeed(
@@ -24,6 +30,7 @@ export class AnalyticsService extends Context.Service<
     AnalyticsService.of({
       record: Effect.fn("AnalyticsService.record")(() => Effect.succeed(false)),
       flush: Effect.void,
+      recordOwners: Effect.fn("AnalyticsService.recordOwners")(() => Effect.void),
     }),
   );
 }

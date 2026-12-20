@@ -2,10 +2,6 @@ import * as Effect from "effect/Effect";
 import * as Migrator from "effect/sql/Migrator";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import TitleState from "./Migrations/052_ProjectionThreadTitleState.ts";
-import PullRequestFilesViewed from "./Migrations/053_PullRequestFilesViewed.ts";
-import AutoSettleDisabledAt from "./Migrations/054_ProjectionThreadsAutoSettleDisabledAt.ts";
-
 type MigrationRow = { readonly id: number; readonly name: string };
 
 // Published previews assigned V2 to 53, then 54. Keep their schema and import
@@ -70,13 +66,22 @@ export const reconcileV2PreviewMigration = Effect.fn("reconcileV2PreviewMigratio
       }
       const executed: Array<readonly [number, string]> = [];
       if (previewId === 53) {
-        yield* TitleState;
+        const titleState = yield* Effect.promise(
+          () => import("./Migrations/052_ProjectionThreadTitleState.ts"),
+        );
+        yield* titleState.default;
         executed.push([53, "ProjectionThreadTitleState"]);
       }
       // Legacy 54 preview already has TitleState at 53; both backfill PullRequestFilesViewed.
-      yield* PullRequestFilesViewed;
+      const pullRequestFilesViewed = yield* Effect.promise(
+        () => import("./Migrations/053_PullRequestFilesViewed.ts"),
+      );
+      yield* pullRequestFilesViewed.default;
       executed.push([54, "PullRequestFilesViewed"]);
-      yield* AutoSettleDisabledAt;
+      const autoSettleDisabledAt = yield* Effect.promise(
+        () => import("./Migrations/054_ProjectionThreadsAutoSettleDisabledAt.ts"),
+      );
+      yield* autoSettleDisabledAt.default;
       executed.push([55, "ProjectionThreadsAutoSettleDisabledAt"]);
       // Move the later entry first to avoid a primary-key collision.
       yield* sql`UPDATE effect_sql_migrations SET migration_id = 57 WHERE migration_id = 56 AND name = 'RemoveRedundantProjectionIndexes'`;
