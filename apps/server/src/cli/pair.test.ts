@@ -471,7 +471,7 @@ describe("kca pair", () => {
           if (Exit.isFailure(exit)) {
             assert.include(
               String(Cause.squash(exit.cause)),
-              `t3@0.0.45 pair --base-dir ${baseDir}`,
+              `kca-code@0.0.45 pair --base-dir ${baseDir}`,
             );
           }
         }),

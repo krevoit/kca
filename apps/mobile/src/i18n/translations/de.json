@@ -7290,10 +7290,10 @@
   "5ec39810fe974f5c": ["T3 Connect konnte den Tunnel von ", ["host"], " nicht erreichen"],
   "51ae508ed80acee6": ["T3 Code auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
   "0bdc021cb93821d7": ["T3 Code auf ", ["host"], " hat nicht geantwortet"],
-  "bb54c41bcdcd711b": [
+  "d8e9268344209bc6": [
     "Prüfe auf ",
     ["host"],
-    " Einstellungen > Freigabe & Zugriff oder führe `t3 connect status` aus."
+    " Einstellungen > Freigabe & Zugriff oder führe `kca connect status` aus."
   ],
   "b3fb340aca1c3cf1": "Verbinde dieses Gerät mit dem Internet. T3 Code verbindet sich von selbst neu.",
   "6c121f1343c70355": "Warte einen Moment. T3 Code versucht es von selbst erneut.",
@@ -7310,8 +7310,8 @@
     ["host"],
     " verbunden ist, Einstellungen > Freigabe & Zugriff und genehmige dieses Gerät."
   ],
-  "f3e316ff9ac84c8f": [
-    "Oder führe `t3 auth connect-device approve ",
+  "df406a2ef2077cad": [
+    "Oder führe `kca auth connect-device approve ",
     ["code"],
     "` auf ",
     ["host"],
@@ -11347,10 +11347,10 @@
   "ce40c21be0818962": "Kopiert die Trace-ID",
   "c084c4ddc415080e": ["Trace-ID ", ["traceId"], " kopieren"],
   "5cfe84c84ebab779": ["Mit ", ["environment"], " verbinden"],
-  "063bcb497a48e505": [
+  "d1741b0a5b10d1d0": [
     "Erstelle auf ",
     ["environment"],
-    " einen Kopplungscode, in dessen Einstellungen → Freigabe & Zugriff oder mit `t3 auth pairing create`, und gib ihn hier ein."
+    " einen Kopplungscode, in dessen Einstellungen → Freigabe & Zugriff oder mit `kca auth pairing create`, und gib ihn hier ein."
   ],
   "7faad0b047fe4aa9": "QR-Code scannen",
   "5aecefdf7630f733": "Zum Scannen tippen",

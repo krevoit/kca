@@ -44,9 +44,9 @@
   "1f0546c43b56fda7": "T3 Code will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",
   "c3833e8fb4e7d79b": "Falling back to the Windows backend so T3 Code can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "f2fcf18e12c0e62e": "Another T3 Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen T3 Code. You can also set a separate T3CODE_HOME and pair with the running server.",
-  "f0c0472d40ded9c8": [
-    "Another T3 Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `",
+  "b529f0cc2a31529a": "Another T3 Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `kca update`. If the older launcher cannot update, run `kca service uninstall` and optionally reinstall with `kca service install` from a current CLI. Use `npx kca-code@latest` if `kca` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen T3 Code. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "63b021c00f2ac195": [
+    "Another T3 Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `kca update`. If the older launcher cannot update, run `kca service uninstall` and optionally reinstall with `kca service install` from a current CLI. Use `npx kca-code@latest` if `kca` is missing or outdated, and pass `",
     ["flag"],
     "` to each command. Then reopen T3 Code. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
@@ -70,8 +70,8 @@
     ["command"],
     "` and reopen T3 Code. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "57a607f86f2e172e": [
-    "Another T3 Code server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "dc7ace8e29e18d09": [
+    "Another T3 Code server (for example `kca serve`, or one started over SSH) is using this T3 home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -79,8 +79,8 @@
     ["version"],
     "). If a T3 Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen T3 Code. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "ced465c680b76749": [
-    "Another T3 Code server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "b14db73f448bf87f": [
+    "Another T3 Code server (for example `kca serve`, or one started over SSH) is using this T3 home (PID ",
     ["pid"],
     ", port ",
     ["port"],

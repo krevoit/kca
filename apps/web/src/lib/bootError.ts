@@ -1,7 +1,7 @@
 import type { DesktopBridge, DesktopUpdateState } from "@t3tools/contracts";
 
-const FALLBACK_TRIAGE_COMMAND = "npx t3 triage";
-const DOWNLOAD_URL = "https://t3.codes/download";
+const FALLBACK_TRIAGE_COMMAND = "npx kca-code triage";
+const DOWNLOAD_URL = "https://github.com/krevoit/kca/releases";
 const ISSUE_URL = "https://github.com/pingdotgg/t3code/issues/new";
 const LAST_FAILURE_KEY = "t3code:boot-failed-at";
 const REPEAT_FAILURE_MS = 5 * 60_000;
@@ -31,7 +31,7 @@ export async function resolveTriageCommand(bridge: DesktopBridge | undefined) {
     if (state?.launcherPath) {
       // In WSL-only mode onPath describes the distro, not the host shell this command is pasted into.
       return state.onPath && state.wslDistro === undefined
-        ? "t3 triage"
+        ? "kca triage"
         : `${launcherCommand(state.launcherPath)} triage`;
     }
   } catch (error) {

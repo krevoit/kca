@@ -3418,10 +3418,10 @@
   "5ec39810fe974f5c": ["T3 Connect nie mogło połączyć się z tunelem hosta ", ["host"]],
   "51ae508ed80acee6": ["T3 Code na ", ["host"], " nie zaakceptował tego urządzenia"],
   "0bdc021cb93821d7": ["T3 Code na ", ["host"], " nie odpowiedział"],
-  "bb54c41bcdcd711b": [
+  "d8e9268344209bc6": [
     "Na ",
     ["host"],
-    " sprawdź Ustawienia > Udostępnianie i dostęp albo uruchom `t3 connect status`."
+    " sprawdź Ustawienia > Udostępnianie i dostęp albo uruchom `kca connect status`."
   ],
   "b3fb340aca1c3cf1": "Połącz to urządzenie z internetem. T3 Code połączy się ponownie samodzielnie.",
   "6c121f1343c70355": "Odczekaj chwilę. T3 Code spróbuje ponownie samodzielnie.",
@@ -3438,8 +3438,8 @@
     ["host"],
     " otwórz Ustawienia > Udostępnianie i dostęp i zatwierdź to urządzenie."
   ],
-  "f3e316ff9ac84c8f": [
-    "Albo uruchom `t3 auth connect-device approve ",
+  "df406a2ef2077cad": [
+    "Albo uruchom `kca auth connect-device approve ",
     ["code"],
     "` na ",
     ["host"],
@@ -8123,22 +8123,36 @@
   "c65de112b48a66ed": "Dodaj link parowania",
   "bc8ab792af1d656f": "Uruchom na swoim komputerze:",
   "0ba14e4e920cfa00": "Albo pobierz aplikację desktopową",
+  "488a3f81d1f97cf1": "macOS, Linux, Windows (Node.js 22.16 or later)",
   "0e79b7a6508a6286": "Potem",
-  "363b9991fa23d36b": [
-    "Pomiń instalację, jeśli masz już ",
+  "d6cdc7d428fc0c69": [
+    "Skip the install if you already have ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "kca"
     },
-    ". Jeśli",
+    ". If",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "kca"
     },
-    " nie zostanie znalezione po instalacji, dodaj folder wskazany przez instalator do PATH."
+    " is not found after installing, add the folder that",
+    " ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "npm prefix -g"
+    },
+    " names (its ",
+    {
+      "t": "code",
+      "i": 4,
+      "c": "bin"
+    },
+    " folder on macOS and Linux) to your PATH."
   ],
   "ba27e7c4e7a7e907": "Nie udało się otworzyć pliku skrótów klawiszowych",
   "36c667ef3056f8c7": "Nieznany błąd podczas otwierania pliku.",
@@ -10152,8 +10166,8 @@
   "1b97c33e42a717f1": "Środowisko szkicu jest niedostępne do czyszczenia transkrypcji.",
   "1db011556ef33d67": "Oryginalna transkrypcja została dodana.",
   "6efe47ed9a984825": "Czyszczenie transkrypcji nie powiodło się",
-  "148bdf408bc16284": "Polecenie t3 jest niedostępne.",
-  "1fd1fd941607f813": "Nie udało się wczytać stanu polecenia t3.",
+  "125ddae7d3ce1445": "Polecenie kca jest niedostępne.",
+  "569719cc615af0a7": "Nie udało się wczytać stanu polecenia kca.",
   "9b0bc9933df21dd0": "Dostęp sieciowy desktopa jest niedostępny.",
   "cd762e21e23327b2": "Nie udało się wczytać stanu eksponowania serwera desktopa.",
   "fdc822182cb2f080": "Nie udało się wczytać rozgłaszanych punktów końcowych desktopa.",
@@ -10289,13 +10303,13 @@
   ],
   "c54cc9c75db9dc58": "Zatwierdzaj tylko logowanie, które właśnie rozpocząłeś.",
   "e9f4b93c4ec30453": "Kod logowania",
-  "33194f3e1b80f838": [
+  "1a2a0e71c5111e99": [
     "Uzyskaj go w opcji Użyj T3 Code w innej aplikacji (MCP), w Ustawienia → Udostępnianie i dostęp albo po wykonaniu",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "kca auth pairing create"
     },
     " na tym komputerze."
   ],
@@ -10383,6 +10397,7 @@
   "b667ece21d884a48": ["Zapisz i wyślij (", ["shortcut"], ")"],
   "5b77aa0071e5b735": "Wyślij",
   "3c8a9de1773bb67a": "Odrzucić komentarz?",
+  "97585565390197f6": "Odrzuć",
   "abac141768d80661": "Edytuj dalej",
   "55ea4384a5bea291": "Zapisz",
   "f4238bce6dd83f34": [
@@ -12954,7 +12969,7 @@
   "c246e33dafd359cc": "Dodaj",
   "6e9c8c936d00accd": "Prośba o autoryzację",
   "574d77de110f6229": "Ten link połączenia jest niekompletny",
-  "44a4ac4b96c80f53": "W tym linku brakuje prośby o autoryzację. Uruchom ponownie \\`t3 connect\\` w terminalu i otwórz świeżo wypisany adres URL.",
+  "4987bab14f8d215d": "W tym linku brakuje prośby o autoryzację. Uruchom ponownie \\`kca connect\\` w terminalu i otwórz świeżo wypisany adres URL.",
   "07f8d431b51259fc": "Autoryzacja w przeglądarce",
   "4875506ed308b0d1": "Łączenie Twojego terminala",
   "1bde34f41322fad2": "Przekierowanie, aby autoryzować T3 Connect dla Twojego CLI…",
@@ -14466,7 +14481,7 @@
     "w tym terminalu."
   ],
   "9d9b9624c7bd95df": "Inne foldery",
-  "cf0f6af764c149e2": [
+  "2397b04158641bb6": [
     "Dodano do ",
     {
       "i": 1,
@@ -14477,16 +14492,16 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "kca"
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "94f46a2d0ef23364": [
     "Używaj ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "kca"
     },
     " z dowolnego terminala. Dodaje jedną linię do",
     " ",
@@ -17087,10 +17102,10 @@
   "5cfe84c84ebab779": ["Połącz z ", ["environment"]],
   "92d06a062c5b5236": "Dodaj środowisko",
   "57523972fdd8efe5": "Sparuj ten komputer ponownie przez inny adres, na przykład jego nazwę Tailscale. Dołączy do istniejących tras zamiast dodawać drugi komputer.",
-  "063bcb497a48e505": [
+  "d1741b0a5b10d1d0": [
     "Utwórz kod parowania na ",
     ["environment"],
-    ", w jego Ustawienia → Udostępnianie i dostęp albo poleceniem `t3 auth pairing create`, i wprowadź go tutaj."
+    ", w jego Ustawienia → Udostępnianie i dostęp albo poleceniem `kca auth pairing create`, i wprowadź go tutaj."
   ],
   "b8202934a70c3f04": "Sparuj inne środowisko z tym klientem.",
   "6376c778fad07067": "Wprowadź host backendu i kod parowania.",
@@ -17655,13 +17670,13 @@
       "v": "v"
     }
   ],
-  "e2965944edd98775": "Nie udało się zainstalować t3",
-  "53d25c6a8148e181": "Nie udało się usunąć t3",
-  "c5e4d388ae5d901d": "Nie udało się dodać t3 do PATH",
-  "c194e14b8355cfd1": [
-    "Inne t3 w ",
+  "905aa3c4a7af8ac5": "Nie udało się zainstalować kca",
+  "8c2648581aedb1d0": "Nie udało się usunąć kca",
+  "b849cfbdaa867103": "Nie udało się dodać kca do PATH",
+  "f6a06b1aac33a2b1": [
+    "Inne kca w ",
     ["path"],
-    " uruchamia się pierwsze w nowym terminalu. Usuń je, aby korzystać z wersji T3 Code."
+    " uruchamia się pierwsze w nowym terminalu. Usuń je, aby korzystać z wersji KCA Code."
   ],
   "fa6555b0b7d0ae5c": [
     "Uruchamiaj CLI T3 Code jako `t3` z dowolnego terminala w WSL (",
@@ -17682,7 +17697,7 @@
     ["path"],
     ", ale ten katalog nie jest jeszcze w Twoim PATH. Dodaj jego folder do PATH, aby uruchamiać `t3`."
   ],
-  "003d296d65c98d09": "Uruchamiaj CLI T3 Code jako `t3` z dowolnego terminala.",
+  "efd0a2fa73e32713": "Uruchamiaj CLI KCA Code jako `kca` z dowolnego terminala.",
   "497204e7b2dfae2d": [
     "Zainstalowano w ",
     ["path"],
@@ -17700,13 +17715,13 @@
     ["path"],
     ", ale ten katalog nie jest jeszcze w Twoim PATH."
   ],
-  "06d1d1d6663b2bf2": [
+  "c26fd77eecfcec38": [
     "Zainstalowano w ",
     ["path"],
-    ", ale ten katalog nie jest jeszcze w Twoim PATH. Dodaj jego folder do PATH, aby uruchamiać `t3`."
+    ", ale ten katalog nie jest jeszcze w Twoim PATH. Dodaj jego folder do PATH, aby uruchamiać `kca`."
   ],
-  "9fcba6ab75be131d": "Usuń",
-  "5a7141d30e272792": "Zainstaluj",
+  "e74f8b0fd1660ab6": "Usuń",
+  "d850ffc95c356bad": "Zainstaluj",
   "73076e4b1abe7154": "Model OpenRouter",
   "3dd684fce2f7fd48": "Wyszukaj modele transkrypcji",
   "d6a83a50104ff552": "Nie udało się zapisać tej zmiany. Sprawdź połączenie i spróbuj ponownie.",
@@ -19176,7 +19191,7 @@
     ["target"],
     " z pełnym dostępem, więc to on dostaje kod parowania. Brak kodu do wklejenia."
   ],
-  "d7417ba9f3a49bf5": "Tam w sekcji Udostępnianie i dostęp, albo t3 pair",
+  "97b9a33e631d59da": "Tam w sekcji Udostępnianie i dostęp, albo kca pair",
   "6cb06b0b48367329": ["Powiąż także ", ["target"], " z powrotem z ", ["source"]],
   "0af6c0790a164197": [
     "Agenci na ",
@@ -19895,6 +19910,7 @@
   "5970e844f127f37f": "Usuń pobrane środowisko uruchomieniowe",
   "b539d9ac22f1d10e": "Ponów sprawdzanie statusu konfiguracji",
   "47707c446d5d4f6b": "Pomiń na razie",
+  "edf393ff951b533a": "Witamy w T3 Code",
   "b745d481a18e6108": "Wył.",
   "66767f7dc1521327": "Odczyt pull requestów",
   "37db37a785bc7fb1": "Odczyt i działanie",
@@ -20158,8 +20174,8 @@
   "ab9e1df2e5b6ad0b": "T3 Connect jest włączone, ale inne urządzenia nie mogą uzyskać dostępu do tego środowiska.",
   "62af7bbbac72b205": "T3 Connect jest włączone. Dostępność nie została jeszcze sprawdzona.",
   "fecead165d17a845": "T3 Connect jest poza synchronizacją. To środowisko jest powiązane tylko w celu publikowania aktywności agenta, więc inne urządzenia nie mogą się połączyć. Włącz T3 Connect, aby to naprawić.",
-  "96c9afd98d0a44c0": "To środowisko zostało usunięte z T3 Connect. Uruchom `t3 connect link` na hoście, aby powiązać je ponownie.",
-  "a34cfac991ecd766": "Uruchom `t3 connect link` na hoście, a następnie uruchom tam ponownie T3 Code.",
+  "464510f4f517c530": "To środowisko zostało usunięte z T3 Connect. Uruchom `kca connect link` na hoście, aby powiązać je ponownie.",
+  "156d5cbc3853dcbe": "Uruchom `kca connect link` na hoście, a następnie uruchom tam ponownie KCA Code.",
   "6e2e0ba1e1976ebf": "Zaloguj się, aby wysyłać aktywność do powiadomień mobilnych i Live Activities.",
   "ca17332d83eb1bd3": "Wysyła aktywność do powiadomień mobilnych i Live Activities bez T3 Connect.",
   "d7034d415686736e": "Publikuj aktywność agenta do klientów mobilnych",
@@ -20789,7 +20805,7 @@
   "cbf6a6bbc17e75e1": "Pokazuj powiadomienie, gdy inny wątek kończy się, kończy się niepowodzeniem lub wymaga danych wejściowych lub zatwierdzenia, gdy ta aplikacja ma fokus.",
   "83ca942c7163904f": "Łącz pasujące repozytoria między środowiskami.",
   "609da998ca13521e": "Kolejność projektów w selektorze projektów na pasku bocznym i palecie poleceń.",
-  "b4c541137a76b351": "Fold working and monitoring threads into a Working section. They return to the top of the inbox when they need you. The boring sidebar in Labs has no Working section.",
+  "b4c541137a76b351": "Zwiń wątki robocze i monitorowane do sekcji roboczej. Wracają na górę skrzynki odbiorczej, gdy potrzebują Cię. Nudny pasek boczny w Laboratorium nie ma sekcji roboczej.",
   "e815f49e5abedcfd": "Pytaj przed odpięciem wątku z sekcji przypiętych.",
   "41210f99adeeba78": "Wymagaj drugiego kliknięcia akcji archiwizacji w wierszu, zanim wątek zostanie zarchiwizowany.",
   "84f3d2cefc8d2a74": "Pytaj przed usunięciem wątku i jego historii czatu.",
@@ -22801,7 +22817,7 @@
   "d503b7b5c884e329": "generowane tytuły wątków prompt własny styl nazewnictwo zmień nazwę wygeneruj ponownie",
   "4a586e2689f2d497": "o programie sprawdź aktualizacje pobierz zainstaluj uaktualnij wydanie",
   "44d8a71d6a8af6ff": "kanał wydań stable najnowszy nightly przedpremierowy",
-  "57e546f4a6e5972e": "komenda t3",
+  "f2e0a93c81c1b48d": "komenda kca",
   "53950e7deed2d40e": "cli terminal shell ścieżka instalacja wiersz poleceń",
   "91b2507cf21becbe": "Aplikacja mobilna",
   "9fd00997254ee3c0": "telefon tablet iPhone iPad iOS Android App Store Google Play QR",
@@ -25631,7 +25647,6 @@
       "c": "Sprawdź ustawienia połączenia"
     }
   ],
-  "7eff14b6eae59baa": "Welcome to KCA Code",
   "340854f617c6e104": "Wybierz obraz PNG, JPEG lub WebP.",
   "c9d91dabd4351407": "Wybierz obraz mniejszy niż 20 MB.",
   "0997d878ed220de6": "Nie można odczytać tego obrazu.",

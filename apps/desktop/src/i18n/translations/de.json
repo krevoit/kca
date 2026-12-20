@@ -49,9 +49,9 @@
   "1f0546c43b56fda7": "T3 Code verwendet für diesen Start das Windows-Backend und versucht es beim nächsten App-Start erneut mit WSL.",
   "1d2cdba7f33a334f": "Das WSL-Backend konnte nicht starten",
   "c3833e8fb4e7d79b": "Es wird auf das Windows-Backend ausgewichen, damit T3 Code sich öffnen kann. Aktiviere das WSL-Backend unter Einstellungen > Freigabe & Zugriff wieder, sobald die WSL-Distribution repariert ist.",
-  "f2fcf18e12c0e62e": "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem T3-Home des Dienstes. Öffne T3 Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
-  "f0c0472d40ded9c8": [
-    "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `",
+  "b529f0cc2a31529a": "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `kca update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `kca service uninstall` aus und installiere ihn optional mit `kca service install` aus einer aktuellen CLI neu. Verwende `npx kca-code@latest`, wenn `kca` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem T3-Home des Dienstes. Öffne T3 Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
+  "63b021c00f2ac195": [
+    "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `kca update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `kca service uninstall` aus und installiere ihn optional mit `kca service install` aus einer aktuellen CLI neu. Verwende `npx kca-code@latest`, wenn `kca` fehlt oder veraltet ist, und übergib jedem Befehl `",
     ["flag"],
     "`. Öffne T3 Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
@@ -75,8 +75,8 @@
     ["command"],
     "` und öffne T3 Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "57a607f86f2e172e": [
-    "Ein anderer T3-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "dc7ace8e29e18d09": [
+    "Ein anderer T3-Code-Server (zum Beispiel `kca serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
@@ -84,8 +84,8 @@
     ["version"],
     "). Wenn eine T3-Code-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne T3 Code erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "ced465c680b76749": [
-    "Ein anderer T3-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "b14db73f448bf87f": [
+    "Ein anderer T3-Code-Server (zum Beispiel `kca serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],

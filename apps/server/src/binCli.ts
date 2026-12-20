@@ -22,6 +22,7 @@ import type { mcpCommand } from "./cli/connect.ts";
 import type { doctorCommand } from "./cli/doctor.ts";
 import type { environmentCommand } from "./cli/environment.ts";
 import type { feedbackCommand } from "./cli/feedback.ts";
+import type { installCommand, updateCommand } from "./cli/npmInstall.ts";
 import type { pairCommand } from "./cli/pair.ts";
 import type { policyCommand } from "./cli/policy.ts";
 import type { projectCommand } from "./cli/project.ts";
@@ -130,6 +131,8 @@ type LoadedCliSubcommand =
   | typeof upCommand
   | typeof statusCommand
   | typeof serviceCommand
+  | typeof updateCommand
+  | typeof installCommand
   | typeof uninstallCommand
   | typeof serviceLauncherCommand
   | typeof claudeHistoryCommand
@@ -255,11 +258,20 @@ function makeSubcommandEntries(
     },
     {
       name: "service",
-      description: "Manage the KCA Code background service.",
+      description: "Manage the KCA background service.",
       load: () => import("./cli/service.ts").then((m) => m.serviceCommand),
     },
-    // KCA fork: no `update` or `install` command. Both manage upstream's standalone t3
-    // executables; kca-code ships on npm and upgrades via `npx kca-code@latest service update`.
+    {
+      name: "update",
+      description:
+        "Update the globally installed kca with npm, including the background service when one is installed.",
+      load: () => import("./cli/npmInstall.ts").then((m) => m.updateCommand),
+    },
+    {
+      name: "install",
+      description: "Install this version globally with npm, so `kca` runs from any terminal.",
+      load: () => import("./cli/npmInstall.ts").then((m) => m.installCommand),
+    },
     {
       name: "uninstall",
       description:

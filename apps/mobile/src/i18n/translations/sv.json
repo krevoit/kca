@@ -7253,10 +7253,10 @@
   "5ec39810fe974f5c": ["T3 Connect kunde inte nå tunneln för ", ["host"]],
   "51ae508ed80acee6": ["T3 Code på ", ["host"], " godtog inte den här enheten"],
   "0bdc021cb93821d7": ["T3 Code på ", ["host"], " svarade inte"],
-  "bb54c41bcdcd711b": [
+  "d8e9268344209bc6": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
-    " eller kör `t3 connect status`."
+    " eller kör `kca connect status`."
   ],
   "b3fb340aca1c3cf1": "Anslut den här enheten till internet. T3 Code återansluter av sig själv.",
   "6c121f1343c70355": "Vänta en stund. T3 Code försöker igen av sig själv.",
@@ -7273,8 +7273,8 @@
     ["host"],
     " och godkänn den här enheten."
   ],
-  "f3e316ff9ac84c8f": [
-    "Eller kör `t3 auth connect-device approve ",
+  "df406a2ef2077cad": [
+    "Eller kör `kca auth connect-device approve ",
     ["code"],
     "` på ",
     ["host"],
@@ -11226,10 +11226,10 @@
   "ce40c21be0818962": "Kopierar spårnings-id:t",
   "c084c4ddc415080e": ["Kopiera spårnings-id ", ["traceId"]],
   "5cfe84c84ebab779": ["Anslut till ", ["environment"]],
-  "063bcb497a48e505": [
+  "d1741b0a5b10d1d0": [
     "Skapa en parkopplingskod på ",
     ["environment"],
-    ", i dess Inställningar → Delning och åtkomst eller med `t3 auth pairing create`, och ange den här."
+    ", i dess Inställningar → Delning och åtkomst eller med `kca auth pairing create`, och ange den här."
   ],
   "7faad0b047fe4aa9": "Skanna QR-kod",
   "5aecefdf7630f733": "Tryck för att skanna",

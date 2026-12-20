@@ -186,7 +186,7 @@ const runUsage = Effect.fn("cli.usage")(
         auth.issueSession({
           scopes: [name === "limits" ? AuthOrchestrationReadScope : AuthDiagnosticsReadScope],
           subject: "cli",
-          label: "t3 usage cli",
+          label: "kca usage cli",
           ttl: Duration.minutes(1),
         }),
         (session) =>

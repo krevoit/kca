@@ -2768,10 +2768,10 @@
   "5ec39810fe974f5c": ["T3 Connect no pudo acceder al túnel de ", ["host"]],
   "51ae508ed80acee6": ["T3 Code en ", ["host"], " no aceptó este dispositivo"],
   "0bdc021cb93821d7": ["T3 Code en ", ["host"], " no respondió"],
-  "bb54c41bcdcd711b": [
+  "d8e9268344209bc6": [
     "En ",
     ["host"],
-    ", revisa Ajustes > Compartir y acceso o ejecuta `t3 connect status`."
+    ", revisa Ajustes > Compartir y acceso o ejecuta `kca connect status`."
   ],
   "b3fb340aca1c3cf1": "Conecta este dispositivo a internet. T3 Code se vuelve a conectar solo.",
   "6c121f1343c70355": "Espera un momento. T3 Code lo reintenta solo.",
@@ -2788,8 +2788,8 @@
     ["host"],
     ", abre Ajustes > Compartir y acceso y aprueba este dispositivo."
   ],
-  "f3e316ff9ac84c8f": [
-    "O ejecuta `t3 auth connect-device approve ",
+  "df406a2ef2077cad": [
+    "O ejecuta `kca auth connect-device approve ",
     ["code"],
     "` en ",
     ["host"],
@@ -7376,22 +7376,36 @@
   "c65de112b48a66ed": "Añadir enlace de emparejamiento",
   "bc8ab792af1d656f": "Ejecuta en tu equipo:",
   "0ba14e4e920cfa00": "O descarga la app de escritorio",
+  "488a3f81d1f97cf1": "macOS, Linux, Windows (Node.js 22.16 or later)",
   "0e79b7a6508a6286": "Después",
-  "363b9991fa23d36b": [
-    "Omite la instalación si ya tienes ",
+  "d6cdc7d428fc0c69": [
+    "Skip the install if you already have ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "kca"
     },
-    ". Si no se encuentra",
+    ". If",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "kca"
     },
-    " después de instalarlo, añade a tu PATH la carpeta que indique el instalador."
+    " is not found after installing, add the folder that",
+    " ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "npm prefix -g"
+    },
+    " names (its ",
+    {
+      "t": "code",
+      "i": 4,
+      "c": "bin"
+    },
+    " folder on macOS and Linux) to your PATH."
   ],
   "ba27e7c4e7a7e907": "No se puede abrir el archivo de atajos de teclado",
   "36c667ef3056f8c7": "Error desconocido al abrir el archivo.",
@@ -9172,8 +9186,8 @@
   "1b97c33e42a717f1": "El entorno del borrador no está disponible para limpiar la transcripción.",
   "1db011556ef33d67": "Se añadió la transcripción original.",
   "6efe47ed9a984825": "Falló la limpieza de la transcripción",
-  "148bdf408bc16284": "El comando t3 no está disponible.",
-  "1fd1fd941607f813": "No se pudo cargar el estado del comando t3.",
+  "125ddae7d3ce1445": "El comando kca no está disponible.",
+  "569719cc615af0a7": "No se pudo cargar el estado del comando kca.",
   "9b0bc9933df21dd0": "El acceso a la red del escritorio no está disponible.",
   "cd762e21e23327b2": "No se pudo cargar el estado de exposición del servidor de escritorio.",
   "fdc822182cb2f080": "No se pudieron cargar los endpoints anunciados del escritorio.",
@@ -9309,13 +9323,13 @@
   ],
   "c54cc9c75db9dc58": "Aprueba solo un inicio de sesión que acabes de iniciar.",
   "e9f4b93c4ec30453": "Código de inicio de sesión",
-  "33194f3e1b80f838": [
+  "1a2a0e71c5111e99": [
     "Obtén uno en Usar T3 Code en otra app (MCP), Ajustes → Compartir y acceso, o con",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "kca auth pairing create"
     },
     " en esta máquina."
   ],
@@ -9401,6 +9415,7 @@
   "b667ece21d884a48": ["Guardar y enviar (", ["shortcut"], ")"],
   "5b77aa0071e5b735": "Enviar",
   "3c8a9de1773bb67a": "¿Descartar tu comentario?",
+  "97585565390197f6": "Descartar",
   "abac141768d80661": "Seguir editando",
   "55ea4384a5bea291": "Guardar",
   "f4238bce6dd83f34": [
@@ -11874,7 +11889,7 @@
   "c246e33dafd359cc": "Añadir",
   "6e9c8c936d00accd": "Solicitud de autorización",
   "574d77de110f6229": "Este enlace de conexión está incompleto",
-  "44a4ac4b96c80f53": "Al enlace le falta su solicitud de autorización. Vuelve a ejecutar `t3 connect` en tu terminal y abre la URL que se acaba de imprimir.",
+  "4987bab14f8d215d": "Al enlace le falta su solicitud de autorización. Vuelve a ejecutar `kca connect` en tu terminal y abre la URL que se acaba de imprimir.",
   "07f8d431b51259fc": "Autorización del navegador",
   "4875506ed308b0d1": "Conectando tu terminal",
   "1bde34f41322fad2": "Redirigiendo para autorizar T3 Connect para tu CLI…",
@@ -13326,7 +13341,7 @@
     "en esta terminal."
   ],
   "9d9b9624c7bd95df": "Otras carpetas",
-  "cf0f6af764c149e2": [
+  "2397b04158641bb6": [
     "Añadido a ",
     {
       "i": 1,
@@ -13337,16 +13352,16 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "kca"
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "94f46a2d0ef23364": [
     "Usa ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "kca"
     },
     " desde cualquier terminal. Añade una línea a",
     " ",
@@ -15714,10 +15729,10 @@
   "5cfe84c84ebab779": ["Conectar con ", ["environment"]],
   "92d06a062c5b5236": "Añadir entorno",
   "57523972fdd8efe5": "Vuelve a emparejar esta máquina con otra dirección, como su nombre de Tailscale. Se une a las rutas existentes en lugar de añadir una segunda máquina.",
-  "063bcb497a48e505": [
+  "d1741b0a5b10d1d0": [
     "Crea un código de emparejamiento en ",
     ["environment"],
-    ", en sus Ajustes → Compartir y acceso o con `t3 auth pairing create`, e introdúcelo aquí."
+    ", en sus Ajustes → Compartir y acceso o con `kca auth pairing create`, e introdúcelo aquí."
   ],
   "b8202934a70c3f04": "Empareja otro entorno con este cliente.",
   "6376c778fad07067": "Introduce un host de backend y un código de emparejamiento.",
@@ -16250,13 +16265,13 @@
       "v": "v"
     }
   ],
-  "e2965944edd98775": "No se pudo instalar t3",
-  "53d25c6a8148e181": "No se pudo quitar t3",
-  "c5e4d388ae5d901d": "No se pudo añadir t3 al PATH",
-  "c194e14b8355cfd1": [
-    "Otro t3 en ",
+  "905aa3c4a7af8ac5": "No se pudo instalar kca",
+  "8c2648581aedb1d0": "No se pudo quitar kca",
+  "b849cfbdaa867103": "No se pudo añadir kca al PATH",
+  "f6a06b1aac33a2b1": [
+    "Otro kca en ",
     ["path"],
-    " se ejecuta primero en una terminal nueva. Quítalo para usar el de T3 Code."
+    " se ejecuta primero en una terminal nueva. Quítalo para usar el de KCA Code."
   ],
   "fa6555b0b7d0ae5c": [
     "Ejecuta la CLI de T3 Code como `t3` desde cualquier terminal en WSL (",
@@ -16277,7 +16292,7 @@
     ["path"],
     ", que aún no está en tu PATH. Añade su carpeta a tu PATH para ejecutar `t3`."
   ],
-  "003d296d65c98d09": "Ejecuta la CLI de T3 Code como `t3` desde cualquier terminal.",
+  "efd0a2fa73e32713": "Ejecuta la CLI de KCA Code como `kca` desde cualquier terminal.",
   "497204e7b2dfae2d": ["Instalado en ", ["path"], ". Abre una terminal nueva para usarlo."],
   "08a21c563e58a6e1": [
     "Instalado en ",
@@ -16287,13 +16302,13 @@
     ". Abre una terminal nueva para usarlo."
   ],
   "0f4950bf5da43e32": ["Instalado en ", ["path"], ", que aún no está en tu PATH."],
-  "06d1d1d6663b2bf2": [
+  "c26fd77eecfcec38": [
     "Instalado en ",
     ["path"],
-    ", que aún no está en tu PATH. Añade su carpeta a tu PATH para ejecutar `t3`."
+    ", que aún no está en tu PATH. Añade su carpeta a tu PATH para ejecutar `kca`."
   ],
-  "9fcba6ab75be131d": "Quitar",
-  "5a7141d30e272792": "Instalar",
+  "e74f8b0fd1660ab6": "Quitar",
+  "d850ffc95c356bad": "Instalar",
   "73076e4b1abe7154": "Modelo de OpenRouter",
   "3dd684fce2f7fd48": "Buscar modelos de transcripción",
   "d6a83a50104ff552": "No se pudo guardar este cambio. Comprueba tu conexión y vuelve a intentarlo.",
@@ -17718,7 +17733,7 @@
     ["target"],
     " con acceso total, así que obtiene el código de emparejamiento. No hay que pegar ningún código."
   ],
-  "d7417ba9f3a49bf5": "Desde Compartir y acceso allí, o t3 pair",
+  "97b9a33e631d59da": "Desde Compartir y acceso allí, o kca pair",
   "6cb06b0b48367329": ["Vincular también ", ["target"], " de vuelta a ", ["source"]],
   "0af6c0790a164197": [
     "Los agentes de ",
@@ -18445,6 +18460,7 @@
   "5970e844f127f37f": "Quitar runtime descargado",
   "b539d9ac22f1d10e": "Reintentar estado de la configuración",
   "47707c446d5d4f6b": "Omitir por ahora",
+  "edf393ff951b533a": "Te damos la bienvenida a T3 Code",
   "b745d481a18e6108": "Desactivado",
   "66767f7dc1521327": "Leer PR",
   "37db37a785bc7fb1": "Leer y actuar",
@@ -18696,8 +18712,8 @@
   "ab9e1df2e5b6ad0b": "T3 Connect está activado, pero otros dispositivos no pueden llegar a este entorno.",
   "62af7bbbac72b205": "T3 Connect está activado. Aún no se ha comprobado la accesibilidad.",
   "fecead165d17a845": "T3 Connect no está sincronizado. Este entorno solo está vinculado para publicar la actividad de agentes, así que otros dispositivos no pueden conectarse. Activa T3 Connect para repararlo.",
-  "96c9afd98d0a44c0": "Este entorno se quitó de T3 Connect. Ejecuta `t3 connect link` en el host para volver a vincularlo.",
-  "a34cfac991ecd766": "Ejecuta `t3 connect link` en el host y después reinicia T3 Code allí.",
+  "464510f4f517c530": "Este entorno se quitó de T3 Connect. Ejecuta `kca connect link` en el host para volver a vincularlo.",
+  "156d5cbc3853dcbe": "Ejecuta `kca connect link` en el host y después reinicia KCA Code allí.",
   "6e2e0ba1e1976ebf": "Inicia sesión para enviar la actividad a las notificaciones móviles y a las Actividades en directo.",
   "ca17332d83eb1bd3": "Envía la actividad a las notificaciones móviles y a las Actividades en directo sin T3 Connect.",
   "d7034d415686736e": "Publicar la actividad de agentes en los clientes móviles",
@@ -19315,7 +19331,7 @@
   "cbf6a6bbc17e75e1": "Muestra un aviso cuando otro hilo termina, falla o necesita una respuesta o aprobación mientras la app está en primer plano.",
   "83ca942c7163904f": "Combina los repositorios coincidentes de distintos entornos.",
   "609da998ca13521e": "Orden de los proyectos en el selector de la barra lateral y en la paleta de comandos.",
-  "b4c541137a76b351": "Fold working and monitoring threads into a Working section. They return to the top of the inbox when they need you. The boring sidebar in Labs has no Working section.",
+  "b4c541137a76b351": "Agrupa los hilos activos y en seguimiento en la sección En curso. Vuelven arriba de la bandeja de entrada cuando te necesitan. La barra lateral simple (en Experimentos) no tiene sección En curso.",
   "e815f49e5abedcfd": "Pregunta antes de desfijar un hilo de la sección de fijados.",
   "41210f99adeeba78": "Pide un segundo clic en la acción de archivar antes de archivar un hilo.",
   "84f3d2cefc8d2a74": "Pregunta antes de eliminar un hilo y su historial de chat.",
@@ -21254,7 +21270,7 @@
   "d503b7b5c884e329": "títulos de hilos generados prompt estilo personalizado nombres renombrar regenerar",
   "4a586e2689f2d497": "acerca de buscar actualizaciones descargar instalar actualizar versión",
   "44d8a71d6a8af6ff": "canal de versiones estable latest nightly preliminar",
-  "57e546f4a6e5972e": "Comando t3",
+  "f2e0a93c81c1b48d": "Comando kca",
   "53950e7deed2d40e": "cli terminal shell ruta instalar línea de comandos",
   "91b2507cf21becbe": "App móvil",
   "9fd00997254ee3c0": "teléfono tableta iPhone iPad iOS Android App Store Google Play QR",
@@ -23944,7 +23960,6 @@
       "c": "Revisar los ajustes de conexión"
     }
   ],
-  "7eff14b6eae59baa": "Welcome to KCA Code",
   "340854f617c6e104": "Elige una imagen PNG, JPEG o WebP.",
   "c9d91dabd4351407": "Elige una imagen de menos de 20 MB.",
   "0997d878ed220de6": "No se pudo leer esta imagen.",

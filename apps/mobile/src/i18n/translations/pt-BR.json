@@ -7282,10 +7282,10 @@
   "5ec39810fe974f5c": ["O T3 Connect não conseguiu acessar o túnel de ", ["host"]],
   "51ae508ed80acee6": ["O T3 Code em ", ["host"], " não aceitou este dispositivo"],
   "0bdc021cb93821d7": ["O T3 Code em ", ["host"], " não respondeu"],
-  "bb54c41bcdcd711b": [
+  "d8e9268344209bc6": [
     "Em ",
     ["host"],
-    ", verifique Configurações > Compartilhamento e acesso ou execute `t3 connect status`."
+    ", verifique Configurações > Compartilhamento e acesso ou execute `kca connect status`."
   ],
   "b3fb340aca1c3cf1": "Conecte este dispositivo à internet. O T3 Code se reconecta sozinho.",
   "6c121f1343c70355": "Aguarde um momento. O T3 Code tenta novamente sozinho.",
@@ -7302,8 +7302,8 @@
     ["host"],
     ", abra Configurações > Compartilhamento e acesso e aprove este dispositivo."
   ],
-  "f3e316ff9ac84c8f": [
-    "Ou execute `t3 auth connect-device approve ",
+  "df406a2ef2077cad": [
+    "Ou execute `kca auth connect-device approve ",
     ["code"],
     "` em ",
     ["host"],
@@ -11309,10 +11309,10 @@
   "ce40c21be0818962": "Copia o ID do trace",
   "c084c4ddc415080e": ["Copiar ID do trace ", ["traceId"]],
   "5cfe84c84ebab779": ["Conectar a ", ["environment"]],
-  "063bcb497a48e505": [
+  "d1741b0a5b10d1d0": [
     "Crie um código de pareamento em ",
     ["environment"],
-    ", em Configurações → Compartilhamento e acesso ou com `t3 auth pairing create`, e insira-o aqui."
+    ", em Configurações → Compartilhamento e acesso ou com `kca auth pairing create`, e insira-o aqui."
   ],
   "7faad0b047fe4aa9": "Escanear QR code",
   "5aecefdf7630f733": "Toque para escanear",

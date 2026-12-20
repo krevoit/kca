@@ -3074,7 +3074,9 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     buildConfig.afterPack = path.join(repoRoot, "scripts/linux-after-pack.ts");
     buildConfig.linux = {
       target: [target],
-      executableName: "kca",
+      // `kca` is the CLI the app puts on PATH; the GUI binary (and /usr/bin link from the .deb)
+      // must not take that name.
+      executableName: "kca-desktop",
       icon: "icons",
       category: "Development",
       // FPM targets (.deb/.rpm) require a maintainer; AppImage ignores it.

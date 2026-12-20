@@ -78,8 +78,8 @@ EOF
 
   # Icon lookup only sees sizes registered in hicolor's index.theme (max 512x512).
   local icon size_dir
-  for icon in "$srcdir"/squashfs-root/usr/share/icons/hicolor/*/apps/kca.png; do
-    size_dir="${icon%/apps/kca.png}"
+  for icon in "$srcdir"/squashfs-root/usr/share/icons/hicolor/*/apps/kca-desktop.png; do
+    size_dir="${icon%/apps/kca-desktop.png}"
     install -Dm644 "$icon" \
       "$pkgdir/usr/share/icons/hicolor/${size_dir##*/}/apps/kca-nightly.png"
   done

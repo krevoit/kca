@@ -6830,9 +6830,9 @@
   "5ec39810fe974f5c": ["T3 Connect에서 ", ["host"], "의 터널에 연결할 수 없습니다"],
   "51ae508ed80acee6": [["host"], "의 T3 Code가 이 기기를 수락하지 않았습니다"],
   "0bdc021cb93821d7": [["host"], "의 T3 Code가 응답하지 않았습니다"],
-  "bb54c41bcdcd711b": [
+  "d8e9268344209bc6": [
     ["host"],
-    "에서 설정 > 공유 및 액세스를 확인하거나 `t3 connect status`를 실행하세요."
+    "에서 설정 > 공유 및 액세스를 확인하거나 `kca connect status`를 실행하세요."
   ],
   "b3fb340aca1c3cf1": "이 기기를 인터넷에 연결하세요. T3 Code가 자동으로 다시 연결합니다.",
   "6c121f1343c70355": "잠시 기다리세요. T3 Code가 자동으로 다시 시도합니다.",
@@ -6847,10 +6847,10 @@
     ["host"],
     "에 이미 연결된 기기에서 설정 > 공유 및 액세스를 열고 이 기기를 승인하세요."
   ],
-  "f3e316ff9ac84c8f": [
+  "df406a2ef2077cad": [
     "또는 ",
     ["host"],
-    "에서 `t3 auth connect-device approve ",
+    "에서 `kca auth connect-device approve ",
     ["code"],
     "`를 실행하세요."
   ],
@@ -10640,9 +10640,9 @@
   "ce40c21be0818962": "추적 ID를 복사합니다",
   "c084c4ddc415080e": ["추적 ID ", ["traceId"], " 복사"],
   "5cfe84c84ebab779": [["environment"], "에 연결"],
-  "063bcb497a48e505": [
+  "d1741b0a5b10d1d0": [
     ["environment"],
-    "의 설정 → 공유 및 액세스에서 또는 `t3 auth pairing create`로 페어링 코드를 만든 다음 여기에 입력하세요."
+    "의 설정 → 공유 및 액세스에서 또는 `kca auth pairing create`로 페어링 코드를 만든 다음 여기에 입력하세요."
   ],
   "7faad0b047fe4aa9": "QR 코드 스캔",
   "5aecefdf7630f733": "탭하여 스캔",

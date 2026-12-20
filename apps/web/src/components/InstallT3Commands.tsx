@@ -4,8 +4,8 @@ import { cn } from "~/lib/utils";
 import { CommandBlock } from "./CommandBlock";
 
 /**
- * Setup steps for another computer: install `t3`, then run `command`. Both installers are shown
- * because the browser showing this is often not the computer being set up.
+ * Setup steps for another computer: install `kca` from npm, then run `command`. KCA ships its CLI
+ * on npm rather than upstream's install scripts, so one installer covers every platform.
  */
 export function InstallT3Commands({
   command,
@@ -16,19 +16,20 @@ export function InstallT3Commands({
 }) {
   return (
     <div className={cn("space-y-2", className)}>
-      <p className="text-xs text-muted-foreground">macOS, Linux</p>
-      <CommandBlock command="curl -fsSL https://t3.codes/install.sh | sh" />
-      <p className="text-xs text-muted-foreground">Windows (PowerShell)</p>
-      <CommandBlock command="irm https://t3.codes/install.ps1 | iex" />
+      <p className="text-xs text-muted-foreground">
+        <T>macOS, Linux, Windows (Node.js 22.16 or later)</T>
+      </p>
+      <CommandBlock command="npm install -g kca-code" />
       <p className="text-xs text-muted-foreground">
         <T>Then</T>
       </p>
       <CommandBlock command={command} />
       <p className="text-xs text-muted-foreground">
         <T>
-          Skip the install if you already have <code className="font-mono">t3</code>. If{" "}
-          <code className="font-mono">t3</code> is not found after installing, add the folder the
-          installer names to your PATH.
+          Skip the install if you already have <code className="font-mono">kca</code>. If{" "}
+          <code className="font-mono">kca</code> is not found after installing, add the folder that{" "}
+          <code className="font-mono">npm prefix -g</code> names (its <code>bin</code> folder on
+          macOS and Linux) to your PATH.
         </T>
       </p>
     </div>

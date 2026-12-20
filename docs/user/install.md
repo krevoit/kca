@@ -17,7 +17,9 @@ npm install -g kca-code
 kca serve
 ```
 
-Use `kca-code@nightly` for nightly builds or `kca-code@<version>` to pin a version. To try it once without installing, run `npx kca-code@latest`.
+Use `kca-code@nightly` for nightly builds or `kca-code@<version>` to pin a version. To try it once without installing, run `npx kca-code@latest`. After trying it with `npx`, `npx kca-code install` installs that version globally so `kca` works in any terminal.
+
+The desktop app also puts `kca` on your `PATH` (a link in `~/.local/bin` on macOS and Linux) the first time it starts. Manage it in **Settings → About → kca command**. On Linux the app's own executable is `kca-desktop`, so `kca` always runs the CLI.
 
 | Task                          | Command                                                                  |
 | ----------------------------- | ------------------------------------------------------------------------ |

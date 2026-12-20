@@ -6667,10 +6667,10 @@
   "5ec39810fe974f5c": ["T3 Connect 无法访问 ", ["host"], " 的隧道"],
   "51ae508ed80acee6": [["host"], " 上的 T3 Code 未接受此设备"],
   "0bdc021cb93821d7": [["host"], " 上的 T3 Code 没有响应"],
-  "bb54c41bcdcd711b": [
+  "d8e9268344209bc6": [
     "请在 ",
     ["host"],
-    " 上查看“设置 > 共享与访问”，或运行 `t3 connect status`。"
+    " 上查看“设置 > 共享与访问”，或运行 `kca connect status`。"
   ],
   "b3fb340aca1c3cf1": "请将此设备连接到互联网。T3 Code 会自动重新连接。",
   "6c121f1343c70355": "请稍等。T3 Code 会自动重试。",
@@ -6683,10 +6683,10 @@
     " 的设备。"
   ],
   "da67210520c11ad7": ["在已连接到 ", ["host"], " 的设备上，打开“设置 > 共享与访问”，批准此设备。"],
-  "f3e316ff9ac84c8f": [
+  "df406a2ef2077cad": [
     "或在 ",
     ["host"],
-    " 上运行 `t3 auth connect-device approve ",
+    " 上运行 `kca auth connect-device approve ",
     ["code"],
     "`。"
   ],
@@ -10344,10 +10344,10 @@
   "ce40c21be0818962": "复制追踪 ID",
   "c084c4ddc415080e": ["复制追踪 ID ", ["traceId"]],
   "5cfe84c84ebab779": ["连接到 ", ["environment"]],
-  "063bcb497a48e505": [
+  "d1741b0a5b10d1d0": [
     "在 ",
     ["environment"],
-    " 的设置 → 共享与访问中或使用 `t3 auth pairing create` 创建配对码，然后在此输入。"
+    " 的设置 → 共享与访问中或使用 `kca auth pairing create` 创建配对码，然后在此输入。"
   ],
   "7faad0b047fe4aa9": "扫描二维码",
   "5aecefdf7630f733": "轻点以扫描",

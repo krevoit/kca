@@ -82,9 +82,10 @@ export function desktopUpdateChannelOf(version: string): "latest" | "nightly" {
 }
 
 export function desktopDownloadPage(channel: "latest" | "nightly"): string {
+  // KCA fork: nightlies are GitHub prereleases, so the release list shows them; stable has a latest page.
   return channel === "nightly"
-    ? "https://t3.codes/download?channel=nightly"
-    : "https://t3.codes/download";
+    ? `https://github.com/${CLI_RELEASE_REPOSITORY}/releases`
+    : `https://github.com/${CLI_RELEASE_REPOSITORY}/releases/latest`;
 }
 
 /**

@@ -21,16 +21,17 @@ See [Install KCA](./install.md#command-line) for installation (`npm i -g kca-cod
 | Command                | Description                                                                                                                                         |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `kca service`          | Manage the background service (`install`, `status`, `restart`, `uninstall`, `protect [--undo]`). See [Background service](./background-service.md). |
-| `kca update [version]` | Update `kca` and the service (`--channel nightly`, `--allow-downgrade`, `--yes`).                                                                   |
+| `kca update [version]` | Update a global npm install of `kca`, then the service if one is installed (`--channel nightly`, `--allow-downgrade`).                              |
+| `kca install`          | Install the running version globally with npm, so `kca` runs from any terminal (for example after `npx kca-code`).                                  |
 | `kca uninstall`        | Remove the launcher, background service, and downloaded versions (keeps `~/.t3/userdata` and `service.env`).                                        |
 
 ## Threads, projects, and workflows
 
-| Command        | Description                                                                                                                                                                                                                |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kca thread`   | Script threads on the host (`start`, `send`, `show`, `configure`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-t3-thread). |
-| `kca project`  | Manage projects on the host (e.g. `kca project add <path> --track <folder>`).                                                                                                                                              |
-| `kca workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                                     |
+| Command        | Description                                                                                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kca thread`   | Script threads on the host (`start`, `send`, `show`, `configure`, `list`; supports `--wait`, `--json`, `--worktree`, `--provider`, `--model`, `--option`). See [Host scripts](./outside-agents.md#host-scripts-kca-thread). |
+| `kca project`  | Manage projects on the host (e.g. `kca project add <path> --track <folder>`).                                                                                                                                               |
+| `kca workflow` | Start and steer durable workflows (`start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`). See [Workflows](./workflows.md).                                                      |
 
 ## Environments, auth, themes, and policy
 
